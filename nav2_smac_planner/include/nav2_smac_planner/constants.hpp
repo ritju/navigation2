@@ -15,6 +15,7 @@
 #ifndef NAV2_SMAC_PLANNER__CONSTANTS_HPP_
 #define NAV2_SMAC_PLANNER__CONSTANTS_HPP_
 
+#include <cctype>
 #include <string>
 
 namespace nav2_smac_planner
@@ -46,13 +47,17 @@ inline std::string toString(const MotionModel & n)
 
 inline MotionModel fromString(const std::string & n)
 {
-  if (n == "2D") {
+  std::string normalized = n;
+  for (char & character : normalized) {
+    character = static_cast<char>(std::toupper(static_cast<unsigned char>(character)));
+  }
+  if (normalized == "2D") {
     return MotionModel::TWOD;
-  } else if (n == "DUBIN") {
+  } else if (normalized == "DUBIN") {
     return MotionModel::DUBIN;
-  } else if (n == "REEDS_SHEPP") {
+  } else if (normalized == "REEDS_SHEPP") {
     return MotionModel::REEDS_SHEPP;
-  } else if (n == "STATE_LATTICE") {
+  } else if (normalized == "STATE_LATTICE") {
     return MotionModel::STATE_LATTICE;
   } else {
     return MotionModel::UNKNOWN;
