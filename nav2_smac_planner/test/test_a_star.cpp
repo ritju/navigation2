@@ -305,4 +305,12 @@ TEST(AStarTest, test_constants)
     nav2_smac_planner::fromString(
       "REEDS_SHEPP"), nav2_smac_planner::MotionModel::REEDS_SHEPP);
   EXPECT_EQ(nav2_smac_planner::fromString("NONE"), nav2_smac_planner::MotionModel::UNKNOWN);
+  EXPECT_EQ(nav2_smac_planner::fromString("2d"), nav2_smac_planner::MotionModel::TWOD);
+  EXPECT_EQ(nav2_smac_planner::fromString("dubin"), nav2_smac_planner::MotionModel::DUBIN);
+  EXPECT_EQ(nav2_smac_planner::fromString("DuBiN"), nav2_smac_planner::MotionModel::DUBIN);
+  EXPECT_EQ(
+    nav2_smac_planner::fromString("reeds_shepp"), nav2_smac_planner::MotionModel::REEDS_SHEPP);
+  EXPECT_EQ(
+    nav2_smac_planner::fromString("state_lattice"), nav2_smac_planner::MotionModel::STATE_LATTICE);
+  EXPECT_EQ(nav2_smac_planner::fromString("none"), nav2_smac_planner::MotionModel::UNKNOWN);
 }
