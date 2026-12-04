@@ -1,0 +1,795 @@
+{
+  "date": "2026-12-04",
+  "rmw_implementation": "rmw_cyclonedds_cpp",
+  "ros_distribution": "humble",
+  "build_type": "RelWithDebInfo",
+  "note": "Baseline failures are expected. final_response intentionally kills the server after successful switching to verify real failure detection.",
+  "cases": {
+    "before_publish": {
+      "passed": false,
+      "arguments": {
+        "server_executable": "/tmp/map-switch-baseline/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 1,
+        "lifecycle_cycles": 0,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 5.5,
+        "response_delay": 0.0,
+        "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 173,
+        "output": "/tmp/map-switch-results/before_publish"
+      },
+      "maps": [
+        {
+          "path": "/tmp/map-switch-results/before_publish/map_0_4111x2815.yaml",
+          "width": 4111,
+          "height": 2815,
+          "origin_x": 1.0,
+          "sha256": "3cced47c3611a0d0fc300015b397e6d249b6ab9e2637673fdfa5420f208032b9"
+        },
+        {
+          "path": "/tmp/map-switch-results/before_publish/map_1_6000x4000.yaml",
+          "width": 6000,
+          "height": 4000,
+          "origin_x": 2.0,
+          "sha256": "e6ec6cc13438d4ce0bce16ea8e739279b137eee5f1ad62ae025b2c27f44452d7"
+        }
+      ],
+      "namespace": "/map_switch_76026",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/map-switch-results/before_publish/map_0_4111x2815.yaml",
+          "response_seconds": 6.17706024099607,
+          "max_heartbeat_gap_seconds": 6.152424311992945,
+          "state": "active"
+        }
+      ],
+      "critical_failure": true,
+      "error": "AssertionError: heartbeat gap 6.152s exceeds timeout",
+      "server_key_logs": [
+        "[map_switch_fault] delaying /map_switch_76026/map by 5.500 s"
+      ],
+      "manager_key_logs": [
+        "[ERROR] [1796373215.564556635] [map_switch_76026.lifecycle_manager_localization]: CRITICAL FAILURE: SERVER map_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes."
+      ]
+    },
+    "before_response": {
+      "passed": false,
+      "arguments": {
+        "server_executable": "/tmp/map-switch-baseline/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 1,
+        "lifecycle_cycles": 0,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 0.0,
+        "response_delay": 5.5,
+        "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 173,
+        "output": "/tmp/map-switch-results/before_response"
+      },
+      "maps": [
+        {
+          "path": "/tmp/map-switch-results/before_response/map_0_4111x2815.yaml",
+          "width": 4111,
+          "height": 2815,
+          "origin_x": 1.0,
+          "sha256": "3cced47c3611a0d0fc300015b397e6d249b6ab9e2637673fdfa5420f208032b9"
+        },
+        {
+          "path": "/tmp/map-switch-results/before_response/map_1_6000x4000.yaml",
+          "width": 6000,
+          "height": 4000,
+          "origin_x": 2.0,
+          "sha256": "e6ec6cc13438d4ce0bce16ea8e739279b137eee5f1ad62ae025b2c27f44452d7"
+        }
+      ],
+      "namespace": "/map_switch_76260",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/map-switch-results/before_response/map_0_4111x2815.yaml",
+          "response_seconds": 6.213184278021799,
+          "max_heartbeat_gap_seconds": 6.219384780008113,
+          "state": "active"
+        }
+      ],
+      "critical_failure": true,
+      "error": "AssertionError: heartbeat gap 6.219s exceeds timeout",
+      "server_key_logs": [
+        "[map_switch_fault] delaying /map_switch_76260/map_server/load_map by 5.500 s"
+      ],
+      "manager_key_logs": [
+        "[ERROR] [1796373232.954997173] [map_switch_76260.lifecycle_manager_localization]: CRITICAL FAILURE: SERVER map_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes."
+      ]
+    },
+    "before_large": {
+      "passed": false,
+      "arguments": {
+        "server_executable": "/tmp/map-switch-baseline/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "10000x8000"
+        ],
+        "iterations": 1,
+        "lifecycle_cycles": 0,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 0.0,
+        "response_delay": 0.0,
+        "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 176,
+        "bond_topic": "bond",
+        "verify_crash_detection": false,
+        "output": "/tmp/map-switch-results/before_large"
+      },
+      "maps": [
+        {
+          "path": "/tmp/map-switch-results/before_large/map_0_10000x8000.yaml",
+          "width": 10000,
+          "height": 8000,
+          "origin_x": 1.0,
+          "sha256": "42d26a1533c88a7031fb2a09c72ac85aec033032a9c5e4329b4221908793dc6f"
+        }
+      ],
+      "namespace": "/map_switch_79301",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/map-switch-results/before_large/map_0_10000x8000.yaml",
+          "response_seconds": 4.5632131500169635,
+          "max_heartbeat_gap_seconds": 4.260511258005863,
+          "state": "unconfigured"
+        }
+      ],
+      "critical_failure": true,
+      "error": "AssertionError: map server no longer ACTIVE",
+      "server_key_logs": [],
+      "manager_key_logs": [
+        "[ERROR] [1796373438.131561526] [map_switch_79301.lifecycle_manager_localization]: CRITICAL FAILURE: SERVER map_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes."
+      ]
+    },
+    "final_normal": {
+      "passed": true,
+      "arguments": {
+        "server_executable": "build/nav2_map_server/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 30,
+        "lifecycle_cycles": 3,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 0.0,
+        "response_delay": 0.0,
+        "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 173,
+        "bond_topic": "bond",
+        "verify_crash_detection": false,
+        "output": "/tmp/map-switch-results/final_normal"
+      },
+      "maps": [
+        {
+          "path": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "width": 4111,
+          "height": 2815,
+          "origin_x": 1.0,
+          "sha256": "3cced47c3611a0d0fc300015b397e6d249b6ab9e2637673fdfa5420f208032b9"
+        },
+        {
+          "path": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "width": 6000,
+          "height": 4000,
+          "origin_x": 2.0,
+          "sha256": "e6ec6cc13438d4ce0bce16ea8e739279b137eee5f1ad62ae025b2c27f44452d7"
+        }
+      ],
+      "namespace": "/map_switch_78220",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.8069350070145447,
+          "max_heartbeat_gap_seconds": 0.09456945498823188,
+          "state": "active"
+        },
+        {
+          "index": 1,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.505709980003303,
+          "max_heartbeat_gap_seconds": 0.09994136000750586,
+          "state": "active"
+        },
+        {
+          "index": 2,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6096539619902615,
+          "max_heartbeat_gap_seconds": 0.09994136000750586,
+          "state": "active"
+        },
+        {
+          "index": 3,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.3488487820141017,
+          "max_heartbeat_gap_seconds": 0.09994136000750586,
+          "state": "active"
+        },
+        {
+          "index": 4,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6673589459969662,
+          "max_heartbeat_gap_seconds": 0.09994136000750586,
+          "state": "active"
+        },
+        {
+          "index": 5,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.6345770450134296,
+          "max_heartbeat_gap_seconds": 0.09994136000750586,
+          "state": "active"
+        },
+        {
+          "index": 6,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6523200380033813,
+          "max_heartbeat_gap_seconds": 0.09994136000750586,
+          "state": "active"
+        },
+        {
+          "index": 7,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.3825609140039887,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 8,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6824728540086653,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 9,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.37946537300013,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 10,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6143018770089839,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 11,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.431829517998267,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 12,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6982503910257947,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 13,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.317549172003055,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 14,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6457634879916441,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 15,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.3388896970136557,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 16,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6336701529799029,
+          "max_heartbeat_gap_seconds": 0.1258516699890606,
+          "state": "active"
+        },
+        {
+          "index": 17,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.3843734049878549,
+          "max_heartbeat_gap_seconds": 0.130513506999705,
+          "state": "active"
+        },
+        {
+          "index": 18,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6226685129804537,
+          "max_heartbeat_gap_seconds": 0.130513506999705,
+          "state": "active"
+        },
+        {
+          "index": 19,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.3393998029932845,
+          "max_heartbeat_gap_seconds": 0.130513506999705,
+          "state": "active"
+        },
+        {
+          "index": 20,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6535664880066179,
+          "max_heartbeat_gap_seconds": 0.130513506999705,
+          "state": "active"
+        },
+        {
+          "index": 21,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.3561909549753182,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        },
+        {
+          "index": 22,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.7510097250051331,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        },
+        {
+          "index": 23,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.4497737259953283,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        },
+        {
+          "index": 24,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6468558229971677,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        },
+        {
+          "index": 25,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.4577476909908,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        },
+        {
+          "index": 26,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6374390819983091,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        },
+        {
+          "index": 27,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.4279178779979702,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        },
+        {
+          "index": 28,
+          "map": "/tmp/map-switch-results/final_normal/map_0_4111x2815.yaml",
+          "response_seconds": 0.6509586299944203,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        },
+        {
+          "index": 29,
+          "map": "/tmp/map-switch-results/final_normal/map_1_6000x4000.yaml",
+          "response_seconds": 1.3719923280004878,
+          "max_heartbeat_gap_seconds": 0.13386933898436837,
+          "state": "active"
+        }
+      ],
+      "critical_failure": false,
+      "server_key_logs": [
+        "[INFO] [1796373354.409502895] [map_switch_78220.map_server]: Created bond on independent executor (/map_switch_78220/bond)",
+        "[INFO] [1796373355.465059695] [map_switch_78220.map_server]: LoadMap prepared in 0.766 s, publish took 0.009 s, callback total 0.774 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373357.276140705] [map_switch_78220.map_server]: LoadMap prepared in 1.269 s, publish took 0.018 s, callback total 1.287 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373358.512015915] [map_switch_78220.map_server]: LoadMap prepared in 0.583 s, publish took 0.008 s, callback total 0.591 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373361.303240979] [map_switch_78220.map_server]: LoadMap prepared in 1.252 s, publish took 0.019 s, callback total 1.271 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373364.434389925] [map_switch_78220.map_server]: LoadMap prepared in 0.641 s, publish took 0.009 s, callback total 0.650 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373366.329674366] [map_switch_78220.map_server]: LoadMap prepared in 1.437 s, publish took 0.021 s, callback total 1.458 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373367.580709096] [map_switch_78220.map_server]: LoadMap prepared in 0.624 s, publish took 0.010 s, callback total 0.634 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373369.340540280] [map_switch_78220.map_server]: LoadMap prepared in 1.290 s, publish took 0.019 s, callback total 1.310 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373370.488977796] [map_switch_78220.map_server]: LoadMap prepared in 0.652 s, publish took 0.011 s, callback total 0.662 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373372.274824555] [map_switch_78220.map_server]: LoadMap prepared in 1.316 s, publish took 0.018 s, callback total 1.333 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373373.434364760] [map_switch_78220.map_server]: LoadMap prepared in 0.589 s, publish took 0.007 s, callback total 0.596 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373375.106730612] [map_switch_78220.map_server]: LoadMap prepared in 1.232 s, publish took 0.017 s, callback total 1.248 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373376.394459883] [map_switch_78220.map_server]: LoadMap prepared in 0.667 s, publish took 0.009 s, callback total 0.676 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373378.074612164] [map_switch_78220.map_server]: LoadMap prepared in 1.225 s, publish took 0.021 s, callback total 1.246 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373379.193719258] [map_switch_78220.map_server]: LoadMap prepared in 0.619 s, publish took 0.007 s, callback total 0.626 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373380.924445447] [map_switch_78220.map_server]: LoadMap prepared in 1.260 s, publish took 0.017 s, callback total 1.277 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373382.120489757] [map_switch_78220.map_server]: LoadMap prepared in 0.603 s, publish took 0.009 s, callback total 0.612 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373383.870450548] [map_switch_78220.map_server]: LoadMap prepared in 1.291 s, publish took 0.022 s, callback total 1.313 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373384.962779197] [map_switch_78220.map_server]: LoadMap prepared in 0.594 s, publish took 0.010 s, callback total 0.604 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373386.673124555] [map_switch_78220.map_server]: LoadMap prepared in 1.241 s, publish took 0.024 s, callback total 1.266 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373387.812574181] [map_switch_78220.map_server]: LoadMap prepared in 0.623 s, publish took 0.012 s, callback total 0.634 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373389.546154717] [map_switch_78220.map_server]: LoadMap prepared in 1.265 s, publish took 0.022 s, callback total 1.287 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373390.655887920] [map_switch_78220.map_server]: LoadMap prepared in 0.618 s, publish took 0.010 s, callback total 0.628 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373392.552095870] [map_switch_78220.map_server]: LoadMap prepared in 1.334 s, publish took 0.020 s, callback total 1.354 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373396.755677384] [map_switch_78220.map_server]: LoadMap prepared in 0.616 s, publish took 0.009 s, callback total 0.625 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373398.604033273] [map_switch_78220.map_server]: LoadMap prepared in 1.371 s, publish took 0.019 s, callback total 1.391 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373399.715824688] [map_switch_78220.map_server]: LoadMap prepared in 0.612 s, publish took 0.009 s, callback total 0.620 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373401.482921051] [map_switch_78220.map_server]: LoadMap prepared in 1.315 s, publish took 0.021 s, callback total 1.337 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373402.638625153] [map_switch_78220.map_server]: LoadMap prepared in 0.623 s, publish took 0.008 s, callback total 0.631 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373404.394249989] [map_switch_78220.map_server]: LoadMap prepared in 1.287 s, publish took 0.020 s, callback total 1.307 s (6000 x 4000); service response transport follows callback",
+        "[INFO] [1796373405.037717113] [map_switch_78220.map_server]: Created bond on independent executor (/map_switch_78220/bond)",
+        "[INFO] [1796373405.524068376] [map_switch_78220.map_server]: Created bond on independent executor (/map_switch_78220/bond)",
+        "[INFO] [1796373406.102184355] [map_switch_78220.map_server]: Created bond on independent executor (/map_switch_78220/bond)"
+      ],
+      "manager_key_logs": []
+    },
+    "final_publish": {
+      "passed": true,
+      "arguments": {
+        "server_executable": "build/nav2_map_server/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 3,
+        "lifecycle_cycles": 3,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 5.5,
+        "response_delay": 0.0,
+        "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 173,
+        "bond_topic": "bond",
+        "verify_crash_detection": false,
+        "output": "/tmp/map-switch-results/final_publish"
+      },
+      "maps": [
+        {
+          "path": "/tmp/map-switch-results/final_publish/map_0_4111x2815.yaml",
+          "width": 4111,
+          "height": 2815,
+          "origin_x": 1.0,
+          "sha256": "3cced47c3611a0d0fc300015b397e6d249b6ab9e2637673fdfa5420f208032b9"
+        },
+        {
+          "path": "/tmp/map-switch-results/final_publish/map_1_6000x4000.yaml",
+          "width": 6000,
+          "height": 4000,
+          "origin_x": 2.0,
+          "sha256": "e6ec6cc13438d4ce0bce16ea8e739279b137eee5f1ad62ae025b2c27f44452d7"
+        }
+      ],
+      "namespace": "/map_switch_78222",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/map-switch-results/final_publish/map_0_4111x2815.yaml",
+          "response_seconds": 6.291172160999849,
+          "max_heartbeat_gap_seconds": 0.09715973600395955,
+          "state": "active"
+        },
+        {
+          "index": 1,
+          "map": "/tmp/map-switch-results/final_publish/map_1_6000x4000.yaml",
+          "response_seconds": 7.098308148008073,
+          "max_heartbeat_gap_seconds": 0.10529948299517855,
+          "state": "active"
+        },
+        {
+          "index": 2,
+          "map": "/tmp/map-switch-results/final_publish/map_0_4111x2815.yaml",
+          "response_seconds": 6.18837362100021,
+          "max_heartbeat_gap_seconds": 0.10529948299517855,
+          "state": "active"
+        }
+      ],
+      "critical_failure": false,
+      "server_key_logs": [
+        "[INFO] [1796373354.404529768] [map_switch_78222.map_server]: Created bond on independent executor (/map_switch_78222/bond)",
+        "[map_switch_fault] delaying /map_switch_78222/map by 5.500 s",
+        "[INFO] [1796373363.999609606] [map_switch_78222.map_server]: LoadMap prepared in 0.752 s, publish took 5.509 s, callback total 6.261 s (4111 x 2815); service response transport follows callback",
+        "[map_switch_fault] delaying /map_switch_78222/map by 5.500 s",
+        "[INFO] [1796373371.476360407] [map_switch_78222.map_server]: LoadMap prepared in 1.487 s, publish took 5.526 s, callback total 7.013 s (6000 x 4000); service response transport follows callback",
+        "[map_switch_fault] delaying /map_switch_78222/map by 5.500 s",
+        "[INFO] [1796373378.155206230] [map_switch_78222.map_server]: LoadMap prepared in 0.659 s, publish took 5.507 s, callback total 6.166 s (4111 x 2815); service response transport follows callback",
+        "[INFO] [1796373378.745963787] [map_switch_78222.map_server]: Created bond on independent executor (/map_switch_78222/bond)",
+        "[INFO] [1796373379.324969502] [map_switch_78222.map_server]: Created bond on independent executor (/map_switch_78222/bond)",
+        "[INFO] [1796373379.905899694] [map_switch_78222.map_server]: Created bond on independent executor (/map_switch_78222/bond)"
+      ],
+      "manager_key_logs": []
+    },
+    "final_response": {
+      "passed": true,
+      "arguments": {
+        "server_executable": "build/nav2_map_server/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 3,
+        "lifecycle_cycles": 3,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 0.0,
+        "response_delay": 5.5,
+        "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 173,
+        "bond_topic": "health_bond",
+        "verify_crash_detection": true,
+        "output": "/tmp/map-switch-results/final_response"
+      },
+      "maps": [
+        {
+          "path": "/tmp/map-switch-results/final_response/map_0_4111x2815.yaml",
+          "width": 4111,
+          "height": 2815,
+          "origin_x": 1.0,
+          "sha256": "3cced47c3611a0d0fc300015b397e6d249b6ab9e2637673fdfa5420f208032b9"
+        },
+        {
+          "path": "/tmp/map-switch-results/final_response/map_1_6000x4000.yaml",
+          "width": 6000,
+          "height": 4000,
+          "origin_x": 2.0,
+          "sha256": "e6ec6cc13438d4ce0bce16ea8e739279b137eee5f1ad62ae025b2c27f44452d7"
+        }
+      ],
+      "namespace": "/map_switch_78221",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/map-switch-results/final_response/map_0_4111x2815.yaml",
+          "response_seconds": 6.288978558994131,
+          "max_heartbeat_gap_seconds": 0.09677107201423496,
+          "state": "active"
+        },
+        {
+          "index": 1,
+          "map": "/tmp/map-switch-results/final_response/map_1_6000x4000.yaml",
+          "response_seconds": 7.018935736006824,
+          "max_heartbeat_gap_seconds": 0.12747578998096287,
+          "state": "active"
+        },
+        {
+          "index": 2,
+          "map": "/tmp/map-switch-results/final_response/map_0_4111x2815.yaml",
+          "response_seconds": 6.177987436007243,
+          "max_heartbeat_gap_seconds": 0.12747578998096287,
+          "state": "active"
+        }
+      ],
+      "crash_detected_seconds": 3.721813367010327,
+      "critical_failure": true,
+      "server_key_logs": [
+        "[INFO] [1796373354.398561664] [map_switch_78221.map_server]: Created bond on independent executor (/map_switch_78221/health_bond)",
+        "[INFO] [1796373355.448098526] [map_switch_78221.map_server]: LoadMap prepared in 0.761 s, publish took 0.008 s, callback total 0.769 s (4111 x 2815); service response transport follows callback",
+        "[map_switch_fault] delaying /map_switch_78221/map_server/load_map by 5.500 s",
+        "[INFO] [1796373365.929270774] [map_switch_78221.map_server]: LoadMap prepared in 1.447 s, publish took 0.024 s, callback total 1.471 s (6000 x 4000); service response transport follows callback",
+        "[map_switch_fault] delaying /map_switch_78221/map_server/load_map by 5.500 s",
+        "[INFO] [1796373372.553709687] [map_switch_78221.map_server]: LoadMap prepared in 0.653 s, publish took 0.009 s, callback total 0.663 s (4111 x 2815); service response transport follows callback",
+        "[map_switch_fault] delaying /map_switch_78221/map_server/load_map by 5.500 s",
+        "[map_switch_fault] delaying /map_switch_78221/map_server/load_map by 5.500 s",
+        "[INFO] [1796373384.126541419] [map_switch_78221.map_server]: Created bond on independent executor (/map_switch_78221/health_bond)",
+        "[INFO] [1796373384.704042366] [map_switch_78221.map_server]: Created bond on independent executor (/map_switch_78221/health_bond)",
+        "[INFO] [1796373385.192004347] [map_switch_78221.map_server]: Created bond on independent executor (/map_switch_78221/health_bond)"
+      ],
+      "manager_key_logs": [
+        "[ERROR] [1796373389.271006067] [map_switch_78221.lifecycle_manager_localization]: CRITICAL FAILURE: SERVER map_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes."
+      ]
+    },
+    "final_large_isolated": {
+      "passed": true,
+      "arguments": {
+        "server_executable": "build/nav2_map_server/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "10000x8000",
+          "9000x7000"
+        ],
+        "iterations": 2,
+        "lifecycle_cycles": 1,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 0.0,
+        "response_delay": 0.0,
+        "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 175,
+        "bond_topic": "bond",
+        "verify_crash_detection": false,
+        "output": "/tmp/map-switch-results/final_large_isolated"
+      },
+      "maps": [
+        {
+          "path": "/tmp/map-switch-results/final_large_isolated/map_0_10000x8000.yaml",
+          "width": 10000,
+          "height": 8000,
+          "origin_x": 1.0,
+          "sha256": "42d26a1533c88a7031fb2a09c72ac85aec033032a9c5e4329b4221908793dc6f"
+        },
+        {
+          "path": "/tmp/map-switch-results/final_large_isolated/map_1_9000x7000.yaml",
+          "width": 9000,
+          "height": 7000,
+          "origin_x": 2.0,
+          "sha256": "790bd43ccc0ba9b7a3bcf13510d7fd293ccab089667040ec6d7df2775d61d63d"
+        }
+      ],
+      "namespace": "/map_switch_78853",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/map-switch-results/final_large_isolated/map_0_10000x8000.yaml",
+          "response_seconds": 4.857306628982769,
+          "max_heartbeat_gap_seconds": 0.36489219599752687,
+          "state": "active"
+        },
+        {
+          "index": 1,
+          "map": "/tmp/map-switch-results/final_large_isolated/map_1_9000x7000.yaml",
+          "response_seconds": 3.591014305013232,
+          "max_heartbeat_gap_seconds": 0.36489219599752687,
+          "state": "active"
+        }
+      ],
+      "critical_failure": false,
+      "server_key_logs": [
+        "[INFO] [1796373394.376616582] [map_switch_78853.map_server]: Created bond on independent executor (/map_switch_78853/bond)",
+        "[INFO] [1796373401.129485948] [map_switch_78853.map_server]: LoadMap prepared in 4.438 s, publish took 0.055 s, callback total 4.494 s (10000 x 8000); service response transport follows callback",
+        "[INFO] [1796373405.489507738] [map_switch_78853.map_server]: LoadMap prepared in 3.342 s, publish took 0.054 s, callback total 3.395 s (9000 x 7000); service response transport follows callback",
+        "[INFO] [1796373406.563039657] [map_switch_78853.map_server]: Created bond on independent executor (/map_switch_78853/bond)"
+      ],
+      "manager_key_logs": []
+    },
+    "ctest_publish": {
+      "passed": true,
+      "arguments": {
+        "server_executable": "/workspaces/capella_coverage_server/build/nav2_map_server/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "96x64",
+          "128x80"
+        ],
+        "iterations": 2,
+        "lifecycle_cycles": 1,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 4.5,
+        "response_delay": 0.0,
+        "delay_library": "/workspaces/capella_coverage_server/build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 173,
+        "bond_topic": "bond",
+        "verify_crash_detection": false,
+        "output": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_publish_results"
+      },
+      "maps": [
+        {
+          "path": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_publish_results/map_0_96x64.yaml",
+          "width": 96,
+          "height": 64,
+          "origin_x": 1.0,
+          "sha256": "784ad060a961cecd97a3f04fdfa467c85f5ac11ec1c23538625f6c8067484382"
+        },
+        {
+          "path": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_publish_results/map_1_128x80.yaml",
+          "width": 128,
+          "height": 80,
+          "origin_x": 2.0,
+          "sha256": "6e3709a0844f7fe7e9ca7f35ffdad76053646de88080dc9425b73fcd2df4d783"
+        }
+      ],
+      "namespace": "/map_switch_80802",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_publish_results/map_0_96x64.yaml",
+          "response_seconds": 4.518215284013422,
+          "max_heartbeat_gap_seconds": 0.09235371497925371,
+          "state": "active"
+        },
+        {
+          "index": 1,
+          "map": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_publish_results/map_1_128x80.yaml",
+          "response_seconds": 4.505091519997222,
+          "max_heartbeat_gap_seconds": 0.09299735800595954,
+          "state": "active"
+        }
+      ],
+      "critical_failure": false
+    },
+    "ctest_response": {
+      "passed": true,
+      "arguments": {
+        "server_executable": "/workspaces/capella_coverage_server/build/nav2_map_server/map_server",
+        "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+        "sizes": [
+          "96x64",
+          "128x80"
+        ],
+        "iterations": 2,
+        "lifecycle_cycles": 1,
+        "bond_timeout": 4.0,
+        "request_timeout": 30.0,
+        "publish_delay": 0.0,
+        "response_delay": 4.5,
+        "delay_library": "/workspaces/capella_coverage_server/build/nav2_map_server/libmap_switch_transport_delay.so",
+        "domain_id": 173,
+        "bond_topic": "bond",
+        "verify_crash_detection": false,
+        "output": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_response_results"
+      },
+      "maps": [
+        {
+          "path": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_response_results/map_0_96x64.yaml",
+          "width": 96,
+          "height": 64,
+          "origin_x": 1.0,
+          "sha256": "784ad060a961cecd97a3f04fdfa467c85f5ac11ec1c23538625f6c8067484382"
+        },
+        {
+          "path": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_response_results/map_1_128x80.yaml",
+          "width": 128,
+          "height": 80,
+          "origin_x": 2.0,
+          "sha256": "6e3709a0844f7fe7e9ca7f35ffdad76053646de88080dc9425b73fcd2df4d783"
+        }
+      ],
+      "namespace": "/map_switch_81061",
+      "switches": [
+        {
+          "index": 0,
+          "map": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_response_results/map_0_96x64.yaml",
+          "response_seconds": 4.512932469020598,
+          "max_heartbeat_gap_seconds": 0.09671543099102564,
+          "state": "active"
+        },
+        {
+          "index": 1,
+          "map": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_response_results/map_1_128x80.yaml",
+          "response_seconds": 4.501752274984028,
+          "max_heartbeat_gap_seconds": 0.0980619750043843,
+          "state": "active"
+        }
+      ],
+      "critical_failure": false
+    }
+  },
+  "baseline_executable_sha256": "0943958aa208414603a8011ebc9248d130c7b14d83ffe6e28a102f921e2d2c8e",
+  "baseline_core_sha256": "70ee7c2d9e4f48f3f05ec30e3150cd331d0f28b784d6c64a6086f330999a8f33",
+  "fixed_executable_sha256": "e441260abf6cbea2449626a8c1e519a5ca5176df10cac388b98712060ff81b21",
+  "fixed_core_sha256": "fd07363df6fd21f1590167ae5d46ea62f71238fa4d7a478f9427e47075f8f6e4",
+  "checks": {
+    "build": "passed",
+    "heartbeat_ctest": "Internal ctest changing into directory: /workspaces/capella_coverage_server/build/nav2_map_server\nTest project /workspaces/capella_coverage_server/build/nav2_map_server\n    Start 1: test_map_switch_publish_heartbeat\n1/2 Test #1: test_map_switch_publish_heartbeat ....   Passed   13.27 sec\n    Start 2: test_map_switch_response_heartbeat\n2/2 Test #2: test_map_switch_response_heartbeat ...   Passed   17.84 sec\n\n100% tests passed, 0 tests failed out of 2\n\nTotal Test time (real) =  31.11 sec\n",
+    "static_checks": "Internal ctest changing into directory: /workspaces/capella_coverage_server/build/nav2_map_server\nTest project /workspaces/capella_coverage_server/build/nav2_map_server\n    Start 3: cppcheck\n1/7 Test #3: cppcheck .........................   Passed    0.30 sec\n    Start 4: cpplint\n2/7 Test #4: cpplint ..........................   Passed    0.47 sec\n    Start 5: flake8\n3/7 Test #5: flake8 ...........................   Passed    0.21 sec\n    Start 6: lint_cmake\n4/7 Test #6: lint_cmake .......................   Passed    0.10 sec\n    Start 7: pep257\n5/7 Test #7: pep257 ...........................   Passed    0.17 sec\n    Start 8: uncrustify\n6/7 Test #8: uncrustify .......................   Passed    0.16 sec\n    Start 9: xmllint\n7/7 Test #9: xmllint ..........................   Passed    0.77 sec\n\n100% tests passed, 0 tests failed out of 7\n\nLabel Time Summary:\ncppcheck      =   0.30 sec*proc (1 test)\ncpplint       =   0.47 sec*proc (1 test)\nflake8        =   0.21 sec*proc (1 test)\nlint_cmake    =   0.10 sec*proc (1 test)\nlinter        =   2.19 sec*proc (7 tests)\npep257        =   0.17 sec*proc (1 test)\nuncrustify    =   0.16 sec*proc (1 test)\nxmllint       =   0.77 sec*proc (1 test)\n\nTotal Test time (real) =   2.19 sec\n",
+    "existing_functional_ctest": "map_io, costmap_filter_info_server, map_saver_cli passed; map_server and map_saver CTest wrappers lacked executable permission; both passed when invoked with /usr/bin/python3",
+    "final_map_server_component_exit_code": 0,
+    "map_saver_component_exit_code": 0
+  }
+}

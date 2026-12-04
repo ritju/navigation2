@@ -47,6 +47,7 @@
 #include "nav2_map_server/map_server.hpp"
 
 #include <string>
+#include <chrono>
 #include <memory>
 #include <fstream>
 #include <stdexcept>
@@ -75,6 +76,35 @@ MapServer::MapServer(const rclcpp::NodeOptions & options)
 
 MapServer::~MapServer()
 {
+  // Lifecycle callbacks still need the derived members during cleanup.
+  runCleanups();
+  bond_thread_.reset();
+  destroyBond();
+}
+
+void MapServer::createMapBond()
+{
+  if (!bond_node_) {
+    rclcpp::NodeOptions options;
+    options.context(get_node_base_interface()->get_context());
+    // Do not inherit __node remaps or parameter overrides intended for map_server.
+    options.use_global_arguments(false);
+    options.enable_rosout(false);
+    options.start_parameter_services(false);
+    options.start_parameter_event_publisher(false);
+    bond_node_ = std::make_shared<rclcpp::Node>(
+      std::string(get_name()) + "_bond", get_namespace(), options);
+    bond_node_->declare_parameter(bond::msg::Constants::DISABLE_HEARTBEAT_TIMEOUT_PARAM, true);
+  }
+
+  // Resolve on the parent so namespaces and explicit bond topic remaps are preserved.
+  const auto topic = get_node_topics_interface()->resolve_topic_name("bond");
+  bond_ = std::make_unique<bond::Bond>(topic, get_name(), bond_node_);
+  bond_->setHeartbeatPeriod(0.10);
+  bond_->setHeartbeatTimeout(4.0);
+  bond_->start();
+  bond_thread_ = std::make_unique<nav2_util::NodeThread>(bond_node_);
+  RCLCPP_INFO(get_logger(), "Created bond on independent executor (%s)", topic.c_str());
 }
 
 nav2_util::CallbackReturn
@@ -138,7 +168,7 @@ MapServer::on_activate(const rclcpp_lifecycle::State & /*state*/)
   }
 
   // create bond connection
-  createBond();
+  createMapBond();
 
   return nav2_util::CallbackReturn::SUCCESS;
 }
@@ -151,6 +181,8 @@ MapServer::on_deactivate(const rclcpp_lifecycle::State & /*state*/)
   occ_pub_->on_deactivate();
 
   // destroy bond connection
+  // Join before destroying the bond: its timers capture the bond object's address.
+  bond_thread_.reset();
   destroyBond();
 
   return nav2_util::CallbackReturn::SUCCESS;
@@ -207,10 +239,21 @@ void MapServer::loadMapCallback(
     return;
   }
   RCLCPP_INFO(get_logger(), "Handling LoadMap request");
+  const auto started = std::chrono::steady_clock::now();
   // Load from file
   if (loadMapResponseFromYaml(request->map_url, response)) {
     auto occ_grid = std::make_unique<nav_msgs::msg::OccupancyGrid>(msg_);
+    const auto publish_started = std::chrono::steady_clock::now();
     occ_pub_->publish(std::move(occ_grid));  // publish new map
+    const auto published = std::chrono::steady_clock::now();
+    RCLCPP_INFO(
+      get_logger(),
+      "LoadMap prepared in %.3f s, publish took %.3f s, callback total %.3f s "
+      "(%u x %u); service response transport follows callback",
+      std::chrono::duration<double>(publish_started - started).count(),
+      std::chrono::duration<double>(published - publish_started).count(),
+      std::chrono::duration<double>(published - started).count(),
+      msg_.info.width, msg_.info.height);
   }
 }
 

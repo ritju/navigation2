@@ -34,6 +34,8 @@ add_executable(component_container_isolated
 )
 ament_target_dependencies(component_container_isolated
   rclcpp
+  nav2_msgs
+  lifecycle_msgs
   rclcpp_components
   class_loader
 )

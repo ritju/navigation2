@@ -15,7 +15,6 @@
 #ifndef NAV2_UTIL__COMPONENT_MANAGER_ISOLATED_HPP_
 #define NAV2_UTIL__COMPONENT_MANAGER_ISOLATED_HPP_
 
-#include <cstdlib>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -27,12 +26,8 @@
 
 namespace nav2_util
 {
-/// Humble overlay of ComponentManagerIsolated.
-///
-/// Do not cancel/join/destroy composed nodes from Context::shutdown()
-/// pre_shutdown: Humble holds init_mutex_ and pre_shutdown_callbacks_mutex_
-/// for the whole callback list. executor->cancel() from that callback deadlocks.
-/// After spin() returns, skip ROS/DDS destructors (_Exit) — they hang or SIGSEGV.
+/// Stop component executors and destroy components while their context is valid.
+/// The container entry point completes lifecycle shutdown before releasing this object.
 template<typename ExecutorT = rclcpp::executors::SingleThreadedExecutor>
 class ComponentManagerIsolated : public rclcpp_components::ComponentManager
 {
@@ -56,7 +51,24 @@ public:
 
   ~ComponentManagerIsolated() override
   {
-    _Exit(0);
+    RCLCPP_INFO(this->get_logger(), "Stopping component executors before component destruction");
+    for (auto & entry : dedicated_executor_wrappers_) {
+      auto & wrapper = entry.second;
+      while (!wrapper.executor->is_spinning() &&
+        rclcpp::ok(this->get_node_base_interface()->get_context()))
+      {
+        rclcpp::sleep_for(std::chrono::milliseconds(1));
+      }
+      wrapper.executor->cancel();
+    }
+    for (auto & entry : dedicated_executor_wrappers_) {
+      if (entry.second.thread.joinable()) {
+        entry.second.thread.join();
+      }
+    }
+    dedicated_executor_wrappers_.clear();
+    node_wrappers_.clear();
+    RCLCPP_INFO(this->get_logger(), "All components destroyed with context still valid");
   }
 
 protected:
