@@ -21,6 +21,7 @@
 
 #include "rclcpp/rclcpp.hpp"
 #include "nav2_util/lifecycle_node.hpp"
+#include "nav2_util/node_thread.hpp"
 #include "nav_msgs/msg/occupancy_grid.hpp"
 #include "nav_msgs/srv/get_map.hpp"
 #include "nav2_msgs/srv/load_map.hpp"
@@ -96,6 +97,9 @@ protected:
    */
   void updateMsgHeader();
 
+  // Keep bond timers independent of map I/O, DDS publication and service responses.
+  void createMapBond();
+
   /**
    * @brief Map getting service callback
    * @param request_header Service request header
@@ -141,6 +145,9 @@ protected:
 
   // true if msg_ was initialized
   bool map_available_;
+
+  rclcpp::Node::SharedPtr bond_node_;
+  std::unique_ptr<nav2_util::NodeThread> bond_thread_;
 };
 
 }  // namespace nav2_map_server

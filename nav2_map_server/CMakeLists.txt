@@ -156,6 +156,36 @@ if(BUILD_TESTING)
 
   find_package(ament_cmake_gtest REQUIRED)
   add_subdirectory(test)
+
+  find_package(bond REQUIRED)
+
+  if(UNIX AND NOT APPLE)
+    find_package(rcl REQUIRED)
+    add_library(map_switch_transport_delay SHARED test/stress/transport_delay.cpp)
+    ament_target_dependencies(map_switch_transport_delay rcl bond)
+    target_link_libraries(map_switch_transport_delay ${CMAKE_DL_LIBS})
+
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    foreach(phase publish response)
+      ament_add_test(test_map_switch_${phase}_heartbeat
+        COMMAND ${Python3_EXECUTABLE}
+          ${CMAKE_CURRENT_SOURCE_DIR}/test/stress/map_switch_stress.py
+          --server-executable $<TARGET_FILE:map_server>
+          --delay-library $<TARGET_FILE:map_switch_transport_delay>
+          --sizes 96x64 128x80 --iterations 2 --lifecycle-cycles 1
+          --${phase}-delay 4.5
+          --output ${CMAKE_CURRENT_BINARY_DIR}/map_switch_${phase}_results
+        TIMEOUT 90
+        GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
+    endforeach()
+    ament_add_test(test_composed_map_switch_shutdown
+      COMMAND ${Python3_EXECUTABLE}
+        ${CMAKE_CURRENT_SOURCE_DIR}/test/stress/component_shutdown_regression.py
+        --delay-library $<TARGET_FILE:map_switch_transport_delay>
+        --output ${CMAKE_CURRENT_BINARY_DIR}/map_switch_shutdown_results
+      TIMEOUT 60
+      GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
+  endif()
 endif()
 
 ament_export_include_directories(include)

@@ -1,0 +1,2941 @@
+{
+  "date": "2026-12-04",
+  "environment": {
+    "ros": "humble",
+    "rmw": "rmw_cyclonedds_cpp",
+    "mode": "component_container_isolated, full Nav2 + Gazebo + Cartographer + RViz",
+    "physical_robot": false,
+    "ram_approx_gib": 7.8
+  },
+  "switch_cases": {
+    "initial": {
+      "passed": true,
+      "arguments": {
+        "output": "/tmp/nav2-live-map-switch/initial",
+        "namespace": "/",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 12,
+        "interval": 0.1,
+        "request_timeout": 60,
+        "container_pid": 93153,
+        "keep_test_map": true
+      },
+      "completed_switches": 12,
+      "original_map_restored": false,
+      "error": null,
+      "observed_bond_peers": 18,
+      "response_seconds_min": 1.2709266929887235,
+      "response_seconds_max": 3.2445503089984413,
+      "heartbeat_gap_max_seconds": 0.5422904449806083,
+      "available_memory_mb_min": 1299.4140625,
+      "available_memory_mb_max": 2693.890625,
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/nav2-live-map-switch/initial/map_0_4111x2815.yaml",
+          "response_seconds": 1.6093087990011554,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 2693.890625,
+          "container_rss_mb": 411.88671875,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 1,
+          "map": "/tmp/nav2-live-map-switch/initial/map_1_6000x4000.yaml",
+          "response_seconds": 2.960745379998116,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1911.92578125,
+          "container_rss_mb": 988.0,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 2,
+          "map": "/tmp/nav2-live-map-switch/initial/map_0_4111x2815.yaml",
+          "response_seconds": 1.6898145239974838,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1623.80078125,
+          "container_rss_mb": 1233.78515625,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 3,
+          "map": "/tmp/nav2-live-map-switch/initial/map_1_6000x4000.yaml",
+          "response_seconds": 2.536622489016736,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1736.03515625,
+          "container_rss_mb": 1189.5078125,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 4,
+          "map": "/tmp/nav2-live-map-switch/initial/map_0_4111x2815.yaml",
+          "response_seconds": 1.4991346699825954,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1402.375,
+          "container_rss_mb": 1535.046875,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 5,
+          "map": "/tmp/nav2-live-map-switch/initial/map_1_6000x4000.yaml",
+          "response_seconds": 2.296160139987478,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1819.9296875,
+          "container_rss_mb": 1136.109375,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 6,
+          "map": "/tmp/nav2-live-map-switch/initial/map_0_4111x2815.yaml",
+          "response_seconds": 1.4714260220061988,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1390.92578125,
+          "container_rss_mb": 1616.85546875,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 7,
+          "map": "/tmp/nav2-live-map-switch/initial/map_1_6000x4000.yaml",
+          "response_seconds": 2.475649408996105,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1479.953125,
+          "container_rss_mb": 1423.22265625,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 8,
+          "map": "/tmp/nav2-live-map-switch/initial/map_0_4111x2815.yaml",
+          "response_seconds": 1.2709266929887235,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1371.20703125,
+          "container_rss_mb": 1616.7890625,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 9,
+          "map": "/tmp/nav2-live-map-switch/initial/map_1_6000x4000.yaml",
+          "response_seconds": 2.5091497599787544,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1704.5078125,
+          "container_rss_mb": 1220.4140625,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 10,
+          "map": "/tmp/nav2-live-map-switch/initial/map_0_4111x2815.yaml",
+          "response_seconds": 1.295708277990343,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1476.94140625,
+          "container_rss_mb": 1302.69140625,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        },
+        {
+          "index": 11,
+          "map": "/tmp/nav2-live-map-switch/initial/map_1_6000x4000.yaml",
+          "response_seconds": 3.2445503089984413,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1299.4140625,
+          "container_rss_mb": 1563.12109375,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.5422904449806083
+        }
+      ]
+    },
+    "after_restart_1": {
+      "passed": true,
+      "arguments": {
+        "output": "/tmp/nav2-live-map-switch/after_restart_1",
+        "namespace": "/",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 12,
+        "interval": 0.1,
+        "request_timeout": 60,
+        "container_pid": 1650,
+        "keep_test_map": true,
+        "check_costmap": true
+      },
+      "completed_switches": 12,
+      "original_map_restored": false,
+      "error": null,
+      "observed_bond_peers": 18,
+      "response_seconds_min": 1.1220174519985449,
+      "response_seconds_max": 2.989130518020829,
+      "heartbeat_gap_max_seconds": 0.4585775269952137,
+      "available_memory_mb_min": 1206.6640625,
+      "available_memory_mb_max": 2700.0546875,
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_0_4111x2815.yaml",
+          "response_seconds": 1.2037206380045973,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 2700.0546875,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 499.4375,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 1,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_1_6000x4000.yaml",
+          "response_seconds": 2.920838549005566,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 2054.0625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1095.9140625,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 2,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_0_4111x2815.yaml",
+          "response_seconds": 1.541422890004469,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1795.41015625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1329.328125,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 3,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_1_6000x4000.yaml",
+          "response_seconds": 2.781854368018685,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1583.8515625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1369.1796875,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 4,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_0_4111x2815.yaml",
+          "response_seconds": 1.4401824009837583,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 2253.36328125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 984.73046875,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 5,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_1_6000x4000.yaml",
+          "response_seconds": 2.63106368802255,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1853.7109375,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1201.953125,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 6,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_0_4111x2815.yaml",
+          "response_seconds": 1.1220174519985449,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1948.30078125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1220.3671875,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 7,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_1_6000x4000.yaml",
+          "response_seconds": 2.602394228015328,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1511.16015625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1506.7734375,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 8,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_0_4111x2815.yaml",
+          "response_seconds": 1.3857481129816733,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1419.171875,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1430.921875,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 9,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_1_6000x4000.yaml",
+          "response_seconds": 2.6946443390042987,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1574.78515625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1237.59375,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 10,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_0_4111x2815.yaml",
+          "response_seconds": 1.534305624983972,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1758.890625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1169.44921875,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        },
+        {
+          "index": 11,
+          "map": "/tmp/nav2-live-map-switch/after_restart_1/map_1_6000x4000.yaml",
+          "response_seconds": 2.989130518020829,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1206.6640625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1534.0625,
+          "container_threads": 69,
+          "heartbeat_gap_max_seconds": 0.4585775269952137
+        }
+      ]
+    },
+    "after_restart_2": {
+      "passed": false,
+      "arguments": {
+        "output": "/tmp/nav2-live-map-switch/after_restart_2",
+        "namespace": "/",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 6,
+        "interval": 0.1,
+        "request_timeout": 60,
+        "container_pid": 3408,
+        "keep_test_map": true,
+        "check_costmap": true
+      },
+      "completed_switches": 4,
+      "original_map_restored": false,
+      "error": null,
+      "observed_bond_peers": 0,
+      "response_seconds_min": 3.396050686016679,
+      "response_seconds_max": 5.232913903018925,
+      "heartbeat_gap_max_seconds": 1.272142925998196,
+      "available_memory_mb_min": 422.9140625,
+      "available_memory_mb_max": 1809.10546875,
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/nav2-live-map-switch/after_restart_2/map_0_4111x2815.yaml",
+          "response_seconds": 3.396050686016679,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1809.10546875,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 431.640625,
+          "container_threads": 70,
+          "heartbeat_gap_max_seconds": 1.2710038880177308
+        },
+        {
+          "index": 1,
+          "map": "/tmp/nav2-live-map-switch/after_restart_2/map_1_6000x4000.yaml",
+          "response_seconds": 3.965057796012843,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1154.4140625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1211.2890625,
+          "container_threads": 70,
+          "heartbeat_gap_max_seconds": 1.2710038880177308
+        },
+        {
+          "index": 2,
+          "map": "/tmp/nav2-live-map-switch/after_restart_2/map_0_4111x2815.yaml",
+          "response_seconds": 3.8255474300240166,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1147.98828125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1024.48828125,
+          "container_threads": 70,
+          "heartbeat_gap_max_seconds": 1.2710038880177308
+        },
+        {
+          "index": 3,
+          "map": "/tmp/nav2-live-map-switch/after_restart_2/map_1_6000x4000.yaml",
+          "response_seconds": 5.232913903018925,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 422.9140625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1522.2421875,
+          "container_threads": 70,
+          "heartbeat_gap_max_seconds": 1.272142925998196
+        }
+      ],
+      "outcome": "interrupted_by_automatic_environment_restart",
+      "note": "Report stopped after four verified switches; no normal completion. Subsequent callback logged 45.730 s. User confirmed automatic environment restart. Memory pressure observed; no confirmed kernel OOM-kill evidence.",
+      "key_logs": [
+        "[component_container_isolated-1] [INFO] [1796374840.474564357] [map_server]: LoadMap prepared in 2.743 s, publish took 0.493 s, callback total 3.236 s (4111 x 2815); service response transport follows callback",
+        "[component_container_isolated-1] [INFO] [1796374846.938486940] [map_server]: LoadMap prepared in 4.163 s, publish took 0.132 s, callback total 4.294 s (6000 x 4000); service response transport follows callback",
+        "[component_container_isolated-1] [INFO] [1796374903.585481955] [map_server]: LoadMap prepared in 44.492 s, publish took 1.238 s, callback total 45.730 s (4111 x 2815); service response transport follows callback"
+      ]
+    },
+    "fixed_continuous": {
+      "passed": true,
+      "arguments": {
+        "output": "/tmp/nav2-live-map-switch/fixed_continuous",
+        "namespace": "/",
+        "sizes": [
+          "4111x2815",
+          "4111x2815"
+        ],
+        "iterations": 20,
+        "interval": 0.1,
+        "request_timeout": 60,
+        "container_pid": null,
+        "keep_test_map": true,
+        "check_costmap": true,
+        "min_available_memory_mb": 1280.0
+      },
+      "completed_switches": 20,
+      "original_map_restored": false,
+      "error": null,
+      "observed_bond_peers": 18,
+      "response_seconds_min": 1.0493907000054605,
+      "response_seconds_max": 1.4353624370123725,
+      "heartbeat_gap_max_seconds": 0.3385905110044405,
+      "available_memory_mb_min": 1828.87109375,
+      "available_memory_mb_max": 2188.6953125,
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.3260341940040234,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 2188.6953125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 780.22265625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 731.140625
+            },
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 484.16015625
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 359.2734375
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 234.14453125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 1,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.3739729989902116,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1928.96484375,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 822.23046875
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 763.078125
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 713.65625
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 345.66015625
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 261.890625
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 2,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.1926102099823765,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1918.89453125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 819.8828125
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 762.5859375
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 713.6796875
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 345.66015625
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 262.78125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 3,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.2046448509790935,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1856.2734375,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 839.9921875
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 762.0703125
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 713.359375
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 345.57421875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 263.2421875
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 4,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.0783997089893091,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1870.12890625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 850.6484375
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 762.0625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 713.41796875
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 345.5078125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 228.27734375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 5,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.0746130409825128,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1868.98828125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 861.6953125
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 762.0625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 713.5234375
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 345.5078125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 250.359375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 6,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.4083982330048457,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1875.80078125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 850.60546875
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 761.94140625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 713.12890625
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 345.1796875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 226.9453125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 7,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.0908258630079217,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1853.6171875,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 861.6640625
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 760.60546875
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 713.21484375
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.21875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 252.640625
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 8,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.051877054007491,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1855.51953125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 861.671875
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 760.60546875
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 713.1875
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.21484375
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 252.9296875
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 9,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.0574441200005822,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1828.87109375,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 850.6015625
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 760.5703125
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 712.95703125
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.13671875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 263.03515625
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 10,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.1101164240099024,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1832.28125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 869.23828125
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 752.61328125
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 715.74609375
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.03125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 226.68359375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 11,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.2252088180102874,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1896.80859375,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 858.21875
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 752.61328125
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 715.7578125
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.03125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 237.85546875
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 12,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.1576676320109982,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1845.1015625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 858.234375
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 748.46875
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 715.86328125
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.03125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 216.46484375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 13,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.0811106400215067,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1881.05859375,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 869.015625
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 748.3671875
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 715.87109375
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.03125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 261.078125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 14,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.0493907000054605,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1896.81640625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 868.765625
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 748.3671875
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 715.91796875
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.0546875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 237.70703125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 15,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.4353624370123725,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1907.59765625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 855.578125
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 748.15625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 716.08984375
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.0546875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 237.67578125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 16,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.125028256996302,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1877.71484375,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 866.73828125
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 748.15625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 716.09765625
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.0546875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 239.98828125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 17,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.088426703994628,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1872.80859375,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 866.74609375
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 748.15625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 716.20703125
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.0546875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 251.03515625
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.33516034300555475
+        },
+        {
+          "index": 18,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_0_4111x2815.yaml",
+          "response_seconds": 1.2739774269866757,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1854.8203125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 855.59375
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 747.99609375
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 716.25
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.0546875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 262.2109375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.3385905110044405
+        },
+        {
+          "index": 19,
+          "map": "/tmp/nav2-live-map-switch/fixed_continuous/map_1_4111x2815.yaml",
+          "response_seconds": 1.2796738719916902,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1855.3359375,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "largest_processes": [
+            {
+              "pid": 10938,
+              "name": "component_container_isolated",
+              "rss_mb": 865.49609375
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 747.97265625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 716.2578125
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 344.0546875
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 262.46484375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.3385905110044405
+        }
+      ]
+    },
+    "final_mixed": {
+      "passed": true,
+      "arguments": {
+        "output": "/tmp/nav2-live-map-switch/final_mixed",
+        "namespace": "/",
+        "sizes": [
+          "4111x2815",
+          "6000x4000"
+        ],
+        "iterations": 12,
+        "interval": 0.1,
+        "request_timeout": 60,
+        "container_pid": 13723,
+        "keep_test_map": false,
+        "check_costmap": true,
+        "min_available_memory_mb": 1024
+      },
+      "completed_switches": 12,
+      "original_map_restored": true,
+      "error": null,
+      "observed_bond_peers": 18,
+      "response_seconds_min": 1.1988634770095814,
+      "response_seconds_max": 2.8520186680252664,
+      "heartbeat_gap_max_seconds": 0.6958260819956195,
+      "available_memory_mb_min": 1268.47265625,
+      "available_memory_mb_max": 2371.03515625,
+      "switches": [
+        {
+          "index": 0,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_0_4111x2815.yaml",
+          "response_seconds": 1.1988634770095814,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 2371.03515625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 564.125,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 790.17578125
+            },
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 604.390625
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 446.83984375
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 382.8046875
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 307.37109375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 1,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_1_6000x4000.yaml",
+          "response_seconds": 2.6465134650061373,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1546.7890625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1273.73046875,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1281.625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 787.36328125
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 444.37109375
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 431.69140625
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 271.34375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 2,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_0_4111x2815.yaml",
+          "response_seconds": 1.4718371409981046,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1453.1171875,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1350.08203125,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1350.08203125
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 787.328125
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 444.33984375
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 439.50390625
+            },
+            {
+              "pid": 6632,
+              "name": "gzclient",
+              "rss_mb": 228.8515625
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 3,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_1_6000x4000.yaml",
+          "response_seconds": 2.3410098039894365,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1615.0859375,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1196.55859375,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1210.6796875
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 787.62109375
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 543.3671875
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 444.43359375
+            },
+            {
+              "pid": 14405,
+              "name": "python3",
+              "rss_mb": 234.4375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 4,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_0_4111x2815.yaml",
+          "response_seconds": 1.6753796830016654,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1536.63671875,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1353.62890625,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1353.91015625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 782.23828125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 603.734375
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 444.515625
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 154.484375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 5,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_1_6000x4000.yaml",
+          "response_seconds": 2.38085969700478,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1375.86328125,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1421.75390625,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1430.234375
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 782.1484375
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 621.41796875
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 444.5234375
+            },
+            {
+              "pid": 14405,
+              "name": "python3",
+              "rss_mb": 247.9609375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 6,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_0_4111x2815.yaml",
+          "response_seconds": 1.2974935790116433,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1516.2265625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1337.6015625,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1350.0546875
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 780.609375
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 658.92578125
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 443.453125
+            },
+            {
+              "pid": 6629,
+              "name": "gzserver",
+              "rss_mb": 153.08984375
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 7,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_1_6000x4000.yaml",
+          "response_seconds": 2.8520186680252664,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1268.47265625,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1567.30859375,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1569.93359375
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 766.08203125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 722.75
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 443.078125
+            },
+            {
+              "pid": 14405,
+              "name": "python3",
+              "rss_mb": 236.078125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 8,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_0_4111x2815.yaml",
+          "response_seconds": 2.0148023939982522,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1528.125,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1542.48046875,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1550.140625
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 744.328125
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 711.2109375
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 437.8203125
+            },
+            {
+              "pid": 14405,
+              "name": "python3",
+              "rss_mb": 139.05078125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 9,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_1_6000x4000.yaml",
+          "response_seconds": 2.465168028982589,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1346.08203125,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1628.58203125,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1641.12109375
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 790.19921875
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 746.34765625
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 437.15234375
+            },
+            {
+              "pid": 14405,
+              "name": "python3",
+              "rss_mb": 232.69140625
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 10,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_0_4111x2815.yaml",
+          "response_seconds": 1.2091550049954094,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1757.72265625,
+          "global_costmap": {
+            "width": 4111,
+            "height": 2815,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1308.2265625,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1308.2265625
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 779.78125
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 746.01171875
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 437.01171875
+            },
+            {
+              "pid": 14405,
+              "name": "python3",
+              "rss_mb": 173.6796875
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        },
+        {
+          "index": 11,
+          "map": "/tmp/nav2-live-map-switch/final_mixed/map_1_6000x4000.yaml",
+          "response_seconds": 2.5227491979894694,
+          "states": {
+            "map_server": 3,
+            "controller_server": 3,
+            "planner_server": 3,
+            "smoother_server": 3,
+            "bt_navigator": 3,
+            "behavior_server": 3,
+            "waypoint_follower": 3,
+            "collision_monitor": 3,
+            "velocity_smoother": 3
+          },
+          "available_memory_mb": 1469.18359375,
+          "global_costmap": {
+            "width": 6000,
+            "height": 4000,
+            "resolution": 0.10000000149011612,
+            "origin_x": -116.91,
+            "origin_y": -151.45
+          },
+          "container_rss_mb": 1375.62890625,
+          "container_threads": 68,
+          "largest_processes": [
+            {
+              "pid": 13723,
+              "name": "component_container_isolated",
+              "rss_mb": 1391.75
+            },
+            {
+              "pid": 6634,
+              "name": "rviz2",
+              "rss_mb": 848.90234375
+            },
+            {
+              "pid": 1763,
+              "name": "MainThread",
+              "rss_mb": 743.921875
+            },
+            {
+              "pid": 2689,
+              "name": "MainThread",
+              "rss_mb": 432.55078125
+            },
+            {
+              "pid": 14405,
+              "name": "python3",
+              "rss_mb": 242.55078125
+            }
+          ],
+          "heartbeat_gap_max_seconds": 0.6958260819956195
+        }
+      ]
+    }
+  },
+  "restart_cases": {
+    "restart_managed_1": {
+      "passed": false,
+      "arguments": {
+        "launch_pid": 92999,
+        "mode": "managed-unload",
+        "interrupt_map": null,
+        "output": "/tmp/nav2-live-map-switch/restart_managed_1"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/opt/ros/humble/bin/ros2",
+        "launch",
+        "simulation_launcher",
+        "nav2_only.launch.py"
+      ],
+      "original_launch_pid": 92999,
+      "original_children": [
+        93153,
+        93155
+      ],
+      "lifecycle_shutdown": {
+        "navigation": {
+          "success": true,
+          "seconds": 3.1809562380076386
+        },
+        "localization": {
+          "success": true,
+          "seconds": 0.24098826601402834
+        }
+      },
+      "unload": {
+        "success": true,
+        "error": "",
+        "seconds": 0.17045197600964457
+      },
+      "map_server_destructor_observed": true,
+      "stop_seconds": 6.402646127011394,
+      "survivors": [],
+      "exit_errors": [
+        "1796374679.1101098 [ERROR] [component_container_isolated-1]: process[component_container_isolated-1] failed to terminate '2.0' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+        "1796374679.1107514 [INFO] [component_container_isolated-1]: sending signal 'SIGTERM' to process[component_container_isolated-1]",
+        "1796374685.1070073 [ERROR] [plan_footprint_viz-2]: process[plan_footprint_viz-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+        "1796374685.1074708 [INFO] [plan_footprint_viz-2]: sending signal 'SIGTERM' to process[plan_footprint_viz-2]"
+      ],
+      "stop_clean": false,
+      "forced_cleanup": [],
+      "restarted_launch_pid": 1551,
+      "restart_ready": true,
+      "restart_seconds": 20.84781369200209,
+      "note": "Test harness initially signalled launch parent only; child escalation is a harness delivery error, not treated as application failure. Subsequent tests correctly signal the launch process group.",
+      "original_launch.log": "1796374230.3361640 [INFO] [launch]: All log files can be found below /home/ros/.ros/log/2026-12-04-08-50-30-333964-docker-desktop-92999\n1796374230.3363626 [INFO] [launch]: Default logging verbosity is set to INFO\n1796374235.1539502 [INFO] [component_container_isolated-1]: process started with pid [93153]\n1796374235.1541836 [INFO] [plan_footprint_viz-2]: process started with pid [93155]\n1796374235.3135130 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'\n1796374235.3509133 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'\n1796374235.4169703 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'\n1796374235.4305298 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'\n1796374235.4745660 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'\n1796374235.5063152 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'\n1796374235.5347514 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'\n1796374235.5751839 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'\n1796374235.6290026 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'\n1796374235.6620982 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'\n1796374235.6787257 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'\n1796374676.8752666 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)\n1796374679.1101098 [ERROR] [component_container_isolated-1]: process[component_container_isolated-1] failed to terminate '2.0' seconds after receiving 'SIGINT', escalating to 'SIGTERM'\n1796374679.1107514 [INFO] [component_container_isolated-1]: sending signal 'SIGTERM' to process[component_container_isolated-1]\n1796374679.3801124 [INFO] [component_container_isolated-1]: process has finished cleanly [pid 93153]\n1796374685.1070073 [ERROR] [plan_footprint_viz-2]: process[plan_footprint_viz-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'\n1796374685.1074708 [INFO] [plan_footprint_viz-2]: sending signal 'SIGTERM' to process[plan_footprint_viz-2]\n1796374686.1459959 [INFO] [plan_footprint_viz-2]: process has finished cleanly [pid 93155]\n"
+    },
+    "restart_managed_2": {
+      "passed": true,
+      "arguments": {
+        "launch_pid": 1551,
+        "mode": "managed-unload",
+        "interrupt_map": null,
+        "output": "/tmp/nav2-live-map-switch/restart_managed_2"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/opt/ros/humble/bin/ros2",
+        "launch",
+        "simulation_launcher",
+        "nav2_only.launch.py"
+      ],
+      "original_launch_pid": 1551,
+      "original_children": [
+        1650,
+        1652
+      ],
+      "lifecycle_shutdown": {
+        "navigation": {
+          "success": true,
+          "seconds": 2.7932052880059928
+        },
+        "localization": {
+          "success": true,
+          "seconds": 0.17088858000352047
+        }
+      },
+      "unload": {
+        "success": true,
+        "error": "",
+        "seconds": 0.13517675499315374
+      },
+      "map_server_destructor_observed": true,
+      "signal_delivery": "launch process group",
+      "stop_seconds": 1.6298887970042415,
+      "survivors": [],
+      "exit_errors": [],
+      "stop_clean": true,
+      "forced_cleanup": [],
+      "restarted_launch_pid": 3334,
+      "restart_ready": true,
+      "restart_seconds": 13.846921413991367,
+      "original_launch.log": "1796374687.0525310 [INFO] [launch]: All log files can be found below /home/ros/.ros/log/2026-12-04-08-58-07-048723-docker-desktop-1551\n1796374687.0528162 [INFO] [launch]: Default logging verbosity is set to INFO\n1796374691.1216860 [INFO] [component_container_isolated-1]: process started with pid [1650]\n1796374691.1218827 [INFO] [plan_footprint_viz-2]: process started with pid [1652]\n1796374691.2754064 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'\n1796374691.3181252 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'\n1796374691.3779542 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'\n1796374691.4350629 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'\n1796374691.4513724 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'\n1796374691.5423481 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'\n1796374691.5550380 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'\n1796374691.5774419 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'\n1796374691.5994747 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'\n1796374691.6272285 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'\n1796374691.6479092 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'\n1796374793.3383009 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)\n1796374794.8255494 [INFO] [component_container_isolated-1]: process has finished cleanly [pid 1650]\n1796374794.8256445 [INFO] [plan_footprint_viz-2]: process has finished cleanly [pid 1652]\n"
+    },
+    "restart_signal_actual": {
+      "passed": false,
+      "arguments": {
+        "launch_pid": 6608,
+        "mode": "signal",
+        "interrupt_map": "/tmp/nav2-live-map-switch/initial/map_0_4111x2815.yaml",
+        "output": "/tmp/nav2-live-map-switch/restart_signal_actual"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/opt/ros/humble/bin/ros2",
+        "launch",
+        "simulation_launcher",
+        "nav2_only.launch.py"
+      ],
+      "original_launch_pid": 6608,
+      "original_children": [
+        6888,
+        6890
+      ],
+      "load_in_progress_at_signal": true,
+      "signal_delivery": "launch process group",
+      "stop_seconds": 3.2849283639807254,
+      "survivors": [],
+      "exit_errors": [
+        "1796375385.1599693 [ERROR] [component_container_isolated-1]: process[component_container_isolated-1] failed to terminate '2.0' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+        "1796375385.1607244 [INFO] [component_container_isolated-1]: sending signal 'SIGTERM' to process[component_container_isolated-1]",
+        "1796375385.5201895 [ERROR] [component_container_isolated-1]: process has died [pid 6888, exit code -6, cmd '/workspaces/capella_coverage_server/install/lib/nav2_util/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /tmp/tmpg3l8k5jl --params-file /tmp/launch_params_krkdrr_6 -r /tf:=tf -r /tf_static:=tf_static']."
+      ],
+      "stop_clean": false,
+      "forced_cleanup": [],
+      "restarted_launch_pid": 7862,
+      "restart_ready": true,
+      "restart_seconds": 15.53862688501249,
+      "original_launch.log": "1796375339.5064466 [INFO] [launch]: All log files can be found below /home/ros/.ros/log/2026-12-04-09-08-59-505397-docker-desktop-6608\n1796375339.5065570 [INFO] [launch]: Default logging verbosity is set to INFO\n1796375343.1346283 [INFO] [component_container_isolated-1]: process started with pid [6888]\n1796375343.1352391 [INFO] [plan_footprint_viz-2]: process started with pid [6890]\n1796375343.5216234 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'\n1796375343.6062021 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'\n1796375343.6452301 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'\n1796375343.6635010 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'\n1796375343.6778598 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'\n1796375343.7747917 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'\n1796375343.8447750 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'\n1796375343.9005766 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'\n1796375343.9128175 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'\n1796375343.9639196 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'\n1796375344.0047019 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'\n1796375382.5069292 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)\n1796375383.1594813 [INFO] [plan_footprint_viz-2]: sending signal 'SIGINT' to process[plan_footprint_viz-2]\n1796375383.1645737 [INFO] [plan_footprint_viz-2]: process has finished cleanly [pid 6890]\n1796375383.1651416 [INFO] [component_container_isolated-1]: sending signal 'SIGINT' to process[component_container_isolated-1]\n1796375385.1599693 [ERROR] [component_container_isolated-1]: process[component_container_isolated-1] failed to terminate '2.0' seconds after receiving 'SIGINT', escalating to 'SIGTERM'\n1796375385.1607244 [INFO] [component_container_isolated-1]: sending signal 'SIGTERM' to process[component_container_isolated-1]\n1796375385.5201895 [ERROR] [component_container_isolated-1]: process has died [pid 6888, exit code -6, cmd '/workspaces/capella_coverage_server/install/lib/nav2_util/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /tmp/tmpg3l8k5jl --params-file /tmp/launch_params_krkdrr_6 -r /tf:=tf -r /tf_static:=tf_static'].\n"
+    },
+    "install_new_container": {
+      "passed": true,
+      "arguments": {
+        "launch_pid": 7862,
+        "mode": "managed-unload",
+        "interrupt_map": null,
+        "output": "/tmp/nav2-live-map-switch/install_new_container"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/opt/ros/humble/bin/ros2",
+        "launch",
+        "simulation_launcher",
+        "nav2_only.launch.py"
+      ],
+      "original_launch_pid": 7862,
+      "original_children": [
+        7963,
+        7965
+      ],
+      "lifecycle_shutdown": {
+        "navigation": {
+          "success": true,
+          "seconds": 2.7396798690024298
+        },
+        "localization": {
+          "success": true,
+          "seconds": 0.1479415959911421
+        }
+      },
+      "unload": {
+        "success": true,
+        "error": "",
+        "seconds": 0.15475890701054595
+      },
+      "map_server_destructor_observed": true,
+      "signal_delivery": "launch process group",
+      "stop_seconds": 1.8132205259753391,
+      "survivors": [],
+      "exit_errors": [],
+      "stop_clean": true,
+      "forced_cleanup": [],
+      "restarted_launch_pid": 10276,
+      "restart_ready": true,
+      "restart_seconds": 21.157996474998072,
+      "original_launch.log": "1796375386.6788819 [INFO] [launch]: All log files can be found below /home/ros/.ros/log/2026-12-04-09-09-46-677139-docker-desktop-7862\n1796375386.6790733 [INFO] [launch]: Default logging verbosity is set to INFO\n1796375390.8212667 [INFO] [component_container_isolated-1]: process started with pid [7963]\n1796375390.8214595 [INFO] [plan_footprint_viz-2]: process started with pid [7965]\n1796375391.0978663 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'\n1796375391.2019260 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'\n1796375391.2257929 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'\n1796375391.2577906 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'\n1796375391.3224375 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'\n1796375391.4229319 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'\n1796375391.4477365 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'\n1796375391.4907334 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'\n1796375391.5034835 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'\n1796375391.5399320 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'\n1796375391.5676312 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'\n1796375557.1624525 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)\n1796375558.7986135 [INFO] [plan_footprint_viz-2]: sending signal 'SIGINT' to process[plan_footprint_viz-2]\n1796375558.7993615 [INFO] [component_container_isolated-1]: process has finished cleanly [pid 7963]\n1796375558.7996800 [INFO] [plan_footprint_viz-2]: process has finished cleanly [pid 7965]\n"
+    },
+    "restart_signal_fixed_1": {
+      "passed": true,
+      "arguments": {
+        "launch_pid": 10276,
+        "mode": "signal",
+        "interrupt_map": "/tmp/nav2-live-map-switch/initial/map_0_4111x2815.yaml",
+        "output": "/tmp/nav2-live-map-switch/restart_signal_fixed_1"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/opt/ros/humble/bin/ros2",
+        "launch",
+        "simulation_launcher",
+        "nav2_only.launch.py"
+      ],
+      "original_launch_pid": 10276,
+      "original_children": [
+        10341,
+        10343
+      ],
+      "load_in_progress_at_signal": true,
+      "signal_delivery": "launch process group",
+      "stop_seconds": 3.349023591988953,
+      "survivors": [],
+      "exit_errors": [],
+      "stop_clean": true,
+      "forced_cleanup": [],
+      "restarted_launch_pid": 10886,
+      "restart_ready": true,
+      "restart_seconds": 11.176085849001538,
+      "original_launch.log": "1796375559.6865892 [INFO] [launch]: All log files can be found below /home/ros/.ros/log/2026-12-04-09-12-39-685642-docker-desktop-10276\n1796375559.6867111 [INFO] [launch]: Default logging verbosity is set to INFO\n1796375565.1766727 [INFO] [component_container_isolated-1]: process started with pid [10341]\n1796375565.1771007 [INFO] [plan_footprint_viz-2]: process started with pid [10343]\n1796375565.2918746 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'\n1796375565.3156664 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'\n1796375565.4536781 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'\n1796375565.5217810 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'\n1796375565.5515175 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'\n1796375565.5785003 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'\n1796375565.6001091 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'\n1796375565.6252999 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'\n1796375565.6515381 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'\n1796375565.6698527 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'\n1796375565.6979053 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'\n1796375602.3346806 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)\n1796375603.0636387 [INFO] [plan_footprint_viz-2]: process has finished cleanly [pid 10343]\n1796375603.0667572 [INFO] [component_container_isolated-1]: sending signal 'SIGINT' to process[component_container_isolated-1]\n1796375605.5624092 [INFO] [component_container_isolated-1]: process has finished cleanly [pid 10341]\n"
+    },
+    "restart_signal_fixed_2": {
+      "passed": true,
+      "arguments": {
+        "launch_pid": 10886,
+        "mode": "signal",
+        "interrupt_map": "/tmp/nav2-live-map-switch/initial/map_1_6000x4000.yaml",
+        "output": "/tmp/nav2-live-map-switch/restart_signal_fixed_2",
+        "require_component_destructors": true
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/opt/ros/humble/bin/ros2",
+        "launch",
+        "simulation_launcher",
+        "nav2_only.launch.py"
+      ],
+      "original_launch_pid": 10886,
+      "original_children": [
+        10938,
+        10940
+      ],
+      "load_in_progress_at_signal": true,
+      "signal_delivery": "launch process group",
+      "stop_seconds": 4.07924565198482,
+      "survivors": [],
+      "exit_errors": [],
+      "stop_clean": true,
+      "component_teardown_complete": true,
+      "destructed_nodes": [
+        "waypoint_follower",
+        "bt_navigator",
+        "behavior_server",
+        "collision_monitor",
+        "planner_server",
+        "velocity_smoother",
+        "smoother_server",
+        "local_costmap.local_costmap",
+        "controller_server",
+        "map_server"
+      ],
+      "forced_cleanup": [],
+      "restarted_launch_pid": 13652,
+      "restart_ready": true,
+      "restart_seconds": 12.238152755016927,
+      "component_teardown.log": "[component_container_isolated-1] [INFO] [1796375860.827293611] [nav2_container]: Stop requested; shutting down with ROS context still valid\n[component_container_isolated-1] [INFO] [1796375861.141281618] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375861.295547993] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375861.433794272] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375862.633798597] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375862.858408300] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375863.141554371] [planner_server]: Destroying bond (planner_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375865.298149237] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375865.569686010] [controller_server]: Destroying bond (controller_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375865.684456953] [collision_monitor]: [FootprintApproach]: Destroying Polygon\n[component_container_isolated-1] [INFO] [1796375865.686816083] [collision_monitor]: [scan]: Destroying Scan\n[component_container_isolated-1] [INFO] [1796375865.689448745] [collision_monitor]: [pointcloud]: Destroying PointCloud\n[component_container_isolated-1] [INFO] [1796375866.783477742] [lifecycle_manager_navigation]: \u001b[34m\u001b[1mDestroying lifecycle service clients\u001b[0m\u001b[0m\n[component_container_isolated-1] [INFO] [1796375866.815623785] [nav2_container]: Lifecycle shutdown complete: lifecycle_manager_navigation\n[component_container_isolated-1] [INFO] [1796375866.824095719] [map_server]: Destroying bond (map_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375866.940594462] [lifecycle_manager_localization]: \u001b[34m\u001b[1mDestroying lifecycle service clients\u001b[0m\u001b[0m\n[component_container_isolated-1] [INFO] [1796375866.947920240] [nav2_container]: Lifecycle shutdown complete: lifecycle_manager_localization\n[component_container_isolated-1] [INFO] [1796375866.980907201] [waypoint_follower]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.012368328] [bt_navigator]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.057823180] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation\n[component_container_isolated-1] [INFO] [1796375867.085965879] [behavior_server]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.102398434] [collision_monitor]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.156395545] [planner_server]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.166353953] [velocity_smoother]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.194029444] [smoother_server]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.218566659] [local_costmap.local_costmap]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.236472311] [controller_server]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.246021428] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization\n[component_container_isolated-1] [INFO] [1796375867.260386036] [map_server]: Destroying bond (map_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796375867.262286298] [map_server]: Destroying\n[component_container_isolated-1] [INFO] [1796375867.462259178] [nav2_container]: All components destroyed with context still valid\n",
+      "original_launch.log": "1796375606.0891266 [INFO] [launch]: All log files can be found below /home/ros/.ros/log/2026-12-04-09-13-26-087555-docker-desktop-10886\n1796375606.0894158 [INFO] [launch]: Default logging verbosity is set to INFO\n1796375609.9566576 [INFO] [component_container_isolated-1]: process started with pid [10938]\n1796375609.9568272 [INFO] [plan_footprint_viz-2]: process started with pid [10940]\n1796375610.1675723 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'\n1796375610.1983595 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'\n1796375610.2843931 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'\n1796375610.3023698 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'\n1796375610.3212891 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'\n1796375610.3477952 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'\n1796375610.3668714 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'\n1796375610.3921521 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'\n1796375610.4023538 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'\n1796375610.4195571 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'\n1796375610.4330611 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'\n1796375860.7855492 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)\n1796375862.6393726 [INFO] [plan_footprint_viz-2]: process has finished cleanly [pid 10940]\n1796375862.6403449 [INFO] [component_container_isolated-1]: sending signal 'SIGINT' to process[component_container_isolated-1]\n1796375867.7340813 [INFO] [component_container_isolated-1]: process has finished cleanly [pid 10938]\n"
+    },
+    "restart_signal_fixed_3": {
+      "passed": true,
+      "arguments": {
+        "launch_pid": 13652,
+        "mode": "signal",
+        "interrupt_map": "/tmp/nav2-live-map-switch/final_mixed/map_1_6000x4000.yaml",
+        "output": "/tmp/nav2-live-map-switch/restart_signal_fixed_3",
+        "require_component_destructors": true
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/opt/ros/humble/bin/ros2",
+        "launch",
+        "simulation_launcher",
+        "nav2_only.launch.py"
+      ],
+      "original_launch_pid": 13652,
+      "original_children": [
+        13723,
+        13725
+      ],
+      "load_in_progress_at_signal": true,
+      "signal_delivery": "launch process group",
+      "stop_seconds": 5.56675832500332,
+      "survivors": [],
+      "exit_errors": [],
+      "stop_clean": true,
+      "component_teardown_complete": true,
+      "destructed_nodes": [
+        "waypoint_follower",
+        "collision_monitor",
+        "bt_navigator",
+        "velocity_smoother",
+        "behavior_server",
+        "local_costmap.local_costmap",
+        "controller_server",
+        "planner_server",
+        "map_server",
+        "smoother_server"
+      ],
+      "forced_cleanup": [],
+      "restarted_launch_pid": 16180,
+      "restart_ready": true,
+      "restart_seconds": 15.495253220986342,
+      "component_teardown.log": "[component_container_isolated-1] [INFO] [1796376064.334715588] [nav2_container]: Stop requested; shutting down with ROS context still valid\n[component_container_isolated-1] [INFO] [1796376064.947757882] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376065.088811331] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376065.256713102] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376065.465756322] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376065.649177791] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376065.954057849] [planner_server]: Destroying bond (planner_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376066.074195390] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376066.306017686] [controller_server]: Destroying bond (controller_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376066.443515591] [collision_monitor]: [FootprintApproach]: Destroying Polygon\n[component_container_isolated-1] [INFO] [1796376066.447725067] [collision_monitor]: [scan]: Destroying Scan\n[component_container_isolated-1] [INFO] [1796376066.453006028] [collision_monitor]: [pointcloud]: Destroying PointCloud\n[component_container_isolated-1] [INFO] [1796376068.237954913] [lifecycle_manager_navigation]: \u001b[34m\u001b[1mDestroying lifecycle service clients\u001b[0m\u001b[0m\n[component_container_isolated-1] [INFO] [1796376068.284487527] [nav2_container]: Lifecycle shutdown complete: lifecycle_manager_navigation\n[component_container_isolated-1] [INFO] [1796376068.303806281] [map_server]: Destroying bond (map_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376068.926416775] [lifecycle_manager_localization]: \u001b[34m\u001b[1mDestroying lifecycle service clients\u001b[0m\u001b[0m\n[component_container_isolated-1] [INFO] [1796376068.933711899] [nav2_container]: Lifecycle shutdown complete: lifecycle_manager_localization\n[component_container_isolated-1] [INFO] [1796376068.959968508] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation\n[component_container_isolated-1] [INFO] [1796376069.005664733] [waypoint_follower]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.042320000] [collision_monitor]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.074585420] [bt_navigator]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.133284119] [velocity_smoother]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.155261592] [behavior_server]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.185952207] [local_costmap.local_costmap]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.210439889] [controller_server]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.232550674] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization\n[component_container_isolated-1] [INFO] [1796376069.271791049] [planner_server]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.293186132] [map_server]: Destroying bond (map_server) to lifecycle manager.\n[component_container_isolated-1] [INFO] [1796376069.293541326] [map_server]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.403732341] [smoother_server]: Destroying\n[component_container_isolated-1] [INFO] [1796376069.416354914] [nav2_container]: All components destroyed with context still valid\n",
+      "original_launch.log": "1796375868.4303286 [INFO] [launch]: All log files can be found below /home/ros/.ros/log/2026-12-04-09-17-48-427722-docker-desktop-13652\n1796375868.4305623 [INFO] [launch]: Default logging verbosity is set to INFO\n1796375872.7114151 [INFO] [component_container_isolated-1]: process started with pid [13723]\n1796375872.7116125 [INFO] [plan_footprint_viz-2]: process started with pid [13725]\n1796375872.9069512 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'\n1796375872.9338253 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'\n1796375873.0145080 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'\n1796375873.0190153 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'\n1796375873.0563426 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'\n1796375873.0780604 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'\n1796375873.0884526 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'\n1796375873.1154132 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'\n1796375873.1450644 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'\n1796375873.1694551 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'\n1796375873.1930645 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'\n1796376064.3166361 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)\n1796376064.8536704 [INFO] [plan_footprint_viz-2]: process has finished cleanly [pid 13725]\n1796376064.8611116 [INFO] [component_container_isolated-1]: sending signal 'SIGINT' to process[component_container_isolated-1]\n1796376069.6376402 [INFO] [component_container_isolated-1]: process has finished cleanly [pid 13723]\n"
+    }
+  },
+  "passed_complete_switches": 56,
+  "component_shutdown_regression": {
+    "passed": true,
+    "arguments": {
+      "container_executable": "/workspaces/capella_coverage_server/install/lib/nav2_util/component_container_isolated",
+      "delay_library": "/workspaces/capella_coverage_server/build/nav2_map_server/libmap_switch_transport_delay.so",
+      "output": "/workspaces/capella_coverage_server/build/nav2_map_server/map_switch_shutdown_results",
+      "domain_id": 185
+    },
+    "stop_seconds": 4.802570231986465,
+    "exit_code": 0
+  },
+  "component_shutdown_regression_log": "1796376295.076674 [185] component_: selected interface \"lo\" is not multicast-capable: disabling multicast\n[INFO] [1796376295.224240100] [shutdown_test_18346.test_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libmap_server_core.so\n[INFO] [1796376295.251637520] [shutdown_test_18346.test_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>\n[INFO] [1796376295.251827099] [shutdown_test_18346.test_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>\n[INFO] [1796376295.251846893] [shutdown_test_18346.test_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>\n[INFO] [1796376295.258851955] [shutdown_test_18346.map_server]: \n\tmap_server lifecycle node launched. \n\tWaiting on external lifecycle transitions to activate\n\tSee https://design.ros2.org/articles/node_lifecycle.html for more information.\n[INFO] [1796376295.259148410] [shutdown_test_18346.map_server]: Creating\n[INFO] [1796376295.260457164] [shutdown_test_18346.test_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libnav2_lifecycle_manager_core.so\n[INFO] [1796376295.261513478] [shutdown_test_18346.test_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>\n[INFO] [1796376295.261566989] [shutdown_test_18346.test_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>\n[INFO] [1796376295.269219440] [shutdown_test_18346.lifecycle_manager_localization]: Creating\n[INFO] [1796376295.272857826] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mCreating and initializing lifecycle service clients\u001b[0m\u001b[0m\n[INFO] [1796376295.275346444] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mStarting managed nodes bringup...\u001b[0m\u001b[0m\n[INFO] [1796376295.275454474] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mConfiguring map_server\u001b[0m\u001b[0m\n[INFO] [1796376295.275745099] [shutdown_test_18346.map_server]: Configuring\n[INFO] [1796376295.275782426] [shutdown_test_18346.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service\n[INFO] [1796376295.280113880] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mActivating map_server\u001b[0m\u001b[0m\n[INFO] [1796376295.281116910] [shutdown_test_18346.map_server]: Activating\n[INFO] [1796376295.283416303] [shutdown_test_18346.map_server]: Created bond on independent executor (/shutdown_test_18346/bond)\n[INFO] [1796376295.387891793] [shutdown_test_18346.lifecycle_manager_localization]: Server map_server connected with bond.\n[INFO] [1796376295.387958993] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mManaged nodes are active\u001b[0m\u001b[0m\n[INFO] [1796376295.387973255] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mCreating bond timer...\u001b[0m\u001b[0m\n[INFO] [1796376296.162484167] [shutdown_test_18346.map_server]: Handling LoadMap request\n[INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/build/nav2_map_server/map_switch_shutdown_results/map_0_96x64.yaml\n[DEBUG] [map_io]: resolution: 0.1\n[DEBUG] [map_io]: origin[0]: 1\n[DEBUG] [map_io]: origin[1]: -2\n[DEBUG] [map_io]: origin[2]: 0\n[DEBUG] [map_io]: free_thresh: 0.196\n[DEBUG] [map_io]: occupied_thresh: 0.65\n[DEBUG] [map_io]: mode: trinary\n[DEBUG] [map_io]: negate: 0\n[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/build/nav2_map_server/map_switch_shutdown_results/map_0_96x64.png\n[DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/build/nav2_map_server/map_switch_shutdown_results/map_0_96x64.png: 96 X 64 map @ 0.1 m/cell\n[map_switch_fault] delaying /shutdown_test_18346/map by 4.500 s\n[INFO] [1796376296.240086121] [shutdown_test_18346.test_container]: Stop requested; shutting down with ROS context still valid\n[INFO] [1796376297.244089041] [shutdown_test_18346.test_container]: lifecycle_manager_navigation absent, skipping lifecycle request\n[INFO] [1796376300.695544598] [shutdown_test_18346.map_server]: LoadMap prepared in 0.033 s, publish took 4.500 s, callback total 4.533 s (96 x 64); service response transport follows callback\n[INFO] [1796376300.699660535] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mTerminating bond timer...\u001b[0m\u001b[0m\n[INFO] [1796376300.699806302] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mShutting down managed nodes...\u001b[0m\u001b[0m\n[INFO] [1796376300.699823911] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mDeactivate, cleanup, and shutdown nodes\u001b[0m\u001b[0m\n[INFO] [1796376300.699835432] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mDeactivating map_server\u001b[0m\u001b[0m\n[INFO] [1796376300.700290535] [shutdown_test_18346.map_server]: Deactivating\n[INFO] [1796376300.700592455] [shutdown_test_18346.map_server]: Destroying bond (map_server) to lifecycle manager.\n[INFO] [1796376300.796722238] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mCleaning up map_server\u001b[0m\u001b[0m\n[INFO] [1796376300.796925102] [shutdown_test_18346.map_server]: Cleaning up\n[INFO] [1796376300.797273429] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mShutting down map_server\u001b[0m\u001b[0m\n[INFO] [1796376300.797337529] [shutdown_test_18346.map_server]: Shutting down\n[INFO] [1796376300.797386470] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mDestroying lifecycle service clients\u001b[0m\u001b[0m\n[INFO] [1796376300.797515178] [shutdown_test_18346.lifecycle_manager_localization]: \u001b[34m\u001b[1mManaged nodes have been shut down\u001b[0m\u001b[0m\n[INFO] [1796376300.797576472] [shutdown_test_18346.test_container]: Lifecycle shutdown complete: lifecycle_manager_localization\n[INFO] [1796376300.800196327] [shutdown_test_18346.test_container]: Stopping component executors before component destruction\n[INFO] [1796376300.801697795] [shutdown_test_18346.lifecycle_manager_localization]: Destroying lifecycle_manager_localization\n[INFO] [1796376300.809565035] [shutdown_test_18346.map_server]: Destroying bond (map_server) to lifecycle manager.\n[INFO] [1796376300.809752863] [shutdown_test_18346.map_server]: Destroying\n[INFO] [1796376300.811197359] [shutdown_test_18346.test_container]: All components destroyed with context still valid\n",
+  "test_logs": {
+    "combined_ctest": "Internal ctest changing into directory: /workspaces/capella_coverage_server/build/nav2_map_server\nTest project /workspaces/capella_coverage_server/build/nav2_map_server\n      Start  1: test_map_switch_publish_heartbeat\n 1/10 Test  #1: test_map_switch_publish_heartbeat ....   Passed   13.86 sec\n      Start  2: test_map_switch_response_heartbeat\n 2/10 Test  #2: test_map_switch_response_heartbeat ...   Passed   18.39 sec\n      Start  3: test_composed_map_switch_shutdown\n 3/10 Test  #3: test_composed_map_switch_shutdown ....   Passed    6.86 sec\n      Start  4: cppcheck\n 4/10 Test  #4: cppcheck .............................   Passed    1.24 sec\n      Start  5: cpplint\n 5/10 Test  #5: cpplint ..............................   Passed    0.99 sec\n      Start  6: flake8\n 6/10 Test  #6: flake8 ...............................***Failed    0.93 sec\n-- run_test.py: invoking following command in '/workspaces/capella_coverage_server/src/navigation2/nav2_map_server':\n - /opt/ros/humble/bin/ament_flake8 --xunit-file /workspaces/capella_coverage_server/build/nav2_map_server/test_results/nav2_map_server/flake8.xunit.xml\n                                                  captured, re.MULTILINE)\n                                                  ^\n1     E128 continuation line under-indented for visual indent\n\n./test/stress/nav2_restart_probe.py:129:51: E128 continuation line under-indented for visual indent\n\n\n9 files checked\n1 errors\n\n'E'-type errors: 1\n\nChecked files:\n\n* ./launch/map_saver_server.launch.py\n* ./test/stress/live_map_switch_stress.py\n* ./test/stress/component_shutdown_regression.py\n* ./test/stress/nav2_restart_probe.py\n* ./test/stress/map_switch_stress.py\n* ./test/component/test_map_server_launch.py\n* ./test/component/test_map_saver_launch.py\n* ./test/test_launch_files/map_saver_node.launch.py\n* ./test/test_launch_files/map_server_node.launch.py\n-- run_test.py: return code 1\n-- run_test.py: verify result file '/workspaces/capella_coverage_server/build/nav2_map_server/test_results/nav2_map_server/flake8.xunit.xml'\n\n      Start  7: lint_cmake\n 7/10 Test  #7: lint_cmake ...........................   Passed    0.29 sec\n      Start  8: pep257\n 8/10 Test  #8: pep257 ...............................   Passed    0.68 sec\n      Start  9: uncrustify\n 9/10 Test  #9: uncrustify ...........................   Passed    0.79 sec\n      Start 10: xmllint\n10/10 Test #10: xmllint ..............................   Passed    1.50 sec\n\n90% tests passed, 1 tests failed out of 10\n\nLabel Time Summary:\ncppcheck      =   1.24 sec*proc (1 test)\ncpplint       =   0.99 sec*proc (1 test)\nflake8        =   0.93 sec*proc (1 test)\nlint_cmake    =   0.29 sec*proc (1 test)\nlinter        =   6.41 sec*proc (7 tests)\npep257        =   0.68 sec*proc (1 test)\nuncrustify    =   0.79 sec*proc (1 test)\nxmllint       =   1.50 sec*proc (1 test)\n\nTotal Test time (real) =  45.60 sec\n\nThe following tests FAILED:\n\t  6 - flake8 (Failed)\nErrors while running CTest\n",
+    "flake8_after_format_fix": "Internal ctest changing into directory: /workspaces/capella_coverage_server/build/nav2_map_server\nTest project /workspaces/capella_coverage_server/build/nav2_map_server\n    Start 6: flake8\n1/1 Test #6: flake8 ...........................   Passed    1.16 sec\n\n100% tests passed, 0 tests failed out of 1\n\nLabel Time Summary:\nflake8    =   1.16 sec*proc (1 test)\nlinter    =   1.16 sec*proc (1 test)\n\nTotal Test time (real) =   1.17 sec\n",
+    "last_regression_and_flake8": "Internal ctest changing into directory: /workspaces/capella_coverage_server/build/nav2_map_server\nTest project /workspaces/capella_coverage_server/build/nav2_map_server\n    Start 3: test_composed_map_switch_shutdown\n1/2 Test #3: test_composed_map_switch_shutdown ...   Passed    6.38 sec\n    Start 6: flake8\n2/2 Test #6: flake8 ..............................   Passed    0.77 sec\n\n100% tests passed, 0 tests failed out of 2\n\nLabel Time Summary:\nflake8    =   0.77 sec*proc (1 test)\nlinter    =   0.77 sec*proc (1 test)\n\nTotal Test time (real) =   7.17 sec\n"
+  },
+  "binary_sha256": "4c134db28aab6bb48bf349879658c8b921acd24674ff140bb3a903ff15fef6c3",
+  "final_state": {
+    "states": {
+      "map_server": 3,
+      "controller_server": 3,
+      "planner_server": 3,
+      "smoother_server": 3,
+      "bt_navigator": 3,
+      "behavior_server": 3,
+      "waypoint_follower": 3,
+      "collision_monitor": 3,
+      "velocity_smoother": 3
+    },
+    "startup_map_matches_original": true,
+    "restore_seconds": 0.1420471839956008,
+    "restored_map_sha256": "6963984dbbcab1b96b3e79e90e92cdee798646ef5a56594ff1f5e961692a9eab",
+    "global_costmap": {
+      "width": 1245,
+      "height": 757,
+      "resolution": 0.05000000074505806,
+      "origin_x": -13.8,
+      "origin_y": -24.6
+    },
+    "states_after_restore": {
+      "map_server": 3,
+      "controller_server": 3,
+      "planner_server": 3,
+      "smoother_server": 3,
+      "bt_navigator": 3,
+      "behavior_server": 3,
+      "waypoint_follower": 3,
+      "collision_monitor": 3,
+      "velocity_smoother": 3
+    },
+    "map_to_base_link_available": true,
+    "robot_xy": [
+      0.020066688666673826,
+      -0.012185499326643923
+    ],
+    "map_server_node_count": 1,
+    "map_server_bond_node_count": 1,
+    "running_launches": [
+      {
+        "pid": 6605,
+        "command": [
+          "/usr/bin/python3",
+          "/opt/ros/humble/bin/ros2",
+          "launch",
+          "simulation_launcher",
+          "nav2.launch.py"
+        ]
+      },
+      {
+        "pid": 6606,
+        "command": [
+          "/usr/bin/python3",
+          "/opt/ros/humble/bin/ros2",
+          "launch",
+          "collision_recover_pkg",
+          "launch.py"
+        ]
+      },
+      {
+        "pid": 6607,
+        "command": [
+          "/usr/bin/python3",
+          "/opt/ros/humble/bin/ros2",
+          "launch",
+          "capella_ros_launcher",
+          "sim_capella_wr_lidar_cartographer_localization.launch.py"
+        ]
+      },
+      {
+        "pid": 16180,
+        "command": [
+          "/usr/bin/python3",
+          "/opt/ros/humble/bin/ros2",
+          "launch",
+          "simulation_launcher",
+          "nav2_only.launch.py"
+        ]
+      }
+    ],
+    "available_memory_mb": 2948.390625,
+    "passed": true
+  },
+  "checks": {
+    "functional_regressions": "publish heartbeat, response heartbeat and composed in-flight shutdown passed",
+    "static_checks": "seven static checks passed; flake8 was rerun after a formatting correction",
+    "container_build": "cmake --build build/nav2_util --target component_container_isolated -j 2 passed",
+    "container_source_style": "ament_uncrustify, ament_cpplint, ament_lint_cmake passed",
+    "bringup_launch_syntax": "ast.parse passed"
+  }
+}

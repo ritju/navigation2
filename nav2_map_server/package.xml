@@ -32,6 +32,17 @@
   <test_depend>ament_cmake_pytest</test_depend>
   <test_depend>launch</test_depend>
   <test_depend>launch_testing</test_depend>
+  <test_depend>rcl</test_depend>
+  <test_depend>rclpy</test_depend>
+  <test_depend>bond</test_depend>
+  <test_depend>lifecycle_msgs</test_depend>
+  <test_depend>nav2_lifecycle_manager</test_depend>
+  <test_depend>python3-pil</test_depend>
+  <test_depend>python3-psutil</test_depend>
+  <test_depend>composition_interfaces</test_depend>
+  <test_depend>ament_index_python</test_depend>
+  <test_depend>rcl_interfaces</test_depend>
+  <test_depend>std_srvs</test_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

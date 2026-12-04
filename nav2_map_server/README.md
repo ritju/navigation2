@@ -141,3 +141,6 @@ $ ros2 service call /map_server/load_map nav2_msgs/srv/LoadMap "{map_url: /ros/m
 $ ros2 service call /map_saver/save_map nav2_msgs/srv/SaveMap "{map_topic: map, map_url: my_map, image_format: pgm, map_mode: trinary, free_thresh: 0.25, occupied_thresh: 0.65}"
 ```
 
+Large-map switching tests, heartbeat isolation, and measured results are documented in
+[大地图切换可靠性测试与心跳隔离](docs/map_switch_reliability.md).
+
