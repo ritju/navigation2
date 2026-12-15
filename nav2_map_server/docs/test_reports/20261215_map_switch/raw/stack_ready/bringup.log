@@ -1,0 +1,491 @@
+1797303207.184680 [91] path_check: selected interface "lo" is not multicast-capable: disabling multicast
+1797303207.187437 [91] collision_: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797303207.209418585] [collision_recover_node]: collision_recover_node (teb_costmap_obstacles-based) initialized (debug=false)
+[INFO] [1797303207.403338077] [collision_recover_node]: No obstacles received, do not check for collision.
+[INFO] [launch]: All log files can be found below /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack_ready/ros/2026-12-15-02-53-27-649284-docker-desktop-23214
+[INFO] [launch]: Default logging verbosity is set to INFO
+Not set controller_cmd_vel_nav_topic name: Single/Multi ! Use default value Single !
+1797303208.421495 [91]       ros2: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797303209.529909567] [collision_recover_node]: No obstacles received, do not check for collision.
+Not set controller_cmd_vel_nav_topic name: Single/Multi ! Use default value Single !
+前轮转向=False：沿用 cmd_vel_nav_ctr → collision_monitor → cmd_vel_nav → velocity_smoother → cmd_vel
+[INFO] [1797303211.600871396] [collision_recover_node]: No obstacles received, do not check for collision.
+[INFO] [component_container_isolated-1]: process started with pid [23357]
+[component_container_isolated-1] 1797303213.326220 [91] component_: selected interface "lo" is not multicast-capable: disabling multicast
+[component_container_isolated-1] [INFO] [1797303213.383180703] [nav2_container]: Load Library: /opt/ros/humble/lib/libsmoother_server_core.so
+[component_container_isolated-1] [INFO] [1797303213.392826037] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-1] [INFO] [1797303213.394263101] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-1] [INFO] [1797303213.403687562] [smoother_server]: 
+[component_container_isolated-1] 	smoother_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.407518619] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.413743997] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libplanner_server_core.so
+[component_container_isolated-1] [INFO] [1797303213.420740187] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-1] [INFO] [1797303213.423549857] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-1] [INFO] [1797303213.433555063] [planner_server]: 
+[component_container_isolated-1] 	planner_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.441182531] [planner_server]: 创建中
+[component_container_isolated-1] [INFO] [1797303213.458533038] [global_costmap.global_costmap]: 
+[component_container_isolated-1] 	global_costmap lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.459748835] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.463720738] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libmap_server_core.so
+[component_container_isolated-1] [INFO] [1797303213.478274693] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-1] [INFO] [1797303213.479001770] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-1] [INFO] [1797303213.479023846] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-1] [INFO] [1797303213.487761532] [map_server]: 
+[component_container_isolated-1] 	map_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.488244457] [map_server]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.489442526] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libbehavior_server_core.so
+[component_container_isolated-1] [INFO] [1797303213.492581080] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-1] [INFO] [1797303213.493224844] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-1] [INFO] [1797303213.501929875] [behavior_server]: 
+[component_container_isolated-1] 	behavior_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.507022560] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libnav2_lifecycle_manager_core.so
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.508913195] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1797303213.508976765] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1797303213.515903831] [lifecycle_manager_localization]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.520611612] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libbt_navigator_core.so
+[component_container_isolated-1] [INFO] [1797303213.521492124] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.522458265] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-1] [INFO] [1797303213.522505398] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-1] [INFO] [1797303213.526922569] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.527044619] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.531194963] [bt_navigator]: 
+[component_container_isolated-1] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.531453295] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.536703533] [nav2_container]: Load Library: /opt/ros/humble/lib/libwaypoint_follower_core.so
+[component_container_isolated-1] [INFO] [1797303213.539231347] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-1] [INFO] [1797303213.539299304] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-1] [INFO] [1797303213.539367390] [map_server]: Configuring
+[component_container_isolated-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.yaml
+[component_container_isolated-1] [DEBUG] [map_io]: resolution: 0.05
+[component_container_isolated-1] [DEBUG] [map_io]: origin[0]: -20.2
+[component_container_isolated-1] [DEBUG] [map_io]: origin[1]: -24.7
+[component_container_isolated-1] [DEBUG] [map_io]: origin[2]: 0
+[component_container_isolated-1] [DEBUG] [map_io]: free_thresh: 0.25
+[component_container_isolated-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-1] [DEBUG] [map_io]: mode: trinary
+[component_container_isolated-1] [DEBUG] [map_io]: negate: 0
+[component_container_isolated-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.pgm
+[component_container_isolated-1] [INFO] [1797303213.547561783] [waypoint_follower]: 
+[component_container_isolated-1] 	waypoint_follower lifecycle node launched. 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.548213096] [waypoint_follower]: Creating
+[component_container_isolated-1] [INFO] [1797303213.563824502] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libcontroller_server_core.so
+[component_container_isolated-1] [INFO] [1797303213.566317637] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-1] [INFO] [1797303213.566407637] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-1] [INFO] [1797303213.575362021] [controller_server]: 
+[component_container_isolated-1] 	controller_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.579110488] [controller_server]: Creating controller server
+[component_container_isolated-1] [INFO] [1797303213.588248074] [local_costmap.local_costmap]: 
+[component_container_isolated-1] 	local_costmap lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.588663296] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.595327200] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libvelocity_smoother_core.so
+[component_container_isolated-1] [INFO] [1797303213.596923080] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-1] [INFO] [1797303213.596983800] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-1] [INFO] [1797303213.607289334] [velocity_smoother]: 
+[component_container_isolated-1] 	velocity_smoother lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.614982260] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libcollision_monitor_core.so
+[component_container_isolated-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.pgm: 981 X 920 map @ 0.05 m/cell
+[component_container_isolated-1] [INFO] [1797303213.621965340] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-1] [INFO] [1797303213.622179295] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-1] [INFO] [1797303213.627993962] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.628843984] [map_server]: Activating
+[component_container_isolated-1] [INFO] [1797303213.631673292] [collision_monitor]: 
+[component_container_isolated-1] 	collision_monitor lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303213.632472716] [map_server]: Created bond on independent executor (/bond)
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.635802855] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1797303213.635935228] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1797303213.642758012] [lifecycle_manager_navigation]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303213.647002022] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.657901920] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.658114685] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.658430383] [controller_server]: Configuring controller interface
+[component_container_isolated-1] [INFO] [1797303213.663387798] [controller_server]: getting goal checker plugins..
+[component_container_isolated-1] [INFO] [1797303213.663718131] [controller_server]: Controller frequency set to 10.0000Hz
+[component_container_isolated-1] [INFO] [1797303213.663833451] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-1] [INFO] [1797303213.668328938] [local_costmap.local_costmap]: Using plugin "static_layer"
+[component_container_isolated-1] [INFO] [1797303213.677831954] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-1] [INFO] [1797303213.680389544] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 981 X 920 at 0.050000 m/pix
+[component_container_isolated-1] [INFO] [1797303213.682861973] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-1] [INFO] [1797303213.682980870] [local_costmap.local_costmap]: Using plugin "rgbd_obstacle_layer"
+[INFO] [1797303213.702599497] [collision_recover_node]: No obstacles received, do not check for collision.
+[component_container_isolated-1] [INFO] [1797303213.717158720] [local_costmap.local_costmap]: rgbd_obstacle_layer being initialized as SpatioTemporalVoxelLayer!
+[component_container_isolated-1] [INFO] [1797303213.717329908] [local_costmap.local_costmap]: rgbd_obstacle_layer's global frame is map.
+[component_container_isolated-1] [INFO] [1797303213.729025764] [local_costmap.local_costmap]: rgbd_obstacle_layer loaded parameters from parameter server.
+[component_container_isolated-1] [INFO] [1797303213.731636116] [local_costmap.local_costmap]: rgbd_obstacle_layer created underlying voxel grid.
+[component_container_isolated-1] [INFO] [1797303213.733161515] [ignore_polygon_manager]: ignore_width=20, ignore_range=5.20, debug_mode=1, ignore_height_above=0.20
+[component_container_isolated-1] [INFO] [1797303213.734425964] [ignore_polygon_manager]: Subscribed to edge_reference_paths_no_collision_check
+[component_container_isolated-1] [INFO] [1797303213.734793117] [ignore_polygon_manager]: Debug mode enabled: publishing collision points to 'local_costmap/rgbd_obstacle_layer/collision_points' topic
+[component_container_isolated-1] [INFO] [1797303213.734819835] [local_costmap.local_costmap]: rgbd_obstacle_layer ignore polygon manager created.
+[component_container_isolated-1] [INFO] [1797303213.739070324] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303213.739160860] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.739190485] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1797303213.745419379] [local_costmap.local_costmap]: Voxel filter activated.
+[component_container_isolated-1] [INFO] [1797303213.753961866] [local_costmap.local_costmap]: Voxel filter activated.
+[component_container_isolated-1] [INFO] [1797303213.756572219] [local_costmap.local_costmap]: rgbd_obstacle_layer initialization complete!
+[component_container_isolated-1] [INFO] [1797303213.757478201] [local_costmap.local_costmap]: Initialized plugin "rgbd_obstacle_layer"
+[component_container_isolated-1] [INFO] [1797303213.757551472] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1797303213.760312946] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1797303213.761818410] [local_costmap.local_costmap]: Using costmap filter "keepout_filter_1"
+[component_container_isolated-1] [INFO] [1797303213.767824439] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter_1"
+[component_container_isolated-1] [INFO] [1797303213.769150306] [local_costmap.local_costmap]: Using costmap filter "keepout_filter_2"
+[component_container_isolated-1] [INFO] [1797303213.771398748] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter_2"
+[component_container_isolated-1] [INFO] [1797303213.771496682] [local_costmap.local_costmap]: Using costmap filter "keepout_filter_3"
+[component_container_isolated-1] [INFO] [1797303213.773990598] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter_3"
+[component_container_isolated-1] [INFO] [1797303213.792982536] [controller_server]: Created progress_checker : progress_checker of type teb_local_planner::BoundedProgressChecker
+[component_container_isolated-1] [INFO] [1797303213.796702708] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-1] [INFO] [1797303213.799613470] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container_isolated-1] [INFO] [1797303213.802445859] [controller_server]: Created controller : FollowPath of type teb_local_planner::TebLocalPlannerROS
+[component_container_isolated-1] [WARN] [1797303213.802954258] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[component_container_isolated-1] [INFO] [1797303213.862334154] [TEBLocalPlanner]: Footprint model 'polygon' loaded for trajectory optimization.
+[component_container_isolated-1] [INFO] [1797303213.862383050] [controller_server]: 初始化: 全局路径前视距离 (max_global_plan_lookahead_dist) 5.00 m, max_vel_x: 0.70
+[component_container_isolated-1] [INFO] [1797303213.867107074] [controller_server]: 已启用多拓扑并行规划 (distinctive topologies)
+[component_container_isolated-1] [INFO] [1797303213.971835100] [controller_server]: 代价地图转换插件库路径: /workspaces/capella_coverage_server/install/lib/libcostmap_converter.so
+[component_container_isolated-1] [INFO] [1797303213.978776461] [controller_server]: CostmapToPolygonsDBSMCCH parameters loaded: cluster_max_distance=0.20, cluster_min_pts=1, cluster_max_pts=100, convex_hull_min_pt_separation=0.10, global_frame=map
+[component_container_isolated-1] [INFO] [1797303213.986278448] [controller_server]: 已加载代价地图转换插件: costmap_converter::CostmapToPolygonsDBSMCCH
+[component_container_isolated-1] [INFO] [1797303213.997329944] [controller_server]: TEB 独立订阅动态障碍话题 /dynamic_obstacles（PATH 停车门控，不并入 obstacles）
+[component_container_isolated-1] [INFO] [1797303214.001141105] [controller_server]: TEB 已订阅 /vehicle_poses_around 话题
+[component_container_isolated-1] [INFO] [1797303214.001665928] [controller_server]: TEB 已订阅 /nav/speed_limit 话题
+[component_container_isolated-1] [INFO] [1797303214.013950446] [controller_server]: 狭窄通道: TEB 已订阅 /narrow_passages，forward_drive 正常=100.00，窄通道=1.00，Marker 话题 teb_narrow_passages_markers
+[component_container_isolated-1] [INFO] [1797303214.016385794] [controller_server]: TEB 已订阅 /enable_backward，true 时强制倒车友好参数
+[component_container_isolated-1] [INFO] [1797303214.016765733] [controller_server]: /backward_mode 已发布: false (前进)
+[component_container_isolated-1] [INFO] [1797303214.016795012] [controller_server]: TEB 已发布 /backward_mode（仅几何倒车检测），lookahead=6.00 arc_length_ratio=0.30 backward_check_duration=1.00 backward_check_num=2
+[component_container_isolated-1] [INFO] [1797303214.017321198] [controller_server]: TEB 订阅前向 LaserScan 贴边 protrusion 检测，话题：/front_scan
+[component_container_isolated-1] [INFO] [1797303214.017514465] [controller_server]: TEB 创建 /teb_vehicle_scan_grid 话题
+[component_container_isolated-1] [INFO] [1797303214.029049109] [controller_server]: TEB 创建发布话题 /teb_selected_wall_line、/teb_monitor_corridor_markers、/teb_protruding_obstacle_markers、/teb_corner_approach_footprint_markers、/teb_collision_footprint_markers、/teb_near_horizon_debug、/teb_path_wait_debug、/edge_distance、/teb_transformed_path、/teb_global_plan、/teb_transformed_plan_safe_terminal、/teb_last_occupied_goal_stop
+[component_container_isolated-1] [INFO] [1797303214.029593290] [controller_server]: 已创建 static_layer 参数客户端
+[component_container_isolated-1] [INFO] [1797303214.030688904] [controller_server]: 已创建局部/全局代价地图 footprint 参数客户端
+[component_container_isolated-1] [INFO] [1797303214.033407265] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-1] [INFO] [1797303214.038633672] [controller_server]: Subscribed velocity gate topics: /is_pipes_and_wires_in_path, /backward_mode, /cleaning_tool_fully_retracted
+[component_container_isolated-1] [INFO] [1797303214.039301137] [controller_server]: /backward_mode: false (forward)
+[component_container_isolated-1] [INFO] [1797303214.039596213] [controller_server]: 已保存局部代价地图 footprint: [[1.15, 0.65], [1.15, -0.65], [-0.68, -0.65], [-0.68, 0.65]]
+[component_container_isolated-1] [INFO] [1797303214.047032541] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303214.048059173] [smoother_server]: Configuring smoother server
+[component_container_isolated-1] [INFO] [1797303214.070543764] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-1] [INFO] [1797303214.077896967] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[component_container_isolated-1] [INFO] [1797303214.095310315] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303214.097097476] [planner_server]: 配置中
+[component_container_isolated-1] [INFO] [1797303214.136338907] [ignore_polygon_manager]: ignore_width=20, ignore_range=5.20, debug_mode=1, ignore_height_above=0.20
+[component_container_isolated-1] [INFO] [1797303214.136666302] [ignore_polygon_manager]: Subscribed to edge_reference_paths_no_collision_check
+[component_container_isolated-1] [INFO] [1797303214.138381178] [ignore_polygon_manager]: Debug mode enabled: publishing collision points to 'global_costmap/rgbd_obstacle_layer/collision_points' topic
+[component_container_isolated-1] [INFO] [1797303214.207042092] [planner_server]: 已创建全局规划器插件 GridBased of type nav2_smac_planner/SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303214.207282304] [controller_server]: 已保存全局代价地图 footprint: [[1.15, 0.7], [1.15, -0.7], [-0.68, -0.7], [-0.68, 0.7]]
+[component_container_isolated-1] [INFO] [1797303214.209671284] [planner_server]: 配置中 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303214.225328425] [planner_server]: 启发式查找表尺寸为偶数（当前=200.000000），将增加 1 调整为奇数
+[INFO] [1797303214.278918209] [collision_recover_node]: Failed to get footprint, do not check for collision.
+[INFO] [1797303216.391128319] [collision_recover_node]: Failed to get footprint, do not check for collision.
+[component_container_isolated-1] [INFO] [1797303218.265638746] [planner_server]: 狭窄通道: 已预计算 DUBIN / REEDS_SHEPP 两套距离启发式缓存 (lookup_dim=201, angle_bins=72)
+[component_container_isolated-1] [INFO] [1797303218.278962338] [planner_server]: 狭窄通道: 已订阅 /narrow_passages，默认非窄通道模式(DUBIN)
+[component_container_isolated-1] [INFO] [1797303218.280461605] [planner_server]: 已订阅 /enable_backward，true 时强制 REEDS_SHEPP 倒车规划
+[component_container_isolated-1] [INFO] [1797303218.280545915] [planner_server]: 插件配置完成：GridBased，类型为 SmacPlannerHybrid；最大迭代=10000000，接近阶段最大迭代=1000，允许穿越未知区域；容差=0.50；运动模型=Dubin。
+[component_container_isolated-1] [INFO] [1797303218.281210620] [planner_server]: [FastPath] 已配置：目标占用容差=1.00 goal_search_resolution=0.20 straight_check_length_ratio=1.00 straight_path_resolution=0.20 拉伸=true 旋转=true 走廊侵入容差=0.300 角点扫描比例=1.20 角点吸附容差=1.50 角点吸附=true 规划器数量=1
+[component_container_isolated-1] [INFO] [1797303218.288069649] [planner_server]: [PlanDbg] configured publish_planning_debug=true keep_mode=session footprint_stride=0
+[component_container_isolated-1] [INFO] [1797303218.288163087] [planner_server]: 规划器服务端可用规划器数量= GridBased  个规划器可用。 启用直线扩展=true near_dist=5.00 near_yaw=1.57 via_heading_tol=0.79 via_trim_len=1.00 via_span=2 colinear_deg=135.0 corner_deg=135.0 short_edge=2.00 sweep_k=1.20 角点吸附容差=1.50 角点吸附=true 拉伸=true 旋转=true 调试=true
+[component_container_isolated-1] [INFO] [1797303218.297151922] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303218.297873784] [behavior_server]: Configuring
+[component_container_isolated-1] [INFO] [1797303218.303453434] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[component_container_isolated-1] [INFO] [1797303218.304810781] [behavior_server]: Configuring spin
+[component_container_isolated-1] [INFO] [1797303218.310284667] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[component_container_isolated-1] [INFO] [1797303218.311864421] [behavior_server]: Configuring backup
+[component_container_isolated-1] [INFO] [1797303218.316454666] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[component_container_isolated-1] [INFO] [1797303218.319532799] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-1] [INFO] [1797303218.325865471] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[component_container_isolated-1] [INFO] [1797303218.328133977] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-1] [INFO] [1797303218.338216635] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[component_container_isolated-1] [INFO] [1797303218.340406485] [behavior_server]: Configuring wait
+[component_container_isolated-1] [INFO] [1797303218.348669059] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303218.348963790] [bt_navigator]: Configuring
+[INFO] [1797303218.498149474] [collision_recover_node]: Failed to get footprint, do not check for collision.
+[component_container_isolated-1] [INFO] [1797303218.530950859] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303218.531709859] [waypoint_follower]: Configuring
+[component_container_isolated-1] [INFO] [1797303218.542499560] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-1] [INFO] [1797303218.544394690] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303218.544768365] [collision_monitor]: Configuring
+[component_container_isolated-1] [INFO] [1797303218.555333514] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container_isolated-1] [INFO] [1797303218.560217928] [ignore_polygon_manager]: ignore_width=0, ignore_range=5.00, debug_mode=0, ignore_height_above=0.00
+[component_container_isolated-1] [INFO] [1797303218.560533708] [ignore_polygon_manager]: Subscribed to edge_reference_paths_no_collision_check
+[component_container_isolated-1] [INFO] [1797303218.560936658] [collision_monitor]: [scan]: Creating Scan
+[component_container_isolated-1] [INFO] [1797303218.561669405] [collision_monitor]: [pointcloud]: Creating PointCloud
+[component_container_isolated-1] [INFO] [1797303218.565480796] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303218.565970209] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-1] [INFO] [1797303218.573614093] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303218.574690978] [controller_server]: Activating
+[component_container_isolated-1] [INFO] [1797303218.574795416] [local_costmap.local_costmap]: Activating
+[component_container_isolated-1] [INFO] [1797303218.574827467] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-1] [INFO] [1797303218.575159435] [local_costmap.local_costmap]: start
+[component_container_isolated-1] [INFO] [1797303218.575242952] [local_costmap.local_costmap]: rgbd_obstacle_layer was activated.
+[component_container_isolated-1] [INFO] [1797303218.576858859] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/nav/keepout1/info" topic for filter info...
+[component_container_isolated-1] [INFO] [1797303218.579825912] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/nav/keepout2/info" topic for filter info...
+[component_container_isolated-1] [INFO] [1797303218.581206873] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/nav/keepout3/info" topic for filter info...
+[component_container_isolated-1] [WARN] [1797303218.779604900] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [INFO] [1797303218.781886834] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303218.885916900] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303218.886036072] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303218.887039922] [smoother_server]: Activating
+[component_container_isolated-1] [INFO] [1797303218.887157418] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303218.990312046] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303218.990433240] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303218.990953609] [planner_server]: 激活中
+[component_container_isolated-1] [WARN] [1797303219.177840354] [local_costmap.local_costmap]: /scan buffer updated in 0.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303219.177966317] [local_costmap.local_costmap]: /scan buffer updated in 0.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303219.249305452] [planner_server]: 激活插件 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303219.250554993] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303219.353260505] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303219.364662865] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303219.367997325] [behavior_server]: Activating
+[component_container_isolated-1] [INFO] [1797303219.368070992] [behavior_server]: Activating spin
+[component_container_isolated-1] [INFO] [1797303219.368096715] [behavior_server]: Activating backup
+[component_container_isolated-1] [INFO] [1797303219.368110339] [behavior_server]: Activating drive_on_heading
+[component_container_isolated-1] [INFO] [1797303219.368122526] [behavior_server]: Activating assisted_teleop
+[component_container_isolated-1] [INFO] [1797303219.368136478] [behavior_server]: Activating wait
+[component_container_isolated-1] [INFO] [1797303219.368153797] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303219.375355200] [local_costmap.local_costmap]: /scan buffer updated in 0.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303219.375714273] [local_costmap.local_costmap]: /scan buffer updated in 0.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303219.474253090] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303219.474425319] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303219.478027943] [bt_navigator]: Activating
+[component_container_isolated-1] [WARN] [1797303219.579924760] [local_costmap.local_costmap]: /scan buffer updated in 1.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303219.580029589] [local_costmap.local_costmap]: /scan buffer updated in 1.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303219.591267655] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303219.694921199] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[component_container_isolated-1] [INFO] [1797303219.695016112] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303219.701572121] [waypoint_follower]: Activating
+[component_container_isolated-1] [INFO] [1797303219.701701287] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303219.775384233] [local_costmap.local_costmap]: /scan buffer updated in 1.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303219.775641471] [local_costmap.local_costmap]: /scan buffer updated in 1.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303219.816043744] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[component_container_isolated-1] [INFO] [1797303219.816155261] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303219.817869645] [collision_monitor]: Activating
+[component_container_isolated-1] [INFO] [1797303219.818021034] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303219.921578277] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[component_container_isolated-1] [INFO] [1797303219.921808401] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303219.922702041] [velocity_smoother]: Activating
+[component_container_isolated-1] [INFO] [1797303219.922892208] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303219.975317716] [local_costmap.local_costmap]: /scan buffer updated in 1.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303219.975457744] [local_costmap.local_costmap]: /scan buffer updated in 1.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303220.023053458] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[component_container_isolated-1] [INFO] [1797303220.023154983] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-1] [INFO] [1797303220.023174531] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1797303220.031252765] [map_server]: Handling GetMap request
+[component_container_isolated-1] [INFO] [1797303220.074744520] [map_server]: Handling LoadMap request
+[component_container_isolated-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/small_world.yaml
+[component_container_isolated-1] [DEBUG] [map_io]: resolution: 0.05
+[component_container_isolated-1] [DEBUG] [map_io]: origin[0]: -33.6592
+[component_container_isolated-1] [DEBUG] [map_io]: origin[1]: -43.8539
+[component_container_isolated-1] [DEBUG] [map_io]: origin[2]: 0
+[component_container_isolated-1] [DEBUG] [map_io]: free_thresh: 0.196
+[component_container_isolated-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-1] [DEBUG] [map_io]: mode: trinary
+[component_container_isolated-1] [DEBUG] [map_io]: negate: 0
+[component_container_isolated-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/small_world.pgm
+[component_container_isolated-1] [WARN] [1797303220.179100373] [local_costmap.local_costmap]: /scan buffer updated in 1.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303220.179348901] [local_costmap.local_costmap]: /scan buffer updated in 1.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/sim/simulation_launcher/map/small_world.pgm: 1575 X 1581 map @ 0.05 m/cell
+[component_container_isolated-1] [INFO] [1797303220.295353886] [map_server]: LoadMap prepared in 0.215 s, publish took 0.005 s, callback total 0.220 s (1575 x 1581); service response transport follows callback
+[component_container_isolated-1] [INFO] [1797303220.318333848] [map_server]: Handling GetMap request
+[component_container_isolated-1] [INFO] [1797303220.376801180] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 1575 X 1581 at 0.050000 m/pix
+[component_container_isolated-1] [WARN] [1797303220.381170508] [local_costmap.local_costmap]: /scan buffer updated in 1.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303220.381346032] [local_costmap.local_costmap]: /scan buffer updated in 1.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303220.579752958] [local_costmap.local_costmap]: /scan buffer updated in 2.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303220.579934438] [local_costmap.local_costmap]: /scan buffer updated in 2.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303220.587674128] [map_server]: Handling LoadMap request
+[component_container_isolated-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/big_map.yaml
+[component_container_isolated-1] [DEBUG] [map_io]: resolution: 0.05
+[component_container_isolated-1] [DEBUG] [map_io]: origin[0]: -62.3255
+[component_container_isolated-1] [DEBUG] [map_io]: origin[1]: -46.0638
+[component_container_isolated-1] [DEBUG] [map_io]: origin[2]: 0
+[component_container_isolated-1] [DEBUG] [map_io]: free_thresh: 0.196
+[component_container_isolated-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-1] [DEBUG] [map_io]: mode: trinary
+[component_container_isolated-1] [DEBUG] [map_io]: negate: 0
+[component_container_isolated-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/big_map.pgm
+[component_container_isolated-1] [WARN] [1797303220.775596475] [local_costmap.local_costmap]: /scan buffer updated in 2.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303220.776927651] [local_costmap.local_costmap]: /scan buffer updated in 2.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303220.784791388] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303220.978223033] [local_costmap.local_costmap]: /scan buffer updated in 2.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303220.978370632] [local_costmap.local_costmap]: /scan buffer updated in 2.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/sim/simulation_launcher/map/big_map.pgm: 2580 X 2105 map @ 0.05 m/cell
+[component_container_isolated-1] [WARN] [1797303221.175253320] [local_costmap.local_costmap]: /scan buffer updated in 2.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303221.175418049] [local_costmap.local_costmap]: /scan buffer updated in 2.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303221.186406896] [map_server]: LoadMap prepared in 0.593 s, publish took 0.006 s, callback total 0.599 s (2580 x 2105); service response transport follows callback
+[component_container_isolated-1] [INFO] [1797303221.375483458] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 2580 X 2105 at 0.050000 m/pix
+[component_container_isolated-1] [WARN] [1797303221.393830712] [local_costmap.local_costmap]: /scan buffer updated in 2.82s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303221.394134989] [local_costmap.local_costmap]: /scan buffer updated in 2.82s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303221.465250467] [map_server]: Handling GetMap request
+[component_container_isolated-1] [WARN] [1797303221.575775035] [local_costmap.local_costmap]: /scan buffer updated in 3.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303221.579733699] [local_costmap.local_costmap]: /scan buffer updated in 3.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303221.694070367] [map_server]: Handling LoadMap request
+[component_container_isolated-1] [ERROR] [map_io]: Failed processing YAML file /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack_ready/missing.yaml at position (-1:-1) for reason: bad file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack_ready/missing.yaml
+[component_container_isolated-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack_ready/missing.yaml
+[component_container_isolated-1] [INFO] [1797303221.701825240] [map_server]: Handling GetMap request
+[component_container_isolated-1] [WARN] [1797303221.775667503] [local_costmap.local_costmap]: /scan buffer updated in 3.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303221.775794717] [local_costmap.local_costmap]: /scan buffer updated in 3.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303221.796561705] [map_server]: Handling LoadMap request
+[component_container_isolated-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.yaml
+[component_container_isolated-1] [DEBUG] [map_io]: resolution: 0.05
+[component_container_isolated-1] [DEBUG] [map_io]: origin[0]: -20.2
+[component_container_isolated-1] [DEBUG] [map_io]: origin[1]: -24.7
+[component_container_isolated-1] [DEBUG] [map_io]: origin[2]: 0
+[component_container_isolated-1] [DEBUG] [map_io]: free_thresh: 0.25
+[component_container_isolated-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-1] [DEBUG] [map_io]: mode: trinary
+[component_container_isolated-1] [DEBUG] [map_io]: negate: 0
+[component_container_isolated-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.pgm
+[component_container_isolated-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.pgm: 981 X 920 map @ 0.05 m/cell
+[component_container_isolated-1] [INFO] [1797303221.883629846] [map_server]: LoadMap prepared in 0.086 s, publish took 0.001 s, callback total 0.087 s (981 x 920); service response transport follows callback
+[component_container_isolated-1] [INFO] [1797303221.902166228] [map_server]: Handling GetMap request
+[component_container_isolated-1] [INFO] [1797303221.975270922] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 981 X 920 at 0.050000 m/pix
+[component_container_isolated-1] [WARN] [1797303221.977819721] [local_costmap.local_costmap]: /scan buffer updated in 3.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303221.978444501] [local_costmap.local_costmap]: /scan buffer updated in 3.40s, it should be updated every 0.50s.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container_isolated-1]: sending signal 'SIGINT' to process[component_container_isolated-1]
+[component_container_isolated-1] [WARN] [1797303222.175440344] [local_costmap.local_costmap]: /scan buffer updated in 3.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303222.175653014] [local_costmap.local_costmap]: /scan buffer updated in 3.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303222.202481653] [nav2_container]: Stop requested; shutting down with ROS context still valid
+[component_container_isolated-1] [INFO] [1797303222.221160486] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.221267158] [lifecycle_manager_navigation]: [34m[1mShutting down managed nodes...[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.221296691] [lifecycle_manager_navigation]: [34m[1mDeactivate, cleanup, and shutdown nodes[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.221323145] [lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.221679517] [velocity_smoother]: Deactivating
+[component_container_isolated-1] [INFO] [1797303222.221774182] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303222.327766582] [lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.328525960] [collision_monitor]: Deactivating
+[component_container_isolated-1] [INFO] [1797303222.328736233] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303222.375850310] [local_costmap.local_costmap]: /scan buffer updated in 3.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303222.376000477] [local_costmap.local_costmap]: /scan buffer updated in 3.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303222.519580045] [lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.520044691] [waypoint_follower]: Deactivating
+[component_container_isolated-1] [INFO] [1797303222.520112468] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303222.575586921] [local_costmap.local_costmap]: /scan buffer updated in 4.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303222.576099062] [local_costmap.local_costmap]: /scan buffer updated in 4.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303222.631263326] [lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.634046203] [bt_navigator]: Deactivating
+[component_container_isolated-1] [INFO] [1797303222.634308292] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303222.777232716] [local_costmap.local_costmap]: /scan buffer updated in 4.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303222.777323107] [local_costmap.local_costmap]: /scan buffer updated in 4.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303222.778345423] [lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.778950416] [behavior_server]: Deactivating
+[component_container_isolated-1] [INFO] [1797303222.779169864] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303222.932491217] [lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303222.938124326] [planner_server]: 停用中
+[component_container_isolated-1] [WARN] [1797303222.975329783] [local_costmap.local_costmap]: /scan buffer updated in 4.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303222.975507437] [local_costmap.local_costmap]: /scan buffer updated in 4.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303222.977450067] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [INFO] [1797303223.001461574] [planner_server]: 停用插件 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303223.004233923] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303223.106137464] [lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.107331564] [smoother_server]: Deactivating
+[component_container_isolated-1] [INFO] [1797303223.107748371] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303223.178363072] [local_costmap.local_costmap]: /scan buffer updated in 4.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303223.178551208] [local_costmap.local_costmap]: /scan buffer updated in 4.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303223.215453633] [lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.216962915] [controller_server]: Deactivating
+[component_container_isolated-1] [INFO] [1797303223.217241212] [local_costmap.local_costmap]: Deactivating
+[component_container_isolated-1] [INFO] [1797303223.217279461] [local_costmap.local_costmap]: rgbd_obstacle_layer was deactivated.
+[component_container_isolated-1] [INFO] [1797303223.375475509] [controller_server]: [ControllerServer] publishing velocity: (linear.x:0.000000, angular.z:0.000000)
+[component_container_isolated-1] [INFO] [1797303223.375635660] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303223.484149321] [lifecycle_manager_navigation]: [34m[1mCleaning up velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.485368295] [velocity_smoother]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.487488946] [lifecycle_manager_navigation]: [34m[1mCleaning up collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.487855748] [collision_monitor]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.490192894] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[component_container_isolated-1] [INFO] [1797303223.491522786] [collision_monitor]: [scan]: Destroying Scan
+[component_container_isolated-1] [INFO] [1797303223.493316292] [collision_monitor]: [pointcloud]: Destroying PointCloud
+[component_container_isolated-1] [INFO] [1797303223.509459283] [lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.509860299] [waypoint_follower]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.523351081] [lifecycle_manager_navigation]: [34m[1mCleaning up bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.523922988] [bt_navigator]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.729723306] [bt_navigator]: Completed Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.735192671] [lifecycle_manager_navigation]: [34m[1mCleaning up behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.735498400] [behavior_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.800876488] [lifecycle_manager_navigation]: [34m[1mCleaning up planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.801285795] [planner_server]: 清理中
+[component_container_isolated-1] [INFO] [1797303223.834875245] [planner_server]: 清理插件 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303223.843271113] [planner_server]: 销毁插件 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303223.860977315] [lifecycle_manager_navigation]: [34m[1mCleaning up smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.862573071] [smoother_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.877246048] [lifecycle_manager_navigation]: [34m[1mCleaning up controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.877835887] [controller_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.942882249] [local_costmap.local_costmap]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303223.984661639] [lifecycle_manager_navigation]: [34m[1mShutting down velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.989381535] [velocity_smoother]: Shutting down
+[component_container_isolated-1] [INFO] [1797303223.990024239] [lifecycle_manager_navigation]: [34m[1mShutting down collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.990438763] [collision_monitor]: Shutting down
+[component_container_isolated-1] [INFO] [1797303223.990629798] [lifecycle_manager_navigation]: [34m[1mShutting down waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.991181200] [waypoint_follower]: Shutting down
+[component_container_isolated-1] [INFO] [1797303223.991383737] [lifecycle_manager_navigation]: [34m[1mShutting down bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.991730615] [bt_navigator]: Shutting down
+[component_container_isolated-1] [INFO] [1797303223.992122219] [lifecycle_manager_navigation]: [34m[1mShutting down behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.992421564] [behavior_server]: Shutting down
+[component_container_isolated-1] [INFO] [1797303223.992711850] [lifecycle_manager_navigation]: [34m[1mShutting down planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.993275186] [planner_server]: 关闭中
+[component_container_isolated-1] [INFO] [1797303223.996131243] [lifecycle_manager_navigation]: [34m[1mShutting down smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303223.996871543] [smoother_server]: Shutting down
+[component_container_isolated-1] [INFO] [1797303224.003117562] [lifecycle_manager_navigation]: [34m[1mShutting down controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.003860960] [controller_server]: Shutting down
+[component_container_isolated-1] [INFO] [1797303224.004252904] [lifecycle_manager_navigation]: [34m[1mDestroying lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.036085045] [lifecycle_manager_navigation]: [34m[1mManaged nodes have been shut down[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.039014272] [nav2_container]: Lifecycle shutdown complete: lifecycle_manager_navigation
+[component_container_isolated-1] [INFO] [1797303224.041827541] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.041907470] [lifecycle_manager_localization]: [34m[1mShutting down managed nodes...[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.041925328] [lifecycle_manager_localization]: [34m[1mDeactivate, cleanup, and shutdown nodes[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.041938053] [lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.042826700] [map_server]: Deactivating
+[component_container_isolated-1] [INFO] [1797303224.043913053] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303224.145580303] [lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.146382080] [map_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303224.148001491] [lifecycle_manager_localization]: [34m[1mShutting down map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.149583488] [map_server]: Shutting down
+[component_container_isolated-1] [INFO] [1797303224.149807726] [lifecycle_manager_localization]: [34m[1mDestroying lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.155167367] [lifecycle_manager_localization]: [34m[1mManaged nodes have been shut down[0m[0m
+[component_container_isolated-1] [INFO] [1797303224.155362062] [nav2_container]: Lifecycle shutdown complete: lifecycle_manager_localization
+[component_container_isolated-1] [INFO] [1797303224.178813630] [nav2_container]: Stopping component executors before component destruction
+[component_container_isolated-1] [INFO] [1797303224.180788938] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[component_container_isolated-1] [INFO] [1797303224.203627679] [collision_monitor]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.213451463] [velocity_smoother]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.229643658] [local_costmap.local_costmap]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.265458430] [controller_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.275684436] [waypoint_follower]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.283924909] [bt_navigator]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.296258743] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[component_container_isolated-1] [INFO] [1797303224.305185399] [behavior_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.322188234] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303224.322772567] [map_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.532701825] [planner_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.534367122] [smoother_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303224.536098333] [nav2_container]: All components destroyed with context still valid
+[INFO] [component_container_isolated-1]: process has finished cleanly [pid 23357]
+[INFO] [1797303224.843433566] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797303225.061442683] [rclcpp]: signal_handler(signum=2)

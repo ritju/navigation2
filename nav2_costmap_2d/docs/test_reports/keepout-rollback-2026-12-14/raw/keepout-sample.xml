@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" disabled="0" errors="0" time="0.14" timestamp="2026-12-14T10:35:24.364" name="AllTests">
+  <testsuite name="TestNode" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="0.14" timestamp="2026-12-14T10:35:24.364">
+    <testcase name="testMaskRePublish" status="run" result="completed" time="0.14" timestamp="2026-12-14T10:35:24.364" classname="TestNode" />
+  </testsuite>
+</testsuites>

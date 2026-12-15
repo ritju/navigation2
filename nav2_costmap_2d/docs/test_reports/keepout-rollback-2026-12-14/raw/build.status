@@ -1,0 +1,5 @@
+start_utc=2026-12-14T10:29:33Z
+command=bash /tmp/nav2-keepout-rollback.LUbFKB/build.bash /tmp/nav2-keepout-rollback.LUbFKB
+interrupted_utc=2026-12-14T10:32:28Z
+exit_code=130
+exit_code_source=command_session

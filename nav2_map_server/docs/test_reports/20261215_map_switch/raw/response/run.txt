@@ -1,0 +1,4 @@
+2026-12-15T02:51:46+00:00
+/usr/bin/python3 src/navigation2/nav2_map_server/test/stress/map_switch_stress.py --server-executable build/nav2_map_server/map_server --manager-executable install/lib/nav2_lifecycle_manager/lifecycle_manager --delay-library build/nav2_map_server/libmap_switch_transport_delay.so --domain-id 90 --sizes 96x64 128x96 --iterations 2 --lifecycle-cycles 1 --response-delay 4.5 --output src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response 
+2026-12-15T02:52:05+00:00
+exit=0

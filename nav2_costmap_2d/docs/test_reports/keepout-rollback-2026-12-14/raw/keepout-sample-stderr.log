@@ -1,0 +1,11 @@
+1797244524.365384 [188] keepout_gr: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244524.371811698] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244524.372801343] [test_node]: KeepoutFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244524.372966029] [test_node]: KeepoutFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244524.372976663] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244524.383257722] [test_node]: KeepoutFilter: Received filter mask from mask topic.
+[WARN] [1797244524.395537850] [test_node]: KeepoutFilter: New filter mask arrived from mask topic. Updating old filter mask.
+[INFO] [1797244524.499605743] [test_node]: Destroying

@@ -1,0 +1,17 @@
+1797303025.203393 [88] lifecycle_: failed to enumerate interfaces for "udp": -1
+[ERROR] [1797303025.203450419] [rmw_cyclonedds_cpp]: rmw_create_node: failed to create domain, error Error
+
+>>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'error not set, at ./src/rcl/node.c:263'
+
+with this new error message:
+
+  'rcl node's rmw handle is invalid, at ./src/rcl/node.c:415'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[ERROR] [1797303025.203483822] [rcl]: Failed to fini publisher for node: 1
+terminate called after throwing an instance of 'rclcpp::exceptions::RCLError'
+  what():  failed to initialize rcl node: rcl node's rmw handle is invalid, at ./src/rcl/node.c:415

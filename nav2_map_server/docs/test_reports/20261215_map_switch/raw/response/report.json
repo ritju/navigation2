@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "arguments": {
+    "server_executable": "build/nav2_map_server/map_server",
+    "manager_executable": "install/lib/nav2_lifecycle_manager/lifecycle_manager",
+    "sizes": [
+      "96x64",
+      "128x96"
+    ],
+    "iterations": 2,
+    "lifecycle_cycles": 1,
+    "bond_timeout": 4.0,
+    "request_timeout": 30.0,
+    "publish_delay": 0.0,
+    "response_delay": 4.5,
+    "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+    "domain_id": 90,
+    "bond_topic": "bond",
+    "verify_crash_detection": false,
+    "output": "src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response"
+  },
+  "maps": [
+    {
+      "path": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_0_96x64.yaml",
+      "width": 96,
+      "height": 64,
+      "origin_x": 1.0,
+      "sha256": "784ad060a961cecd97a3f04fdfa467c85f5ac11ec1c23538625f6c8067484382"
+    },
+    {
+      "path": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_1_128x96.yaml",
+      "width": 128,
+      "height": 96,
+      "origin_x": 2.0,
+      "sha256": "901c78cd34356682fbbea118d4362ec8ddcd5a2f16045d84e56fcb4a57d11d48"
+    }
+  ],
+  "namespace": "/map_switch_20358",
+  "switches": [
+    {
+      "index": 0,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_0_96x64.yaml",
+      "response_seconds": 4.522129635995952,
+      "max_heartbeat_gap_seconds": 0.10974930399970617,
+      "state": "active"
+    },
+    {
+      "index": 1,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_1_128x96.yaml",
+      "response_seconds": 4.516084288989077,
+      "max_heartbeat_gap_seconds": 0.1107979520020308,
+      "state": "active"
+    }
+  ],
+  "critical_failure": false
+}

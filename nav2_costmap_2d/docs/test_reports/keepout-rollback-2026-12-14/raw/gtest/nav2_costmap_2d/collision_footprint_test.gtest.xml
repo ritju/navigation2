@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:34:52" name="AllTests">
+  <testsuite name="collision_footprint" tests="12" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:34:52">
+    <testcase name="test_basic" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="test_point_cost" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="test_world_to_map" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="test_footprint_at_pose_with_movement" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="test_point_and_line_cost" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="not_enough_points" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="to_point_32" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="to_polygon" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="make_footprint_from_string" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="make_footprint_from_string_parse_error" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="make_footprint_from_string_two_points_error" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+    <testcase name="make_footprint_from_string_not_pairs" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_costmap_2d.collision_footprint" />
+  </testsuite>
+</testsuites>

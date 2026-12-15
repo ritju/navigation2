@@ -1,0 +1,47 @@
+{
+  "maps": {
+    "carto_turtle": {
+      "path": "/workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.yaml",
+      "width": 981,
+      "height": 920,
+      "frame": "map",
+      "resolution": 0.05,
+      "origin_x": -20.2,
+      "origin_y": -24.7,
+      "sha256": "8762a8942e9348a0e526d90f166be21f8dd7323757691a933833d7e8861a75aa"
+    },
+    "small_world": {
+      "path": "/workspaces/capella_coverage_server/sim/simulation_launcher/map/small_world.yaml",
+      "width": 1575,
+      "height": 1581,
+      "frame": "map",
+      "resolution": 0.05,
+      "origin_x": -33.659244,
+      "origin_y": -43.853906,
+      "sha256": "296cbc8704261ac6bc8d38070096f8b78358ef440e50d70d848c109cc7acfcf5"
+    },
+    "big_map": {
+      "path": "/workspaces/capella_coverage_server/sim/simulation_launcher/map/big_map.yaml",
+      "width": 2580,
+      "height": 2105,
+      "frame": "map",
+      "resolution": 0.05,
+      "origin_x": -62.325476,
+      "origin_y": -46.063837,
+      "sha256": "326aca0485076792f25dc71d19be9a8d37e7383cfea0ea3b7d43687f07969e41"
+    }
+  },
+  "switches": [],
+  "passed": false,
+  "launch": [
+    "ros2",
+    "launch",
+    "nav2_bringup",
+    "bringup_launch.py",
+    "use_sim_time:=false",
+    "use_composition:=True",
+    "map:=/workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.yaml"
+  ],
+  "error": "Traceback (most recent call last):\n  File \"/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack_probe.py\", line 68, in <module>\n    assert proc.poll() is None and time.monotonic()<deadline, 'bringup failed or timed out'\nAssertionError: bringup failed or timed out\n",
+  "launch_exit": 0
+}

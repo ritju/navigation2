@@ -1,0 +1,250 @@
++ cmake -S src/navigation2/nav2_costmap_2d -B /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/tmp/nav2-keepout-rollback.LUbFKB/install
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.10 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found geometry_msgs: 4.2.4 (/opt/ros/humble/share/geometry_msgs/cmake)
+-- Found rosidl_generator_c: 3.1.5 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.5 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.5 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found laser_geometry: 2.4.0 (/opt/ros/humble/share/laser_geometry/cmake)
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_cyclonedds_cpp: 1.3.4 (/opt/ros/humble/share/rmw_cyclonedds_cpp/cmake)
+-- Using RMW implementation 'rmw_cyclonedds_cpp' as default
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found map_msgs: 2.1.0 (/opt/ros/humble/share/map_msgs/cmake)
+-- Found message_filters: 4.3.5 (/opt/ros/humble/share/message_filters/cmake)
+-- Found nav2_common: 1.1.16 (/opt/ros/humble/share/nav2_common/cmake)
+-- Found nav2_msgs: 1.1.16 (/opt/ros/humble/share/nav2_msgs/cmake)
+-- Found nav2_util: 1.1.20 (/tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_util/cmake)
+-- Found Eigen3: TRUE (found version "3.4.0") 
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found nav2_voxel_grid: 1.1.16 (/opt/ros/humble/share/nav2_voxel_grid/cmake)
+-- Found pluginlib: 5.1.0 (/opt/ros/humble/share/pluginlib/cmake)
+-- Found std_srvs: 4.2.4 (/opt/ros/humble/share/std_srvs/cmake)
+-- Found tf2_sensor_msgs: 0.25.12 (/opt/ros/humble/share/tf2_sensor_msgs/cmake)
+-- Found visualization_msgs: 4.2.4 (/opt/ros/humble/share/visualization_msgs/cmake)
+-- Found angles: 1.15.0 (/opt/ros/humble/share/angles/cmake)
+-- Found Eigen3: TRUE (found suitable version "3.4.0", minimum required is "3.3") 
+-- Found ament_lint_auto: 0.12.11 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Added test 'cppcheck' to perform static code analysis on C / C++ code
+-- Configured cppcheck include dirs: $<BUILD_INTERFACE:/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/include>
+-- Configured cppcheck exclude dirs and/or files: 
+-- Added test 'flake8' to check Python code syntax and style conventions
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+-- Added test 'uncrustify' to check C / C++ code style
+-- Configured uncrustify additional arguments: 
+-- Added test 'xmllint' to check XML markup files
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d
++ cmake --build /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d --parallel 4
+[  2%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/costmap_2d.cpp.o
+[  2%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/array_parser.cpp.o
+[  3%] Building CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[  4%] Building CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[  6%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/layer.cpp.o
+[  7%] Linking CXX static library libgtest_main.a
+[  7%] Built target gtest_main
+[  8%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/layered_costmap.cpp.o
+[  9%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/costmap_2d_ros.cpp.o
+[ 10%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/costmap_2d_publisher.cpp.o
+[ 12%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/costmap_math.cpp.o
+[ 13%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/footprint.cpp.o
+[ 14%] Linking CXX static library libgtest.a
+[ 14%] Built target gtest
+[ 15%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/costmap_layer.cpp.o
+[ 17%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/observation_buffer.cpp.o
+[ 18%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/clear_costmap_service.cpp.o
+[ 19%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/src/footprint_collision_checker.cpp.o
+[ 20%] Building CXX object CMakeFiles/nav2_costmap_2d_core.dir/plugins/costmap_filters/costmap_filter.cpp.o
+[ 21%] Linking CXX shared library libnav2_costmap_2d_core.so
+[ 21%] Built target nav2_costmap_2d_core
+[ 24%] Building CXX object CMakeFiles/nav2_costmap_2d_client.dir/src/footprint_subscriber.cpp.o
+[ 24%] Building CXX object CMakeFiles/filters.dir/plugins/costmap_filters/keepout_filter.cpp.o
+[ 26%] Building CXX object CMakeFiles/layers.dir/plugins/inflation_layer.cpp.o
+[ 26%] Building CXX object CMakeFiles/nav2_costmap_2d_markers.dir/src/costmap_2d_markers.cpp.o
+[ 28%] Building CXX object CMakeFiles/layers.dir/plugins/static_layer.cpp.o
+[ 29%] Building CXX object CMakeFiles/nav2_costmap_2d_client.dir/src/costmap_subscriber.cpp.o
+[ 30%] Linking CXX executable nav2_costmap_2d_markers
+[ 30%] Built target nav2_costmap_2d_markers
+[ 31%] Building CXX object CMakeFiles/nav2_costmap_2d_cloud.dir/src/costmap_2d_cloud.cpp.o
+[ 32%] Building CXX object CMakeFiles/filters.dir/plugins/costmap_filters/speed_filter.cpp.o
+[ 34%] Building CXX object CMakeFiles/layers.dir/plugins/obstacle_layer.cpp.o
+[ 35%] Building CXX object CMakeFiles/nav2_costmap_2d_client.dir/src/costmap_topic_collision_checker.cpp.o
+[ 36%] Linking CXX executable nav2_costmap_2d_cloud
+[ 36%] Built target nav2_costmap_2d_cloud
+[ 37%] Building CXX object test/unit/CMakeFiles/array_parser_test.dir/array_parser_test.cpp.o
+[ 39%] Linking CXX executable array_parser_test
+[ 39%] Built target array_parser_test
+[ 40%] Building CXX object CMakeFiles/layers.dir/src/observation_buffer.cpp.o
+[ 41%] Linking CXX shared library libnav2_costmap_2d_client.so
+[ 41%] Built target nav2_costmap_2d_client
+[ 42%] Building CXX object test/unit/CMakeFiles/collision_footprint_test.dir/footprint_collision_checker_test.cpp.o
+[ 43%] Building CXX object CMakeFiles/layers.dir/plugins/voxel_layer.cpp.o
+[ 45%] Building CXX object CMakeFiles/filters.dir/plugins/costmap_filters/binary_filter.cpp.o
+[ 46%] Linking CXX executable collision_footprint_test
+[ 46%] Built target collision_footprint_test
+[ 47%] Building CXX object test/unit/CMakeFiles/costmap_convesion_test.dir/costmap_conversion_test.cpp.o
+[ 48%] Linking CXX executable costmap_convesion_test
+[ 48%] Built target costmap_convesion_test
+[ 50%] Building CXX object test/unit/CMakeFiles/declare_parameter_test.dir/declare_parameter_test.cpp.o
+[ 51%] Building CXX object CMakeFiles/layers.dir/plugins/range_sensor_layer.cpp.o
+[ 52%] Linking CXX executable declare_parameter_test
+[ 52%] Built target declare_parameter_test
+[ 53%] Building CXX object test/unit/CMakeFiles/costmap_filter_test.dir/costmap_filter_test.cpp.o
+[ 54%] Building CXX object CMakeFiles/layers.dir/plugins/denoise_layer.cpp.o
+[ 56%] Linking CXX executable costmap_filter_test
+[ 56%] Built target costmap_filter_test
+[ 57%] Building CXX object test/unit/CMakeFiles/copy_window_test.dir/copy_window_test.cpp.o
+[ 58%] Building CXX object test/unit/CMakeFiles/costmap_filter_service_test.dir/costmap_filter_service_test.cpp.o
+[ 59%] Linking CXX shared library libfilters.so
+[ 59%] Built target filters
+[ 60%] Building CXX object test/integration/CMakeFiles/dyn_params_tests.dir/dyn_params_tests.cpp.o
+[ 62%] Linking CXX executable copy_window_test
+[ 62%] Built target copy_window_test
+[ 63%] Building CXX object test/regression/CMakeFiles/costmap_bresenham_2d.dir/costmap_bresenham_2d.cpp.o
+[ 64%] Linking CXX executable costmap_bresenham_2d
+[ 64%] Built target costmap_bresenham_2d
+[ 65%] Building CXX object test/regression/CMakeFiles/order_layer.dir/order_layer.cpp.o
+[ 67%] Linking CXX shared library liblayers.so
+[ 68%] Linking CXX executable costmap_filter_service_test
+[ 68%] Built target layers
+[ 69%] Building CXX object test/regression/CMakeFiles/plugin_api_order.dir/plugin_api_order.cpp.o
+[ 69%] Built target costmap_filter_service_test
+[ 70%] Building CXX object CMakeFiles/nav2_costmap_2d.dir/src/costmap_2d_node.cpp.o
+[ 71%] Linking CXX shared library liborder_layer.so
+[ 71%] Built target order_layer
+[ 73%] Building CXX object test/unit/CMakeFiles/keepout_filter_test.dir/keepout_filter_test.cpp.o
+[ 74%] Linking CXX executable dyn_params_tests
+[ 74%] Built target dyn_params_tests
+[ 75%] Building CXX object test/unit/CMakeFiles/speed_filter_test.dir/speed_filter_test.cpp.o
+[ 76%] Linking CXX executable nav2_costmap_2d
+[ 76%] Built target nav2_costmap_2d
+[ 78%] Building CXX object test/unit/CMakeFiles/binary_filter_test.dir/binary_filter_test.cpp.o
+[ 79%] Linking CXX executable plugin_api_order
+[ 79%] Built target plugin_api_order
+[ 80%] Building CXX object test/unit/CMakeFiles/denoise_layer_test.dir/denoise_layer_test.cpp.o
+[ 81%] Linking CXX executable keepout_filter_test
+[ 81%] Built target keepout_filter_test
+[ 82%] Building CXX object test/integration/CMakeFiles/footprint_tests_exec.dir/footprint_tests.cpp.o
+[ 84%] Building CXX object test/unit/CMakeFiles/denoise_layer_test.dir/image_test.cpp.o
+[ 85%] Building CXX object test/unit/CMakeFiles/denoise_layer_test.dir/image_processing_test.cpp.o
+[ 86%] Linking CXX executable footprint_tests_exec
+[ 86%] Built target footprint_tests_exec
+[ 87%] Building CXX object test/integration/CMakeFiles/test_collision_checker_exec.dir/test_costmap_topic_collision_checker.cpp.o
+[ 89%] Linking CXX executable denoise_layer_test
+[ 89%] Built target denoise_layer_test
+[ 90%] Building CXX object test/integration/CMakeFiles/inflation_tests_exec.dir/inflation_tests.cpp.o
+[ 91%] Linking CXX executable speed_filter_test
+[ 91%] Built target speed_filter_test
+[ 92%] Building CXX object test/integration/CMakeFiles/obstacle_tests_exec.dir/obstacle_tests.cpp.o
+[ 93%] Linking CXX executable binary_filter_test
+[ 93%] Built target binary_filter_test
+[ 95%] Building CXX object test/integration/CMakeFiles/range_tests_exec.dir/range_tests.cpp.o
+[ 96%] Linking CXX executable test_collision_checker_exec
+[ 96%] Built target test_collision_checker_exec
+[ 97%] Linking CXX executable inflation_tests_exec
+[ 98%] Linking CXX executable range_tests_exec
+[ 98%] Built target inflation_tests_exec
+[100%] Linking CXX executable obstacle_tests_exec
+[100%] Built target range_tests_exec
+[100%] Built target obstacle_tests_exec
++ cmake --install /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d
+-- Install configuration: "Release"
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/liblayers.so
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/liblayers.so" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/libfilters.so
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/libfilters.so" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/libnav2_costmap_2d_core.so
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/libnav2_costmap_2d_core.so" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/libnav2_costmap_2d_client.so
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/libnav2_costmap_2d_client.so" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_costmap_2d/nav2_costmap_2d_markers
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_costmap_2d/nav2_costmap_2d_markers" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_costmap_2d/nav2_costmap_2d_cloud
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_costmap_2d/nav2_costmap_2d_cloud" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_costmap_2d/nav2_costmap_2d
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_costmap_2d/nav2_costmap_2d" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/costmap_plugins.xml
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/array_parser.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/range_sensor_layer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/layered_costmap.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/exceptions.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/inflation_layer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_2d_ros.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_2d_publisher.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_topic_collision_checker.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_2d.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/clear_costmap_service.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_filters
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_filters/keepout_filter.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_filters/costmap_filter.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_filters/speed_filter.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_filters/binary_filter.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_filters/filter_values.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/cost_values.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/footprint_subscriber.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/layer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/obstacle_layer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_subscriber.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_math.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/footprint_collision_checker.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/observation.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/costmap_layer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/observation_buffer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/footprint.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/static_layer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/voxel_layer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/denoise
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/denoise/image_processing.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/denoise/image.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include/nav2_costmap_2d/nav2_costmap_2d/denoise_layer.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/test/regression/order_layer.xml
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/environment/library_path.sh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/environment/library_path.dsv
+-- Up-to-date: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/costmap_plugins.xml
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/ament_index/resource_index/package_run_dependencies/nav2_costmap_2d
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/ament_index/resource_index/parent_prefix_path/nav2_costmap_2d
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/environment/ament_prefix_path.sh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/environment/ament_prefix_path.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/environment/path.sh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/environment/path.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/local_setup.bash
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/local_setup.sh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/local_setup.zsh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/local_setup.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/package.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/ament_index/resource_index/packages/nav2_costmap_2d
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/ament_index/resource_index/nav2_costmap_2d__pluginlib__plugin/nav2_costmap_2d
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/cmake/export_nav2_costmap_2dExport.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/cmake/export_nav2_costmap_2dExport-release.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/cmake/nav2_costmap_2dConfig.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/cmake/nav2_costmap_2dConfig-version.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_costmap_2d/package.xml
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/liborder_layer.so
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/liborder_layer.so" to ""

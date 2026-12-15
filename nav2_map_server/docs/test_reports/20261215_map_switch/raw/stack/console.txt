@@ -1,0 +1,6 @@
+1797303141.112648 [91]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+Traceback (most recent call last):
+  File "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack_probe.py", line 68, in <module>
+    assert proc.poll() is None and time.monotonic()<deadline, 'bringup failed or timed out'
+AssertionError: bringup failed or timed out
+

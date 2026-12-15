@@ -1,0 +1,208 @@
+{
+  "maps": {
+    "carto_turtle": {
+      "path": "/workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.yaml",
+      "width": 981,
+      "height": 920,
+      "frame": "map",
+      "resolution": 0.05,
+      "origin_x": -20.2,
+      "origin_y": -24.7,
+      "sha256": "8762a8942e9348a0e526d90f166be21f8dd7323757691a933833d7e8861a75aa"
+    },
+    "small_world": {
+      "path": "/workspaces/capella_coverage_server/sim/simulation_launcher/map/small_world.yaml",
+      "width": 1575,
+      "height": 1581,
+      "frame": "map",
+      "resolution": 0.05,
+      "origin_x": -33.659244,
+      "origin_y": -43.853906,
+      "sha256": "296cbc8704261ac6bc8d38070096f8b78358ef440e50d70d848c109cc7acfcf5"
+    },
+    "big_map": {
+      "path": "/workspaces/capella_coverage_server/sim/simulation_launcher/map/big_map.yaml",
+      "width": 2580,
+      "height": 2105,
+      "frame": "map",
+      "resolution": 0.05,
+      "origin_x": -62.325476,
+      "origin_y": -46.063837,
+      "sha256": "326aca0485076792f25dc71d19be9a8d37e7383cfea0ea3b7d43687f07969e41"
+    }
+  },
+  "switches": [
+    {
+      "name": "small_world",
+      "result": 0,
+      "response_seconds": 0.2425394989986671,
+      "get_map_sha256": "296cbc8704261ac6bc8d38070096f8b78358ef440e50d70d848c109cc7acfcf5",
+      "global_costmap": [
+        1575,
+        1581,
+        0.05000000074505806,
+        -33.659244,
+        -43.853906
+      ],
+      "states": {
+        "map_server": 3,
+        "controller_server": 3,
+        "planner_server": 3,
+        "smoother_server": 3,
+        "bt_navigator": 3,
+        "behavior_server": 3,
+        "waypoint_follower": 3,
+        "collision_monitor": 3,
+        "velocity_smoother": 3
+      },
+      "managers_active": true,
+      "stamp": [
+        1797303220,
+        288459997
+      ]
+    },
+    {
+      "name": "big_map",
+      "result": 0,
+      "response_seconds": 0.6575317380047636,
+      "get_map_sha256": "326aca0485076792f25dc71d19be9a8d37e7383cfea0ea3b7d43687f07969e41",
+      "global_costmap": [
+        2580,
+        2105,
+        0.05000000074505806,
+        -62.325476,
+        -46.063837
+      ],
+      "states": {
+        "map_server": 3,
+        "controller_server": 3,
+        "planner_server": 3,
+        "smoother_server": 3,
+        "bt_navigator": 3,
+        "behavior_server": 3,
+        "waypoint_follower": 3,
+        "collision_monitor": 3,
+        "velocity_smoother": 3
+      },
+      "managers_active": true,
+      "stamp": [
+        1797303221,
+        179695685
+      ]
+    },
+    {
+      "name": "carto_turtle",
+      "result": 0,
+      "response_seconds": 0.1036557290062774,
+      "get_map_sha256": "8762a8942e9348a0e526d90f166be21f8dd7323757691a933833d7e8861a75aa",
+      "global_costmap": [
+        981,
+        920,
+        0.05000000074505806,
+        -20.2,
+        -24.7
+      ],
+      "states": {
+        "map_server": 3,
+        "controller_server": 3,
+        "planner_server": 3,
+        "smoother_server": 3,
+        "bt_navigator": 3,
+        "behavior_server": 3,
+        "waypoint_follower": 3,
+        "collision_monitor": 3,
+        "velocity_smoother": 3
+      },
+      "managers_active": true,
+      "stamp": [
+        1797303221,
+        882107723
+      ]
+    }
+  ],
+  "passed": true,
+  "launch": [
+    "ros2",
+    "launch",
+    "nav2_bringup",
+    "bringup_launch.py",
+    "use_sim_time:=false",
+    "use_composition:=True",
+    "map:=/workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.yaml"
+  ],
+  "helpers": [
+    [
+      "install/lib/capella_path_check/path_check",
+      "--ros-args",
+      "-r",
+      "/local_costmap/costmap_raw:=/global_costmap/costmap_raw",
+      "-r",
+      "/local_costmap/published_footprint:=/global_costmap/published_footprint"
+    ],
+    [
+      "install/lib/collision_recover_pkg/collision_recover_node",
+      "--ros-args",
+      "-r",
+      "cmd_vel:=/test_unused_cmd_vel"
+    ]
+  ],
+  "initial": {
+    "get_map_sha256": "8762a8942e9348a0e526d90f166be21f8dd7323757691a933833d7e8861a75aa",
+    "global_costmap": [
+      981,
+      920,
+      0.05000000074505806,
+      -20.2,
+      -24.7
+    ],
+    "states": {
+      "map_server": 3,
+      "controller_server": 3,
+      "planner_server": 3,
+      "smoother_server": 3,
+      "bt_navigator": 3,
+      "behavior_server": 3,
+      "waypoint_follower": 3,
+      "collision_monitor": 3,
+      "velocity_smoother": 3
+    },
+    "managers_active": true,
+    "stamp": [
+      1797303213,
+      620534809
+    ]
+  },
+  "invalid": {
+    "name": "missing",
+    "result": 3,
+    "get_map_sha256": "326aca0485076792f25dc71d19be9a8d37e7383cfea0ea3b7d43687f07969e41",
+    "global_costmap": [
+      2580,
+      2105,
+      0.05000000074505806,
+      -62.325476,
+      -46.063837
+    ],
+    "states": {
+      "map_server": 3,
+      "controller_server": 3,
+      "planner_server": 3,
+      "smoother_server": 3,
+      "bt_navigator": 3,
+      "behavior_server": 3,
+      "waypoint_follower": 3,
+      "collision_monitor": 3,
+      "velocity_smoother": 3
+    },
+    "managers_active": true,
+    "stamp": [
+      1797303221,
+      179695685
+    ]
+  },
+  "launch_exit": 0,
+  "helper_exits": [
+    0,
+    0
+  ]
+}

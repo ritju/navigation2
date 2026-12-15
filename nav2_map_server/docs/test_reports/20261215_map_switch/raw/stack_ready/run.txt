@@ -1,0 +1,4 @@
+2026-12-15T02:53:25+00:00
+env ROS_DOMAIN_ID=91 /usr/bin/python3 -B src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack_with_actions.py 
+2026-12-15T02:53:45+00:00
+exit=0

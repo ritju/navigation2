@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="55" failures="0" disabled="0" errors="0" time="0.035" timestamp="2026-12-14T10:35:09" name="AllTests">
+  <testsuite name="DenoiseLayerTester" tests="23" failures="0" disabled="0" errors="0" time="0.031" timestamp="2026-12-14T10:35:09">
+    <testcase name="removeSinglePixels4way" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removeSinglePixels4wayNoInformationIsEmpty" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removeSinglePixels8way" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removeSinglePixelsFromExtremelySmallImage" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removeSinglePixelsFromNonBinary" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removePixelsGroup4way" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removePixelsGroup4wayNoInformationIsEmpty" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removePixelsGroup8way" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removePixelsGroupFromExtremelySmallImage" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="removePixelsGroupFromNonBinary" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="denoiseSingles" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="denoiseGroups" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="denoiseEmpty" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="denoiseNothing" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="constructorAndDestructor" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="reset" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="isClearable" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="updateBounds" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="updateCostsIfDisabled" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="updateCosts" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="initializeDefault" status="run" result="completed" time="0.011" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="initializeCustom" status="run" result="completed" time="0.011" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+    <testcase name="initializeInvalid" status="run" result="completed" time="0.009" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DenoiseLayerTester" />
+  </testsuite>
+  <testsuite name="ImageTester" tests="7" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:35:09">
+    <testcase name="emptyProps" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageTester" />
+    <testcase name="memoryAccess" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageTester" />
+    <testcase name="forEach" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageTester" />
+    <testcase name="convert" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageTester" />
+    <testcase name="convertDifferentSizes" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageTester" />
+    <testcase name="convertEmptyImages" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageTester" />
+    <testcase name="convertWrongSize" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageTester" />
+  </testsuite>
+  <testsuite name="OutOfBounds" tests="1" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:35:09">
+    <testcase name="outOfBoundsAccess" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.OutOfBounds" />
+  </testsuite>
+  <testsuite name="ImageProcTester" tests="10" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:35:09">
+    <testcase name="calculateHistogramWithoutTruncation" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="calculateHistogramWithTruncation" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="calculateHistogramOfEmpty" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="emptyImage" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="wrongShapeSize" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="wrongSize" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="singlePixelImage" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="cornersImage" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="horizontalBordersImage" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+    <testcase name="verticalBordersImage" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ImageProcTester" />
+  </testsuite>
+  <testsuite name="EquivalenceLabelTrees" tests="2" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:35:09">
+    <testcase name="newLabelsTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.EquivalenceLabelTrees" />
+    <testcase name="unionTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.EquivalenceLabelTrees" />
+  </testsuite>
+  <testsuite name="ConnectedComponentsTester" tests="12" failures="0" disabled="0" errors="0" time="0.003" timestamp="2026-12-14T10:35:09">
+    <testcase name="way4EmptyTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way4SinglePixelTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way4ImageSmallTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way4LabelsOverflowTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way4ImageStepsTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way8ImageStepsTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way4ImageSieveTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way4ImageFingerTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way8ImageFingerTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way4ImageSpiralTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="way8ImageSpiralTest" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+    <testcase name="groupsRemoverUint16LabelOverflow" status="run" result="completed" time="0.003" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.ConnectedComponentsTester" />
+  </testsuite>
+</testsuites>

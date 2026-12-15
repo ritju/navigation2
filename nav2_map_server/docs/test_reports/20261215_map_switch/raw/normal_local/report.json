@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "arguments": {
+    "server_executable": "build/nav2_map_server/map_server",
+    "manager_executable": "install/lib/nav2_lifecycle_manager/lifecycle_manager",
+    "sizes": [
+      "4111x2815",
+      "6000x4000"
+    ],
+    "iterations": 10,
+    "lifecycle_cycles": 2,
+    "bond_timeout": 4.0,
+    "request_timeout": 30.0,
+    "publish_delay": 0.0,
+    "response_delay": 0.0,
+    "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+    "domain_id": 88,
+    "bond_topic": "bond",
+    "verify_crash_detection": false,
+    "output": "src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local"
+  },
+  "maps": [
+    {
+      "path": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_0_4111x2815.yaml",
+      "width": 4111,
+      "height": 2815,
+      "origin_x": 1.0,
+      "sha256": "3cced47c3611a0d0fc300015b397e6d249b6ab9e2637673fdfa5420f208032b9"
+    },
+    {
+      "path": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_1_6000x4000.yaml",
+      "width": 6000,
+      "height": 4000,
+      "origin_x": 2.0,
+      "sha256": "e6ec6cc13438d4ce0bce16ea8e739279b137eee5f1ad62ae025b2c27f44452d7"
+    }
+  ],
+  "namespace": "/map_switch_18719",
+  "switches": [
+    {
+      "index": 0,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_0_4111x2815.yaml",
+      "response_seconds": 1.4879916039935779,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 1,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_1_6000x4000.yaml",
+      "response_seconds": 2.510262493000482,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 2,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_0_4111x2815.yaml",
+      "response_seconds": 1.1534883020067355,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 3,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_1_6000x4000.yaml",
+      "response_seconds": 2.4680272010009503,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 4,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_0_4111x2815.yaml",
+      "response_seconds": 1.1541072800027905,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 5,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_1_6000x4000.yaml",
+      "response_seconds": 2.6394351499911863,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 6,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_0_4111x2815.yaml",
+      "response_seconds": 1.1045750990015222,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 7,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_1_6000x4000.yaml",
+      "response_seconds": 2.7718882500048494,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 8,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_0_4111x2815.yaml",
+      "response_seconds": 1.1688680590013973,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    },
+    {
+      "index": 9,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/normal_local/map_1_6000x4000.yaml",
+      "response_seconds": 2.4303232859965647,
+      "max_heartbeat_gap_seconds": 0.19666904798941687,
+      "state": "active"
+    }
+  ],
+  "critical_failure": false
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" disabled="0" errors="0" time="0.415" timestamp="2026-12-14T10:35:40" name="AllTests">
+  <testsuite name="CostmapPluginsTester" tests="1" failures="0" disabled="0" errors="0" time="0.415" timestamp="2026-12-14T10:35:40">
+    <testcase name="checkPluginAPIOrder" status="run" result="completed" time="0.415" timestamp="2026-12-14T10:35:40" classname="nav2_costmap_2d.CostmapPluginsTester" />
+  </testsuite>
+</testsuites>

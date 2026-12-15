@@ -1,0 +1,157 @@
++ cmake -S src/navigation2/nav2_map_server -B /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/tmp/nav2-keepout-rollback.LUbFKB/install
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.10 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found nav2_common: 1.1.16 (/opt/ros/humble/share/nav2_common/cmake)
+-- Found rclcpp: 16.0.10 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.5 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.5 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.5 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_cyclonedds_cpp: 1.3.4 (/opt/ros/humble/share/rmw_cyclonedds_cpp/cmake)
+-- Using RMW implementation 'rmw_cyclonedds_cpp' as default
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found rclcpp_lifecycle: 16.0.10 (/opt/ros/humble/share/rclcpp_lifecycle/cmake)
+-- Found rclcpp_components: 16.0.10 (/opt/ros/humble/share/rclcpp_components/cmake)
+-- Found nav_msgs: 4.2.4 (/opt/ros/humble/share/nav_msgs/cmake)
+-- Found nav2_msgs: 1.1.16 (/opt/ros/humble/share/nav2_msgs/cmake)
+-- Found yaml_cpp_vendor: 8.0.2 (/opt/ros/humble/share/yaml_cpp_vendor/cmake)
+-- Found tf2: 0.25.12 (/opt/ros/humble/share/tf2/cmake)
+-- Found nav2_util: 1.1.20 (/tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_util/cmake)
+-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+-- Found Eigen3: TRUE (found version "3.4.0") 
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found GRAPHICSMAGICKCPP: /usr/include/GraphicsMagick  
+-- Found ament_lint_auto: 0.12.11 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Added test 'cppcheck' to perform static code analysis on C / C++ code
+-- Configured cppcheck include dirs: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/include
+-- Configured cppcheck exclude dirs and/or files: 
+-- Added test 'cpplint' to check C / C++ code against the Google style
+-- Configured cpplint exclude dirs and/or files: 
+-- Added test 'flake8' to check Python code syntax and style conventions
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+-- Added test 'uncrustify' to check C / C++ code style
+-- Configured uncrustify additional arguments: 
+-- Added test 'xmllint' to check XML markup files
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server
++ cmake --build /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server --parallel 4
+[ 10%] Building CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[ 10%] Building CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[ 10%] Building CXX object CMakeFiles/map_io.dir/src/map_mode.cpp.o
+[ 10%] Building CXX object CMakeFiles/map_switch_transport_delay.dir/test/stress/transport_delay.cpp.o
+[ 13%] Building CXX object CMakeFiles/map_io.dir/src/map_io.cpp.o
+[ 15%] Linking CXX shared library libmap_switch_transport_delay.so
+[ 15%] Built target map_switch_transport_delay
+[ 18%] Linking CXX static library libgtest_main.a
+[ 18%] Built target gtest_main
+[ 21%] Linking CXX shared library libmap_io.so
+[ 21%] Built target map_io
+[ 28%] Building CXX object test/component/CMakeFiles/test_map_saver_publisher.dir/test_map_saver_publisher.cpp.o
+[ 28%] Building CXX object CMakeFiles/map_server_core.dir/src/map_server/map_server.cpp.o
+[ 28%] Building CXX object test/component/CMakeFiles/test_map_saver_publisher.dir/__/test_constants.cpp.o
+[ 31%] Building CXX object CMakeFiles/map_server_core.dir/src/map_saver/map_saver.cpp.o
+[ 34%] Linking CXX static library libgtest.a
+[ 34%] Built target gtest
+[ 36%] Building CXX object CMakeFiles/map_server_core.dir/src/costmap_filter_info/costmap_filter_info_server.cpp.o
+[ 39%] Linking CXX executable test_map_saver_publisher
+[ 39%] Built target test_map_saver_publisher
+[ 42%] Building CXX object test/unit/CMakeFiles/test_map_io.dir/test_map_io.cpp.o
+[ 44%] Building CXX object test/unit/CMakeFiles/test_map_io.dir/__/test_constants.cpp.o
+[ 47%] Building CXX object test/map_saver_cli/CMakeFiles/test_map_saver_cli.dir/test_map_saver_cli.cpp.o
+[ 50%] Building CXX object test/map_saver_cli/CMakeFiles/test_map_saver_cli.dir/__/test_constants.cpp.o
+[ 52%] Linking CXX executable test_map_io
+[ 52%] Built target test_map_io
+[ 55%] Linking CXX shared library libmap_server_core.so
+[ 55%] Built target map_server_core
+[ 57%] Building CXX object CMakeFiles/map_saver_server.dir/src/map_saver/main_server.cpp.o
+[ 63%] Building CXX object CMakeFiles/map_server.dir/src/map_server/main.cpp.o
+[ 63%] Building CXX object CMakeFiles/map_saver_cli.dir/src/map_saver/main_cli.cpp.o
+[ 65%] Linking CXX executable test_map_saver_cli
+[ 65%] Built target test_map_saver_cli
+[ 68%] Building CXX object CMakeFiles/costmap_filter_info_server.dir/src/costmap_filter_info/main.cpp.o
+[ 71%] Linking CXX executable map_saver_server
+[ 73%] Linking CXX executable map_server
+[ 76%] Linking CXX executable map_saver_cli
+[ 76%] Built target map_saver_server
+[ 78%] Building CXX object test/unit/CMakeFiles/test_costmap_filter_info_server.dir/test_costmap_filter_info_server.cpp.o
+[ 78%] Built target map_server
+[ 81%] Building CXX object test/component/CMakeFiles/test_map_server_node.dir/test_map_server_node.cpp.o
+[ 81%] Built target map_saver_cli
+[ 84%] Building CXX object test/component/CMakeFiles/test_map_saver_node.dir/test_map_saver_node.cpp.o
+[ 86%] Linking CXX executable costmap_filter_info_server
+[ 86%] Built target costmap_filter_info_server
+[ 89%] Building CXX object test/component/CMakeFiles/test_map_saver_node.dir/__/test_constants.cpp.o
+[ 92%] Building CXX object test/component/CMakeFiles/test_map_server_node.dir/__/test_constants.cpp.o
+[ 94%] Linking CXX executable test_map_saver_node
+[ 94%] Built target test_map_saver_node
+[ 97%] Linking CXX executable test_map_server_node
+[ 97%] Built target test_map_server_node
+[100%] Linking CXX executable test_costmap_filter_info_server
+[100%] Built target test_costmap_filter_info_server
++ cmake --install /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server
+-- Install configuration: "Release"
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/libmap_server_core.so
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/libmap_server_core.so" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/libmap_io.so
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/libmap_io.so" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/map_server
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/map_server" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/map_saver_cli
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/map_saver_cli" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/map_saver_server
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/map_saver_server" to ""
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/costmap_filter_info_server
+-- Set runtime path of "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/costmap_filter_info_server" to ""
+-- Up-to-date: /tmp/nav2-keepout-rollback.LUbFKB/install/include/
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include//nav2_map_server
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include//nav2_map_server/map_server.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include//nav2_map_server/costmap_filter_info_server.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include//nav2_map_server/map_mode.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include//nav2_map_server/map_io.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/include//nav2_map_server/map_saver.hpp
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/launch
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/launch/map_saver_server.launch.py
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/environment/library_path.sh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/environment/library_path.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/ament_index/resource_index/package_run_dependencies/nav2_map_server
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/ament_index/resource_index/parent_prefix_path/nav2_map_server
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/environment/ament_prefix_path.sh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/environment/ament_prefix_path.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/environment/path.sh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/environment/path.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/local_setup.bash
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/local_setup.sh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/local_setup.zsh
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/local_setup.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/package.dsv
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/ament_index/resource_index/packages/nav2_map_server
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/ament_index/resource_index/rclcpp_components/nav2_map_server
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/cmake/ament_cmake_export_libraries-extras.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/cmake/nav2_map_serverConfig.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/cmake/nav2_map_serverConfig-version.cmake
+-- Installing: /tmp/nav2-keepout-rollback.LUbFKB/install/share/nav2_map_server/package.xml

@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="12"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="docker-desktop"
+	time="14"
+	timestamp="2026-12-14T10:34:37"
+	>
+	<testcase name="test_execution_timer" classname="test_execution_timer" time="0.0527786" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_execution_timer --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_execution_timer.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ExecutionTimer
+[ RUN      ] ExecutionTimer.BasicDelay
+[       OK ] ExecutionTimer.BasicDelay (0 ms)
+[----------] 1 test from ExecutionTimer (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_execution_timer.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_execution_timer.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_node_utils" classname="test_node_utils" time="1.11112" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_node_utils --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_node_utils.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 8 tests from 7 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from SanitizeNodeName
+[ RUN      ] SanitizeNodeName.SanitizeNodeName
+[       OK ] SanitizeNodeName.SanitizeNodeName (0 ms)
+[----------] 1 test from SanitizeNodeName (0 ms total)
+
+[----------] 2 tests from TimeToString
+[ RUN      ] TimeToString.IsLengthCorrect
+[       OK ] TimeToString.IsLengthCorrect (0 ms)
+[ RUN      ] TimeToString.TimeToStringDifferent
+[       OK ] TimeToString.TimeToStringDifferent (0 ms)
+[----------] 2 tests from TimeToString (0 ms total)
+
+[----------] 1 test from GenerateInternalNodeName
+[ RUN      ] GenerateInternalNodeName.GenerateNodeName
+[       OK ] GenerateInternalNodeName.GenerateNodeName (0 ms)
+[----------] 1 test from GenerateInternalNodeName (0 ms total)
+
+[----------] 1 test from AddNamespaces
+[ RUN      ] AddNamespaces.AddNamespaceSlash
+[       OK ] AddNamespaces.AddNamespaceSlash (0 ms)
+[----------] 1 test from AddNamespaces (0 ms total)
+
+[----------] 1 test from DeclareParameterIfNotDeclared
+[ RUN      ] DeclareParameterIfNotDeclared.DeclareParameterIfNotDeclared
+1797244477.504588 [187] test_node_: selected interface "lo" is not multicast-capable: disabling multicast
+[       OK ] DeclareParameterIfNotDeclared.DeclareParameterIfNotDeclared (8 ms)
+[----------] 1 test from DeclareParameterIfNotDeclared (8 ms total)
+
+[----------] 1 test from GetPluginTypeParam
+[ RUN      ] GetPluginTypeParam.GetPluginTypeParam
+1797244477.512119 [187] test_node_: selected interface "lo" is not multicast-capable: disabling multicast
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[       OK ] GetPluginTypeParam.GetPluginTypeParam (1033 ms)
+[----------] 1 test from GetPluginTypeParam (1033 ms total)
+
+[----------] 1 test from TestParamCopying
+[ RUN      ] TestParamCopying.TestParamCopying
+1797244478.546021 [187] test_node_: selected interface "lo" is not multicast-capable: disabling multicast
+[       OK ] TestParamCopying.TestParamCopying (10 ms)
+[----------] 1 test from TestParamCopying (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 7 test suites ran. (1051 ms total)
+[  PASSED  ] 8 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_node_utils.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_node_utils.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_service_client" classname="test_service_client" time="0.0841296" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_service_client --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_service_client.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from ServiceClient
+[ RUN      ] ServiceClient.can_ServiceClient_use_passed_in_node
+1797244478.605631 [187] test_servi: selected interface "lo" is not multicast-capable: disabling multicast
+[       OK ] ServiceClient.can_ServiceClient_use_passed_in_node (8 ms)
+[ RUN      ] ServiceClient.can_ServiceClient_invoke_in_callback
+1797244478.613031 [187] test_servi: selected interface "lo" is not multicast-capable: disabling multicast
+[       OK ] ServiceClient.can_ServiceClient_invoke_in_callback (12 ms)
+[ RUN      ] ServiceClient.can_ServiceClient_timeout
+1797244478.625202 [187] test_servi: selected interface "lo" is not multicast-capable: disabling multicast
+[       OK ] ServiceClient.can_ServiceClient_timeout (16 ms)
+[----------] 3 tests from ServiceClient (36 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (36 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_service_client.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_service_client.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_string_utils" classname="test_string_utils" time="0.0472905" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_string_utils --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_string_utils.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Split
+[ RUN      ] Split.SplitFunction
+[       OK ] Split.SplitFunction (0 ms)
+[----------] 1 test from Split (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_string_utils.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_string_utils.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_lifecycle_utils" classname="test_lifecycle_utils" time="0.0672645" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_lifecycle_utils --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_utils.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Lifecycle
+[ RUN      ] Lifecycle.interface
+1797244478.737450 [187] test_lifec: selected interface "lo" is not multicast-capable: disabling multicast
+[       OK ] Lifecycle.interface (18 ms)
+[----------] 1 test from Lifecycle (18 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (18 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_utils.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_utils.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_actions" classname="test_actions" time="6.28668" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_actions --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_actions.gtest.xml
+[==========] Running 7 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 7 tests from ActionTest
+[ RUN      ] ActionTest.test_simple_action
+1797244478.807401 [187] test_actio: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244478.812873760] [fibonacci_server_node]: Activating
+ Teardown
+ Teardown...
+ Teardown complete
+[       OK ] ActionTest.test_simple_action (1109 ms)
+[ RUN      ] ActionTest.test_simple_action_with_feedback
+ Teardown
+ Teardown...
+ Teardown complete
+[       OK ] ActionTest.test_simple_action_with_feedback (905 ms)
+[ RUN      ] ActionTest.test_simple_action_activation_cycling
+[INFO] [1797244480.822602691] [fibonacci_server_node]: Deactivating
+[WARN] [1797244480.822643122] [fibonacci_server_node]: [fibonacci] [ActionServer] Requested to deactivate server but goal is still executing. Should check if action server is running before deactivating.
+[WARN] [1797244480.922701375] [fibonacci_server_node]: [fibonacci] [ActionServer] Stopping the thread per request.
+[WARN] [1797244480.922783445] [fibonacci_server_node]: [fibonacci] [ActionServer] Aborting handle.
+[INFO] [1797244480.922732784] [fibonacci_server_node]: [fibonacci] [ActionServer] Waiting for async process to finish.
+Sent goal, spinning til complete...
+[INFO] [1797244480.923080744] [fibonacci_server_node]: Activating
+Getting result, spinning til complete...
+ Teardown
+ Teardown...
+ Teardown complete
+[       OK ] ActionTest.test_simple_action_activation_cycling (1205 ms)
+[ RUN      ] ActionTest.test_simple_action_preemption
+Sent goal, spinning til complete...
+Sent goal, spinning til complete...
+Getting result, spinning til complete...
+ Teardown
+ Teardown...
+ Teardown complete
+[       OK ] ActionTest.test_simple_action_preemption (103 ms)
+[ RUN      ] ActionTest.test_simple_action_preemption_after_succeeded
+[INFO] [1797244482.130626157] [fibonacci_server_node]: Ignoring preemptions
+ Teardown
+ Teardown...
+ Teardown complete
+[       OK ] ActionTest.test_simple_action_preemption_after_succeeded (1904 ms)
+[ RUN      ] ActionTest.test_handle_goal_deactivated
+[INFO] [1797244484.034026563] [fibonacci_server_node]: Deactivating
+ Teardown
+[INFO] [1797244484.034111187] [fibonacci_server_node]: Activating
+ Teardown...
+ Teardown complete
+[       OK ] ActionTest.test_handle_goal_deactivated (4 ms)
+[ RUN      ] ActionTest.test_handle_cancel
+ Teardown
+ Teardown...
+ Teardown complete
+[       OK ] ActionTest.test_handle_cancel (4 ms)
+[----------] 7 tests from ActionTest (5234 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 1 test suite ran. (5234 ms total)
+[  PASSED  ] 7 tests.
+[WARN] [1797244484.040734278] [fibonacci_server_node]: [fibonacci] [ActionServer] Current goal was not completed successfully.
+[INFO] [1797244484.040766265] [fibonacci_server_node]: [fibonacci] [ActionServer] Client requested to cancel the goal. Cancelling.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_actions.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_actions.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_lifecycle_node" classname="test_lifecycle_node" time="2.08138" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_lifecycle_node --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_node.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from LifecycleNode
+[ RUN      ] LifecycleNode.RclcppNodeExitsCleanly
+1797244485.094780 [187] test_lifec: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244485.098582695] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244486.098692963] [test_node]: Destroying
+[       OK ] LifecycleNode.RclcppNodeExitsCleanly (1008 ms)
+[ RUN      ] LifecycleNode.MultipleRclcppNodesExitCleanly
+1797244486.102634 [187] test_lifec: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244486.105398398] [test_node1]: 
+	test_node1 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244486.107367864] [test_node2]: 
+	test_node2 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244487.107489823] [test_node2]: Destroying
+[INFO] [1797244487.108997744] [test_node1]: Destroying
+[       OK ] LifecycleNode.MultipleRclcppNodesExitCleanly (1013 ms)
+[ RUN      ] LifecycleNode.OnPreshutdownCbFires
+1797244487.115323 [187] test_lifec: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244487.117991908] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244487.118031798] [test_node]: Running Nav2 LifecycleNode rcl preshutdown (test_node)
+[INFO] [1797244487.118039810] [test_node]: Destroying bond (test_node) to lifecycle manager.
+[INFO] [1797244487.118231453] [test_node]: Destroying
+[       OK ] LifecycleNode.OnPreshutdownCbFires (8 ms)
+[----------] 3 tests from LifecycleNode (2029 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (2029 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_node.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_node.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_lifecycle_cli_node" classname="test_lifecycle_cli_node" time="4.62654" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_lifecycle_cli_node --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_cli_node.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from LifeycleCLI
+[ RUN      ] LifeycleCLI.fails_no_node_name
+1797244487.177761 [187] test_lifec: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244487.182670946] [nav2_test_cli]: 
+	nav2_test_cli lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+Invalid command line.
+
+This command will take a set of unconfigured lifecycle nodes through the
+CONFIGURED to the ACTIVATED state
+The nodes are brought up in the order listed on the command line
+
+Usage:
+ &gt; lifecycle_startup &lt;node name&gt; ...
+[ros2run]: Process exited with failure 1
+[INFO] [1797244488.313155738] [nav2_test_cli]: Destroying
+[       OK ] LifeycleCLI.fails_no_node_name (1140 ms)
+[ RUN      ] LifeycleCLI.succeeds_node_name
+1797244488.317394 [187] test_lifec: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244488.320024044] [nav2_test_cli]: 
+	nav2_test_cli lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+1797244488.426825 [187] lifecycle_: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244491.746168517] [nav2_test_cli]: Destroying
+[       OK ] LifeycleCLI.succeeds_node_name (3433 ms)
+[----------] 2 tests from LifeycleCLI (4573 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (4573 ms total)
+[  PASSED  ] 2 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_cli_node.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_lifecycle_cli_node.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_geometry_utils" classname="test_geometry_utils" time="0.0428827" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_geometry_utils --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_geometry_utils.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from GeometryUtils
+[ RUN      ] GeometryUtils.euclidean_distance_point_3d
+[       OK ] GeometryUtils.euclidean_distance_point_3d (0 ms)
+[ RUN      ] GeometryUtils.euclidean_distance_point_2d
+[       OK ] GeometryUtils.euclidean_distance_point_2d (0 ms)
+[ RUN      ] GeometryUtils.euclidean_distance_pose_3d
+[       OK ] GeometryUtils.euclidean_distance_pose_3d (0 ms)
+[ RUN      ] GeometryUtils.euclidean_distance_pose_2d
+[       OK ] GeometryUtils.euclidean_distance_pose_2d (0 ms)
+[ RUN      ] GeometryUtils.calculate_path_length
+[       OK ] GeometryUtils.calculate_path_length (1 ms)
+[----------] 5 tests from GeometryUtils (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (1 ms total)
+[  PASSED  ] 5 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_geometry_utils.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_geometry_utils.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_odometry_utils" classname="test_odometry_utils" time="0.464948" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_odometry_utils --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_odometry_utils.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from OdometryUtils
+[ RUN      ] OdometryUtils.test_smoothed_velocity
+1797244491.845387 [187] test_odome: selected interface "lo" is not multicast-capable: disabling multicast
+[       OK ] OdometryUtils.test_smoothed_velocity (414 ms)
+[----------] 1 test from OdometryUtils (414 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (414 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_odometry_utils.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_odometry_utils.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_robot_utils" classname="test_robot_utils" time="0.0606549" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_robot_utils --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_robot_utils.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from RobotUtils
+[ RUN      ] RobotUtils.LookupExceptionError
+1797244492.312087 [187] test_robot: selected interface "lo" is not multicast-capable: disabling multicast
+[ERROR] [1797244492.316781483] [tf2_buffer]: Do not call canTransform or lookupTransform with a timeout unless you are using another thread for populating data. Without a dedicated thread it will always timeout.  If you have a separate thread servicing tf messages, call setUsingDedicatedThread(true) on your Buffer instance.
+[ERROR] [1797244492.316917901] [transformPoseInTargetFrame]: No Transform available Error looking up target frame: "map" passed to lookupTransform argument target_frame does not exist. 
+
+[ERROR] [1797244492.316964546] [tf2_buffer]: Do not call canTransform or lookupTransform with a timeout unless you are using another thread for populating data. Without a dedicated thread it will always timeout.  If you have a separate thread servicing tf messages, call setUsingDedicatedThread(true) on your Buffer instance.
+[ERROR] [1797244492.316982150] [transformPoseInTargetFrame]: No Transform available Error looking up target frame: "map" passed to lookupTransform argument target_frame does not exist. 
+
+[       OK ] RobotUtils.LookupExceptionError (8 ms)
+[ RUN      ] RobotUtils.validateTwist
+[       OK ] RobotUtils.validateTwist (0 ms)
+[----------] 2 tests from RobotUtils (8 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (8 ms total)
+[  PASSED  ] 2 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_robot_utils.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_robot_utils.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_validation_messages" classname="test_validation_messages" time="0.0474031" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test/test_validation_messages --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_validation_messages.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from ValidateMessagesTest
+[ RUN      ] ValidateMessagesTest.DoubleValueCheck
+[       OK ] ValidateMessagesTest.DoubleValueCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.TimeStampCheck
+[       OK ] ValidateMessagesTest.TimeStampCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.HeaderCheck
+[       OK ] ValidateMessagesTest.HeaderCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.PointCheck
+[       OK ] ValidateMessagesTest.PointCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.QuaternionCheck
+[       OK ] ValidateMessagesTest.QuaternionCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.PoseCheck
+[       OK ] ValidateMessagesTest.PoseCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.MapMetaDataCheck
+[       OK ] ValidateMessagesTest.MapMetaDataCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.OccupancyGridCheck
+[       OK ] ValidateMessagesTest.OccupancyGridCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.PoseWithCovarianceCheck
+[       OK ] ValidateMessagesTest.PoseWithCovarianceCheck (0 ms)
+[ RUN      ] ValidateMessagesTest.PoseWithCovarianceStampedCheck
+[       OK ] ValidateMessagesTest.PoseWithCovarianceStampedCheck (0 ms)
+[----------] 10 tests from ValidateMessagesTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 10 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_validation_messages.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util/test_results/nav2_util/test_validation_messages.gtest.xml'
+</system-out>
+	</testcase>
+</testsuite>

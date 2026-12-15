@@ -1,0 +1,57 @@
+1797244540.963828 [173] map_server: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244540.969852280] [map_switch_82437.map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244540.969943685] [map_switch_82437.map_server]: Creating
+[INFO] [1797244541.118870229] [map_switch_82437.map_server]: Configuring
+[INFO] [1797244541.118923675] [map_switch_82437.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797244541.121030415] [map_switch_82437.map_server]: Activating
+[INFO] [1797244541.123324542] [map_switch_82437.map_server]: Created bond on independent executor (/map_switch_82437/bond)
+[INFO] [1797244541.403002267] [map_switch_82437.map_server]: Handling LoadMap request
+[INFO] [map_io]: Loading yaml file: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_0_96x64.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 1
+[DEBUG] [map_io]: origin[1]: -2
+[DEBUG] [map_io]: origin[2]: 0
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_0_96x64.png
+[DEBUG] [map_io]: Read map /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_0_96x64.png: 96 X 64 map @ 0.1 m/cell
+[map_switch_fault] delaying /map_switch_82437/map by 4.500 s
+[INFO] [1797244545.912016394] [map_switch_82437.map_server]: LoadMap prepared in 0.009 s, publish took 4.500 s, callback total 4.509 s (96 x 64); service response transport follows callback
+[INFO] [1797244546.324520531] [map_switch_82437.map_server]: Handling LoadMap request
+[INFO] [map_io]: Loading yaml file: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_1_128x80.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: -2
+[DEBUG] [map_io]: origin[2]: 0
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_1_128x80.png
+[DEBUG] [map_io]: Read map /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_1_128x80.png: 128 X 80 map @ 0.1 m/cell
+[map_switch_fault] delaying /map_switch_82437/map by 4.500 s
+[INFO] [1797244550.833246436] [map_switch_82437.map_server]: LoadMap prepared in 0.008 s, publish took 4.500 s, callback total 4.509 s (128 x 80); service response transport follows callback
+[INFO] [1797244551.244150984] [map_switch_82437.map_server]: Handling LoadMap request
+[INFO] [map_io]: Loading yaml file: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/missing.yaml
+[ERROR] [map_io]: Failed processing YAML file /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/missing.yaml at position (-1:-1) for reason: bad file: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/missing.yaml
+[INFO] [1797244551.244849598] [map_switch_82437.map_server]: Handling GetMap request
+[INFO] [1797244551.245618250] [map_switch_82437.map_server]: Deactivating
+[INFO] [1797244551.245960864] [map_switch_82437.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797244551.414356759] [map_switch_82437.map_server]: Cleaning up
+[INFO] [1797244551.419053966] [map_switch_82437.map_server]: Configuring
+[INFO] [1797244551.419077849] [map_switch_82437.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797244551.419878389] [map_switch_82437.map_server]: Activating
+[INFO] [1797244551.420267505] [map_switch_82437.map_server]: Created bond on independent executor (/map_switch_82437/bond)
+[INFO] [1797244552.306676048] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797244552.306817204] [map_switch_82437.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1797244552.306889081] [map_switch_82437.map_server]: Deactivating
+[INFO] [1797244552.307017418] [map_switch_82437.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797244552.307238940] [map_switch_82437.map_server]: Cleaning up
+[INFO] [1797244552.307258353] [map_switch_82437.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797244552.307703400] [map_switch_82437.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797244552.307833061] [map_switch_82437.map_server]: Destroying

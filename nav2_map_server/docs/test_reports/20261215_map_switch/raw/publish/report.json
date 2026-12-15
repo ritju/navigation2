@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "arguments": {
+    "server_executable": "build/nav2_map_server/map_server",
+    "manager_executable": "install/lib/nav2_lifecycle_manager/lifecycle_manager",
+    "sizes": [
+      "96x64",
+      "128x96"
+    ],
+    "iterations": 2,
+    "lifecycle_cycles": 1,
+    "bond_timeout": 4.0,
+    "request_timeout": 30.0,
+    "publish_delay": 4.5,
+    "response_delay": 0.0,
+    "delay_library": "build/nav2_map_server/libmap_switch_transport_delay.so",
+    "domain_id": 89,
+    "bond_topic": "bond",
+    "verify_crash_detection": false,
+    "output": "src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/publish"
+  },
+  "maps": [
+    {
+      "path": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/publish/map_0_96x64.yaml",
+      "width": 96,
+      "height": 64,
+      "origin_x": 1.0,
+      "sha256": "784ad060a961cecd97a3f04fdfa467c85f5ac11ec1c23538625f6c8067484382"
+    },
+    {
+      "path": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/publish/map_1_128x96.yaml",
+      "width": 128,
+      "height": 96,
+      "origin_x": 2.0,
+      "sha256": "901c78cd34356682fbbea118d4362ec8ddcd5a2f16045d84e56fcb4a57d11d48"
+    }
+  ],
+  "namespace": "/map_switch_19955",
+  "switches": [
+    {
+      "index": 0,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/publish/map_0_96x64.yaml",
+      "response_seconds": 4.515894181007752,
+      "max_heartbeat_gap_seconds": 0.10480716900201514,
+      "state": "active"
+    },
+    {
+      "index": 1,
+      "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/publish/map_1_128x96.yaml",
+      "response_seconds": 4.515782318994752,
+      "max_heartbeat_gap_seconds": 0.11039074599102605,
+      "state": "active"
+    }
+  ],
+  "critical_failure": false
+}

@@ -1,0 +1,59 @@
+Internal ctest changing into directory: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server
+Test project /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server
+    Start  1: test_map_switch_publish_heartbeat
+1/8 Test  #1: test_map_switch_publish_heartbeat ....   Passed   11.53 sec
+    Start  2: test_map_switch_response_heartbeat
+2/8 Test  #2: test_map_switch_response_heartbeat ...   Passed   16.01 sec
+    Start  3: test_composed_map_switch_shutdown
+3/8 Test  #3: test_composed_map_switch_shutdown ....***Failed    5.87 sec
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server':
+ - /usr/bin/python3 /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/stress/component_shutdown_regression.py --delay-library /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so --output /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results
+1797244571.861367 [185]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+{"passed": false, "arguments": {"container_executable": "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_util/component_container_isolated", "delay_library": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so", "output": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results", "domain_id": 185}, "stop_seconds": 4.98325526699773, "exit_code": -11, "error": "AssertionError: exit code -11"}
+-- run_test.py: return code 1
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_composed_map_switch_shutdown.xml' with failed test
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_composed_map_switch_shutdown.xml'
+
+    Start 11: test_map_io
+4/8 Test #11: test_map_io ..........................   Passed    0.17 sec
+    Start 12: test_costmap_filter_info_server
+5/8 Test #12: test_costmap_filter_info_server ......   Passed    0.30 sec
+    Start 13: test_map_server_node
+6/8 Test #13: test_map_server_node .................***Failed    0.06 sec
+-- run_test.py: extra environment variables:
+ - TEST_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component/test_map_server_node
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/test_launch_files
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_server_launch.py
+-- run_test.py: invocation failed: [Errno 13] Permission denied: '/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_server_launch.py'
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_server_node.xml' with failed test
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_server_node.xml'
+
+    Start 14: test_map_saver_node
+7/8 Test #14: test_map_saver_node ..................***Failed    0.05 sec
+-- run_test.py: extra environment variables:
+ - TEST_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component/test_map_saver_node
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/test_launch_files
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_saver_launch.py
+-- run_test.py: invocation failed: [Errno 13] Permission denied: '/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_saver_launch.py'
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_saver_node.xml' with failed test
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_saver_node.xml'
+
+    Start 15: test_map_saver_cli
+8/8 Test #15: test_map_saver_cli ...................   Passed   19.29 sec
+
+63% tests passed, 3 tests failed out of 8
+
+Label Time Summary:
+gtest    =  19.76 sec*proc (3 tests)
+
+Total Test time (real) =  53.28 sec
+
+The following tests FAILED:
+	  3 - test_composed_map_switch_shutdown (Failed)
+	 13 - test_map_server_node (Failed)
+	 14 - test_map_saver_node (Failed)
+Errors while running CTest

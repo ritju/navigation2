@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="0" disabled="0" errors="0" time="0.001" timestamp="2026-12-14T10:35:40" name="AllTests">
+  <testsuite name="costmap_2d" tests="2" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:35:40">
+    <testcase name="bresenham2DBoundariesCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:40" classname="nav2_costmap_2d.costmap_2d" />
+    <testcase name="bresenham2DSamePoint" status="run" result="completed" time="0" timestamp="2026-12-14T10:35:40" classname="nav2_costmap_2d.costmap_2d" />
+  </testsuite>
+</testsuites>

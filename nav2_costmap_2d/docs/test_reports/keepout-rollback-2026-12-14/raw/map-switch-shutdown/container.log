@@ -1,0 +1,59 @@
+1797244571.835039 [185] component_: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244571.883251902] [shutdown_test_83082.test_container]: Load Library: /tmp/nav2-keepout-rollback.LUbFKB/install/lib/libmap_server_core.so
+[INFO] [1797244571.890313947] [shutdown_test_83082.test_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[INFO] [1797244571.890367788] [shutdown_test_83082.test_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[INFO] [1797244571.890372607] [shutdown_test_83082.test_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[INFO] [1797244571.893482574] [shutdown_test_83082.map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244571.893532378] [shutdown_test_83082.map_server]: Creating
+[INFO] [1797244571.894828283] [shutdown_test_83082.test_container]: Load Library: /opt/ros/humble/lib/libnav2_lifecycle_manager_core.so
+[INFO] [1797244571.895243621] [shutdown_test_83082.test_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1797244571.895262200] [shutdown_test_83082.test_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1797244571.896884139] [shutdown_test_83082.lifecycle_manager_localization]: Creating
+[INFO] [1797244571.897897172] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1797244571.898395133] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1797244571.898421851] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1797244571.898532271] [shutdown_test_83082.map_server]: Configuring
+[INFO] [1797244571.898562820] [shutdown_test_83082.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797244571.899257073] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1797244571.899316044] [shutdown_test_83082.map_server]: Activating
+[INFO] [1797244571.899976437] [shutdown_test_83082.map_server]: Created bond on independent executor (/shutdown_test_83082/bond)
+[INFO] [1797244572.000495393] [shutdown_test_83082.lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1797244572.000545228] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1797244572.000554050] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1797244572.509191598] [shutdown_test_83082.map_server]: Handling LoadMap request
+[INFO] [map_io]: Loading yaml file: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results/map_0_96x64.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 1
+[DEBUG] [map_io]: origin[1]: -2
+[DEBUG] [map_io]: origin[2]: 0
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results/map_0_96x64.png
+[DEBUG] [map_io]: Read map /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results/map_0_96x64.png: 96 X 64 map @ 0.1 m/cell
+[map_switch_fault] delaying /shutdown_test_83082/map by 4.500 s
+[INFO] [1797244572.551229944] [shutdown_test_83082.test_container]: Stop requested; shutting down with ROS context still valid
+[INFO] [1797244573.553690778] [shutdown_test_83082.test_container]: lifecycle_manager_navigation absent, skipping lifecycle request
+[INFO] [1797244577.010548326] [shutdown_test_83082.map_server]: LoadMap prepared in 0.001 s, publish took 4.500 s, callback total 4.501 s (96 x 64); service response transport follows callback
+[INFO] [1797244577.013321757] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1797244577.013380275] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mShutting down managed nodes...[0m[0m
+[INFO] [1797244577.013392312] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mDeactivate, cleanup, and shutdown nodes[0m[0m
+[INFO] [1797244577.013400754] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[INFO] [1797244577.013504595] [shutdown_test_83082.map_server]: Deactivating
+[INFO] [1797244577.013677099] [shutdown_test_83082.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797244577.105619705] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[INFO] [1797244577.105813357] [shutdown_test_83082.map_server]: Cleaning up
+[INFO] [1797244577.108805441] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mShutting down map_server[0m[0m
+[INFO] [1797244577.108920458] [shutdown_test_83082.map_server]: Shutting down
+[INFO] [1797244577.109081576] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mDestroying lifecycle service clients[0m[0m
+[INFO] [1797244577.111917895] [shutdown_test_83082.lifecycle_manager_localization]: [34m[1mManaged nodes have been shut down[0m[0m
+[INFO] [1797244577.112022826] [shutdown_test_83082.test_container]: Lifecycle shutdown complete: lifecycle_manager_localization
+[INFO] [1797244577.120750558] [shutdown_test_83082.test_container]: Stopping component executors before component destruction
+[INFO] [1797244577.125571725] [shutdown_test_83082.lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[INFO] [1797244577.143114111] [shutdown_test_83082.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797244577.143271496] [shutdown_test_83082.map_server]: Destroying
+[INFO] [1797244577.214888566] [shutdown_test_83082.test_container]: All components destroyed with context still valid

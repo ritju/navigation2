@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="0" disabled="0" errors="0" time="0.227" timestamp="2026-12-14T10:36:17" name="AllTests">
+  <testsuite name="InfoServerTester" tests="2" failures="0" disabled="0" errors="0" time="0.227" timestamp="2026-12-14T10:36:17">
+    <testcase name="testCostmapFilterInfoPublish" status="run" result="completed" time="0.116" timestamp="2026-12-14T10:36:17" classname="nav2_map_server.InfoServerTester" />
+    <testcase name="testCostmapFilterInfoDeactivateActivate" status="run" result="completed" time="0.111" timestamp="2026-12-14T10:36:17" classname="nav2_map_server.InfoServerTester" />
+  </testsuite>
+</testsuites>

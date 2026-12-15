@@ -1,0 +1,86 @@
+{"time": 1797303213.6285105, "name": "lifecycle_manager_localization", "level": 20, "message": "\u001b[34m\u001b[1mActivating map_server\u001b[0m\u001b[0m"}
+{"time": 1797303213.6298983, "name": "map_server", "level": 20, "message": "Activating"}
+{"time": 1797303213.634773, "name": "map_server", "level": 20, "message": "Created bond on independent executor (/bond)"}
+{"time": 1797303213.6809874, "name": "local_costmap.local_costmap", "level": 20, "message": "StaticLayer: Resizing static layer to 981 X 920 at 0.050000 m/pix"}
+{"time": 1797303213.7423115, "name": "lifecycle_manager_localization", "level": 20, "message": "Server map_server connected with bond."}
+{"time": 1797303213.7442899, "name": "lifecycle_manager_localization", "level": 20, "message": "\u001b[34m\u001b[1mCreating bond timer...\u001b[0m\u001b[0m"}
+{"time": 1797303218.5770717, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating controller_server\u001b[0m\u001b[0m"}
+{"time": 1797303218.577738, "name": "controller_server", "level": 20, "message": "Activating"}
+{"time": 1797303218.578146, "name": "local_costmap.local_costmap", "level": 20, "message": "Activating"}
+{"time": 1797303218.7800941, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303218.7826018, "name": "controller_server", "level": 20, "message": "Creating bond (controller_server) to lifecycle manager."}
+{"time": 1797303218.8876054, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server controller_server connected with bond."}
+{"time": 1797303218.8884203, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating smoother_server\u001b[0m\u001b[0m"}
+{"time": 1797303218.8889506, "name": "smoother_server", "level": 20, "message": "Activating"}
+{"time": 1797303218.8893561, "name": "smoother_server", "level": 20, "message": "Creating bond (smoother_server) to lifecycle manager."}
+{"time": 1797303218.9916372, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server smoother_server connected with bond."}
+{"time": 1797303218.992181, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating planner_server\u001b[0m\u001b[0m"}
+{"time": 1797303219.1782522, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 0.60s, it should be updated every 0.50s."}
+{"time": 1797303219.1787884, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 0.60s, it should be updated every 0.50s."}
+{"time": 1797303219.2526073, "name": "planner_server", "level": 20, "message": "Creating bond (planner_server) to lifecycle manager."}
+{"time": 1797303219.3768163, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server planner_server connected with bond."}
+{"time": 1797303219.3776987, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating behavior_server\u001b[0m\u001b[0m"}
+{"time": 1797303219.3781514, "name": "behavior_server", "level": 20, "message": "Activating"}
+{"time": 1797303219.3784292, "name": "behavior_server", "level": 20, "message": "Activating spin"}
+{"time": 1797303219.378676, "name": "behavior_server", "level": 20, "message": "Activating backup"}
+{"time": 1797303219.3791125, "name": "behavior_server", "level": 20, "message": "Activating drive_on_heading"}
+{"time": 1797303219.3793592, "name": "behavior_server", "level": 20, "message": "Activating assisted_teleop"}
+{"time": 1797303219.3796816, "name": "behavior_server", "level": 20, "message": "Activating wait"}
+{"time": 1797303219.380151, "name": "behavior_server", "level": 20, "message": "Creating bond (behavior_server) to lifecycle manager."}
+{"time": 1797303219.380652, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 0.80s, it should be updated every 0.50s."}
+{"time": 1797303219.3811, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 0.80s, it should be updated every 0.50s."}
+{"time": 1797303219.4768188, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server behavior_server connected with bond."}
+{"time": 1797303219.484756, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating bt_navigator\u001b[0m\u001b[0m"}
+{"time": 1797303219.486293, "name": "bt_navigator", "level": 20, "message": "Activating"}
+{"time": 1797303219.5808098, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.00s, it should be updated every 0.50s."}
+{"time": 1797303219.5818987, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.00s, it should be updated every 0.50s."}
+{"time": 1797303219.591688, "name": "bt_navigator", "level": 20, "message": "Creating bond (bt_navigator) to lifecycle manager."}
+{"time": 1797303219.7010372, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server bt_navigator connected with bond."}
+{"time": 1797303219.7018185, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating waypoint_follower\u001b[0m\u001b[0m"}
+{"time": 1797303219.7023315, "name": "waypoint_follower", "level": 20, "message": "Activating"}
+{"time": 1797303219.7025375, "name": "waypoint_follower", "level": 20, "message": "Creating bond (waypoint_follower) to lifecycle manager."}
+{"time": 1797303219.77949, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.20s, it should be updated every 0.50s."}
+{"time": 1797303219.7818286, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.20s, it should be updated every 0.50s."}
+{"time": 1797303219.8169615, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server waypoint_follower connected with bond."}
+{"time": 1797303219.817811, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating collision_monitor\u001b[0m\u001b[0m"}
+{"time": 1797303219.820299, "name": "collision_monitor", "level": 20, "message": "Activating"}
+{"time": 1797303219.8209438, "name": "collision_monitor", "level": 20, "message": "Creating bond (collision_monitor) to lifecycle manager."}
+{"time": 1797303219.9226005, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server collision_monitor connected with bond."}
+{"time": 1797303219.927751, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating velocity_smoother\u001b[0m\u001b[0m"}
+{"time": 1797303219.9285917, "name": "velocity_smoother", "level": 20, "message": "Activating"}
+{"time": 1797303219.9290354, "name": "velocity_smoother", "level": 20, "message": "Creating bond (velocity_smoother) to lifecycle manager."}
+{"time": 1797303219.97726, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.40s, it should be updated every 0.50s."}
+{"time": 1797303219.9778187, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.40s, it should be updated every 0.50s."}
+{"time": 1797303220.0236616, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server velocity_smoother connected with bond."}
+{"time": 1797303220.0247655, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mCreating bond timer...\u001b[0m\u001b[0m"}
+{"time": 1797303220.080635, "name": "map_server", "level": 20, "message": "Handling LoadMap request"}
+{"time": 1797303220.1799521, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.60s, it should be updated every 0.50s."}
+{"time": 1797303220.1823783, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.60s, it should be updated every 0.50s."}
+{"time": 1797303220.3134582, "name": "map_server", "level": 20, "message": "LoadMap prepared in 0.215 s, publish took 0.005 s, callback total 0.220 s (1575 x 1581); service response transport follows callback"}
+{"time": 1797303220.3771684, "name": "local_costmap.local_costmap", "level": 20, "message": "StaticLayer: Resizing static layer to 1575 X 1581 at 0.050000 m/pix"}
+{"time": 1797303220.3817363, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.80s, it should be updated every 0.50s."}
+{"time": 1797303220.382141, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.80s, it should be updated every 0.50s."}
+{"time": 1797303220.5865881, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.00s, it should be updated every 0.50s."}
+{"time": 1797303220.5884545, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.00s, it should be updated every 0.50s."}
+{"time": 1797303220.5890179, "name": "map_server", "level": 20, "message": "Handling LoadMap request"}
+{"time": 1797303220.7831976, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.20s, it should be updated every 0.50s."}
+{"time": 1797303220.7857525, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.20s, it should be updated every 0.50s."}
+{"time": 1797303220.7873244, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303220.9828167, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.40s, it should be updated every 0.50s."}
+{"time": 1797303220.9848652, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.40s, it should be updated every 0.50s."}
+{"time": 1797303221.1765077, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.60s, it should be updated every 0.50s."}
+{"time": 1797303221.17698, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.60s, it should be updated every 0.50s."}
+{"time": 1797303221.1882715, "name": "map_server", "level": 20, "message": "LoadMap prepared in 0.593 s, publish took 0.006 s, callback total 0.599 s (2580 x 2105); service response transport follows callback"}
+{"time": 1797303221.3760276, "name": "local_costmap.local_costmap", "level": 20, "message": "StaticLayer: Resizing static layer to 2580 X 2105 at 0.050000 m/pix"}
+{"time": 1797303221.399355, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.82s, it should be updated every 0.50s."}
+{"time": 1797303221.39977, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.82s, it should be updated every 0.50s."}
+{"time": 1797303221.581473, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.00s, it should be updated every 0.50s."}
+{"time": 1797303221.5823534, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.00s, it should be updated every 0.50s."}
+{"time": 1797303221.6998975, "name": "map_server", "level": 20, "message": "Handling LoadMap request"}
+{"time": 1797303221.779506, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.20s, it should be updated every 0.50s."}
+{"time": 1797303221.7805943, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.20s, it should be updated every 0.50s."}
+{"time": 1797303221.7972705, "name": "map_server", "level": 20, "message": "Handling LoadMap request"}
+{"time": 1797303221.8980525, "name": "map_server", "level": 20, "message": "LoadMap prepared in 0.086 s, publish took 0.001 s, callback total 0.087 s (981 x 920); service response transport follows callback"}
+{"time": 1797303221.9757943, "name": "local_costmap.local_costmap", "level": 20, "message": "StaticLayer: Resizing static layer to 981 X 920 at 0.050000 m/pix"}
+{"time": 1797303221.9792724, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.40s, it should be updated every 0.50s."}
+{"time": 1797303221.9800034, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.40s, it should be updated every 0.50s."}

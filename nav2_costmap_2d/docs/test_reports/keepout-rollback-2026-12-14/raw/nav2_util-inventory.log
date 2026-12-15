@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util
+Test project /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util
+  Test  #1: copyright
+  Test  #2: cppcheck
+  Test  #3: cpplint
+  Test  #4: lint_cmake
+  Test  #5: uncrustify
+  Test  #6: xmllint
+  Test  #7: test_execution_timer
+  Test  #8: test_node_utils
+  Test  #9: test_service_client
+  Test #10: test_string_utils
+  Test #11: test_lifecycle_utils
+  Test #12: test_actions
+  Test #13: test_lifecycle_node
+  Test #14: test_lifecycle_cli_node
+  Test #15: test_geometry_utils
+  Test #16: test_odometry_utils
+  Test #17: test_robot_utils
+  Test #18: test_validation_messages
+
+Total Tests: 18

@@ -1,0 +1,3 @@
+1797303092.516621 [89]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+{"index": 0, "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/publish/map_0_96x64.yaml", "response_seconds": 4.515894181007752, "max_heartbeat_gap_seconds": 0.10480716900201514, "state": "active"}
+{"index": 1, "map": "/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/publish/map_1_128x96.yaml", "response_seconds": 4.515782318994752, "max_heartbeat_gap_seconds": 0.11039074599102605, "state": "active"}

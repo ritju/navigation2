@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" disabled="0" errors="0" time="0.926" timestamp="2026-12-14T10:35:09" name="AllTests">
+  <testsuite name="DynParamTestNode" tests="1" failures="0" disabled="0" errors="0" time="0.926" timestamp="2026-12-14T10:35:09">
+    <testcase name="testDynParamsSet" status="run" result="completed" time="0.926" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.DynParamTestNode" />
+  </testsuite>
+</testsuites>

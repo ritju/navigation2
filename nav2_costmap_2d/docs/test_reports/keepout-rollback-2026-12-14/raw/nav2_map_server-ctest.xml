@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="8"
+	failures="3"
+	disabled="0"
+	skipped="0"
+	hostname="docker-desktop"
+	time="53"
+	timestamp="2026-12-14T10:35:40"
+	>
+	<testcase name="test_map_switch_publish_heartbeat" classname="test_map_switch_publish_heartbeat" time="11.5269" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server':
+ - /usr/bin/python3 /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/stress/map_switch_stress.py --server-executable /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_server --delay-library /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so --sizes 96x64 128x80 --iterations 2 --lifecycle-cycles 1 --publish-delay 4.5 --output /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results
+1797244540.988210 [173]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+{"index": 0, "map": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_0_96x64.yaml", "response_seconds": 4.509829439004534, "max_heartbeat_gap_seconds": 0.09629714400216471, "state": "active"}
+{"index": 1, "map": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_1_128x80.yaml", "response_seconds": 4.509945152996806, "max_heartbeat_gap_seconds": 0.09818125199672068, "state": "active"}
+-- run_test.py: return code 0
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_switch_publish_heartbeat.xml' with successful test
+</system-out>
+	</testcase>
+	<testcase name="test_map_switch_response_heartbeat" classname="test_map_switch_response_heartbeat" time="16.0132" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server':
+ - /usr/bin/python3 /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/stress/map_switch_stress.py --server-executable /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_server --delay-library /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so --sizes 96x64 128x80 --iterations 2 --lifecycle-cycles 1 --response-delay 4.5 --output /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_response_results
+1797244552.508890 [173]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+{"index": 0, "map": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_response_results/map_0_96x64.yaml", "response_seconds": 4.510013929000706, "max_heartbeat_gap_seconds": 0.09882665799523238, "state": "active"}
+{"index": 1, "map": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_response_results/map_1_128x80.yaml", "response_seconds": 4.516564630001085, "max_heartbeat_gap_seconds": 0.5730539549986133, "state": "active"}
+-- run_test.py: return code 0
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_switch_response_heartbeat.xml' with successful test
+</system-out>
+	</testcase>
+	<testcase name="test_composed_map_switch_shutdown" classname="test_composed_map_switch_shutdown" time="5.87347" status="fail">
+		<failure message=""/>
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server':
+ - /usr/bin/python3 /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/stress/component_shutdown_regression.py --delay-library /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so --output /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results
+1797244571.861367 [185]    python3: selected interface "lo" is not multicast-capable: disabling multicast
+{"passed": false, "arguments": {"container_executable": "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_util/component_container_isolated", "delay_library": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so", "output": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results", "domain_id": 185}, "stop_seconds": 4.98325526699773, "exit_code": -11, "error": "AssertionError: exit code -11"}
+-- run_test.py: return code 1
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_composed_map_switch_shutdown.xml' with failed test
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_composed_map_switch_shutdown.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_map_io" classname="test_map_io" time="0.170712" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/unit/test_map_io --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_io.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from MapIOTester
+[ RUN      ] MapIOTester.loadSaveValidPGM
+[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.pgm
+[DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.pgm: 10 X 10 map @ 0.1 m/cell
+[INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[INFO] [map_io]: Writing map occupancy data to /tmp/testmap.pgm
+[INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[INFO] [map_io]: Map saved
+[INFO] [map_io]: Loading yaml file: /tmp/testmap.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: 3
+[DEBUG] [map_io]: origin[2]: 1
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /tmp/testmap.pgm
+[DEBUG] [map_io]: Read map /tmp/testmap.pgm: 10 X 10 map @ 0.1 m/cell
+[       OK ] MapIOTester.loadSaveValidPGM (19 ms)
+[ RUN      ] MapIOTester.loadSaveValidPNG
+[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png
+[DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png: 10 X 10 map @ 0.1 m/cell
+[INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[INFO] [map_io]: Writing map occupancy data to /tmp/testmap.png
+[INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[INFO] [map_io]: Map saved
+[INFO] [map_io]: Loading yaml file: /tmp/testmap.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: 3
+[DEBUG] [map_io]: origin[2]: 1
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /tmp/testmap.png
+[DEBUG] [map_io]: Read map /tmp/testmap.png: 10 X 10 map @ 0.1 m/cell
+[       OK ] MapIOTester.loadSaveValidPNG (13 ms)
+[ RUN      ] MapIOTester.loadSaveValidBMP
+[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.bmp
+[DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.bmp: 10 X 10 map @ 0.1 m/cell
+[INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[INFO] [map_io]: Writing map occupancy data to /tmp/testmap.bmp
+[INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[INFO] [map_io]: Map saved
+[INFO] [map_io]: Loading yaml file: /tmp/testmap.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: 3
+[DEBUG] [map_io]: origin[2]: 1
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /tmp/testmap.bmp
+[DEBUG] [map_io]: Read map /tmp/testmap.bmp: 10 X 10 map @ 0.1 m/cell
+[       OK ] MapIOTester.loadSaveValidBMP (8 ms)
+[ RUN      ] MapIOTester.loadSaveMapModes
+[INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: 3
+[DEBUG] [map_io]: origin[2]: 1
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png
+[DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png: 10 X 10 map @ 0.1 m/cell
+[INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[INFO] [map_io]: Writing map occupancy data to /tmp/testmap.png
+[INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[INFO] [map_io]: Map saved
+[INFO] [map_io]: Loading yaml file: /tmp/testmap.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: 3
+[DEBUG] [map_io]: origin[2]: 1
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: scale
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /tmp/testmap.png
+[DEBUG] [map_io]: Read map /tmp/testmap.png: 10 X 10 map @ 0.1 m/cell
+[INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[INFO] [map_io]: Writing map occupancy data to /tmp/testmap.png
+[INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[INFO] [map_io]: Map saved
+[INFO] [map_io]: Loading yaml file: /tmp/testmap.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: 3
+[DEBUG] [map_io]: origin[2]: 1
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: raw
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /tmp/testmap.png
+[DEBUG] [map_io]: Read map /tmp/testmap.png: 10 X 10 map @ 0.1 m/cell
+[       OK ] MapIOTester.loadSaveMapModes (16 ms)
+[ RUN      ] MapIOTester.loadInvalidFile
+[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/foo
+[ERROR] [map_io]: YAML file name is empty, can't load!
+[INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/foo.yaml
+[ERROR] [map_io]: Failed processing YAML file /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/foo.yaml at position (-1:-1) for reason: bad file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/foo.yaml
+[       OK ] MapIOTester.loadInvalidFile (9 ms)
+[ RUN      ] MapIOTester.saveInvalidParameters
+[INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: 3
+[DEBUG] [map_io]: origin[2]: 1
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png
+[DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png: 10 X 10 map @ 0.1 m/cell
+[ERROR] [map_io]: Threshold_occupied must be 1.0 or less
+[ERROR] [map_io]: Failed to write map for reason: Incorrect thresholds
+[ERROR] [map_io]: Free threshold must be 0.0 or greater
+[ERROR] [map_io]: Failed to write map for reason: Incorrect thresholds
+[ERROR] [map_io]: Threshold_free must be smaller than threshold_occupied
+[ERROR] [map_io]: Failed to write map for reason: Incorrect thresholds
+[WARN] [map_io]: Occupied threshold unspecified. Setting it to default value: 0.65
+[WARN] [map_io]: Free threshold unspecified. Setting it to default value: 0.25
+[WARN] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[INFO] [map_io]: Writing map occupancy data to /tmp/testmap.pgm
+[INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[INFO] [map_io]: Map saved
+[WARN] [map_io]: Occupied threshold unspecified. Setting it to default value: 0.65
+[WARN] [map_io]: Free threshold unspecified. Setting it to default value: 0.25
+[WARN] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[INFO] [map_io]: Writing map occupancy data to /invalid_path/testmap.pgm
+[ERROR] [map_io]: Failed to write map for reason: Magick: Unable to open file (/invalid_path/testmap.pgm) reported by magick/blob.c:3089 (OpenBlob)
+[       OK ] MapIOTester.saveInvalidParameters (26 ms)
+[ RUN      ] MapIOTester.loadValidYAML
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: 3
+[DEBUG] [map_io]: origin[2]: 1
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[       OK ] MapIOTester.loadValidYAML (1 ms)
+[ RUN      ] MapIOTester.loadInvalidYAML
+[       OK ] MapIOTester.loadInvalidYAML (0 ms)
+[----------] 8 tests from MapIOTester (92 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test suite ran. (92 ms total)
+[  PASSED  ] 8 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_io.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_io.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_costmap_filter_info_server" classname="test_costmap_filter_info_server" time="0.300963" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/unit/test_costmap_filter_info_server --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_costmap_filter_info_server.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from InfoServerTester
+[ RUN      ] InfoServerTester.testCostmapFilterInfoPublish
+1797244577.803120 [187] test_costm: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244577.810370149] [costmap_filter_info_server]: 
+	costmap_filter_info_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244577.810852510] [costmap_filter_info_server]: Configuring
+[INFO] [1797244577.812386149] [costmap_filter_info_server]: Activating
+[INFO] [1797244577.812446562] [costmap_filter_info_server]: Creating bond (costmap_filter_info_server) to lifecycle manager.
+[INFO] [1797244577.913369442] [costmap_filter_info_server]: Deactivating
+[INFO] [1797244577.913459197] [costmap_filter_info_server]: Destroying bond (costmap_filter_info_server) to lifecycle manager.
+[INFO] [1797244577.913849309] [costmap_filter_info_server]: Cleaning up
+[INFO] [1797244577.913951869] [costmap_filter_info_server]: Shutting down
+[INFO] [1797244577.913970988] [costmap_filter_info_server]: Destroying
+[       OK ] InfoServerTester.testCostmapFilterInfoPublish (116 ms)
+[ RUN      ] InfoServerTester.testCostmapFilterInfoDeactivateActivate
+1797244577.918932 [187] test_costm: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244577.922298628] [costmap_filter_info_server]: 
+	costmap_filter_info_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244577.922461629] [costmap_filter_info_server]: Configuring
+[INFO] [1797244577.922628657] [costmap_filter_info_server]: Activating
+[INFO] [1797244577.922665505] [costmap_filter_info_server]: Creating bond (costmap_filter_info_server) to lifecycle manager.
+[INFO] [1797244577.922960626] [costmap_filter_info_server]: Deactivating
+[INFO] [1797244577.922992122] [costmap_filter_info_server]: Destroying bond (costmap_filter_info_server) to lifecycle manager.
+[INFO] [1797244577.923199621] [costmap_filter_info_server]: Activating
+[INFO] [1797244577.923229488] [costmap_filter_info_server]: Creating bond (costmap_filter_info_server) to lifecycle manager.
+[INFO] [1797244578.023519600] [costmap_filter_info_server]: Deactivating
+[INFO] [1797244578.023647258] [costmap_filter_info_server]: Destroying bond (costmap_filter_info_server) to lifecycle manager.
+[INFO] [1797244578.024056882] [costmap_filter_info_server]: Cleaning up
+[INFO] [1797244578.024201699] [costmap_filter_info_server]: Shutting down
+[INFO] [1797244578.024245783] [costmap_filter_info_server]: Destroying
+[       OK ] InfoServerTester.testCostmapFilterInfoDeactivateActivate (111 ms)
+[----------] 2 tests from InfoServerTester (227 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (227 ms total)
+[  PASSED  ] 2 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_costmap_filter_info_server.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_costmap_filter_info_server.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_map_server_node" classname="test_map_server_node" time="0.0559253" status="fail">
+		<failure message=""/>
+		<system-out>-- run_test.py: extra environment variables:
+ - TEST_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component/test_map_server_node
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/test_launch_files
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_server_launch.py
+-- run_test.py: invocation failed: [Errno 13] Permission denied: '/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_server_launch.py'
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_server_node.xml' with failed test
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_server_node.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_map_saver_node" classname="test_map_saver_node" time="0.0500262" status="fail">
+		<failure message=""/>
+		<system-out>-- run_test.py: extra environment variables:
+ - TEST_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component/test_map_saver_node
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/test_launch_files
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_saver_launch.py
+-- run_test.py: invocation failed: [Errno 13] Permission denied: '/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_saver_launch.py'
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_saver_node.xml' with failed test
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_saver_node.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_map_saver_cli" classname="test_map_saver_cli" time="19.285" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/map_saver_cli':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/map_saver_cli/test_map_saver_cli --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_saver_cli.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MapSaverCLI
+[ RUN      ] MapSaverCLI.CLITest
+1797244578.197564 [187] test_map_s: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244578.201679258] [CLI_Test_Node]: Testing Map Saver CLI
+[INFO] [1797244578.202234890] [CLI_Test_Node]: Publishing occupancy grid...
+[INFO] [1797244579.202331985] [CLI_Test_Node]: Calling saver...
+1797244579.353993 [187] map_saver_: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244579.363698241] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244579.363811982] [map_saver]: Creating
+[INFO] [1797244579.363898082] [map_saver]: Configuring
+[INFO] [1797244579.365410835] [map_saver]: Saving map from 'map' topic to '/tmp/test_map' file
+[WARN] [1797244579.365447434] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1797244579.365458176] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[WARN] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [map_io]: Received a 3 X 3 map @ 0.05 m/pix
+[INFO] [map_io]: Writing map occupancy data to /tmp/test_map.pgm
+[INFO] [map_io]: Writing map metadata to /tmp/test_map.yaml
+[INFO] [map_io]: Map saved
+[INFO] [1797244579.377703281] [map_saver]: Map saved successfully
+[INFO] [1797244579.378086766] [map_saver]: Destroying
+[INFO] [1797244583.778904533] [CLI_Test_Node]: Checking on file...
+[INFO] [1797244583.779100654] [CLI_Test_Node]: Calling saver...
+[WARN] [1797244583.946011073] [rcl]: Found remap rule '__node:=map_saver_test_node'. This syntax is deprecated. Use '--ros-args --remap __node:=map_saver_test_node' instead.
+[ERROR] [1797244583.946379554] [map_saver_cli]: Wrong argument: __node:=map_saver_test_node
+[ros2run]: Process exited with failure 255
+[INFO] [1797244587.960751596] [CLI_Test_Node]: Checking on file...
+[INFO] [1797244587.960861142] [CLI_Test_Node]: Testing help...
+Usage:
+  map_saver_cli [arguments] [--ros-args ROS remapping args]
+
+Arguments:
+  -h/--help
+  -t &lt;map_topic&gt;
+  -f &lt;mapname&gt;
+  --occ &lt;threshold_occupied&gt;
+  --free &lt;threshold_free&gt;
+  --fmt &lt;image_format&gt;
+  --mode trinary(default)/scale/raw
+
+NOTE: --ros-args should be passed at the end of command line
+[INFO] [1797244590.126738103] [CLI_Test_Node]: Testing invalid mode...
+[WARN] [1797244590.247053364] [map_saver_cli]: Map mode parameter not recognized: fake_mode, using default value (trinary)
+1797244590.248205 [187] map_saver_: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244590.256391073] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244590.256473747] [map_saver]: Creating
+[INFO] [1797244590.256598535] [map_saver]: Configuring
+[INFO] [1797244590.257674651] [map_saver]: Saving map from 'map' topic to '' file
+[WARN] [1797244590.257736364] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1797244590.257749560] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[WARN] [map_io]: Map file unspecified. Map will be saved to map_1797244590 file
+[WARN] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [map_io]: Received a 3 X 3 map @ 0.05 m/pix
+[INFO] [map_io]: Writing map occupancy data to map_1797244590.pgm
+[INFO] [map_io]: Writing map metadata to map_1797244590.yaml
+[INFO] [map_io]: Map saved
+[INFO] [1797244590.276430806] [map_saver]: Map saved successfully
+[INFO] [1797244590.279744694] [map_saver]: Destroying
+[INFO] [1797244592.671818210] [CLI_Test_Node]: Testing missing argument...
+[ERROR] [1797244592.844152523] [map_saver_cli]: Wrong argument: --mode should be followed by a value.
+[ros2run]: Process exited with failure 255
+[INFO] [1797244594.858514882] [CLI_Test_Node]: Testing wrong argument...
+[ERROR] [1797244595.006134785] [map_saver_cli]: Wrong argument: 0
+[ros2run]: Process exited with failure 255
+1797244600.533155 [187] map_saver_: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244600.541177374] [map_saver_test_node]: 
+	map_saver_test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244600.541420427] [map_saver_test_node]: Creating
+[INFO] [1797244600.541536763] [map_saver_test_node]: Configuring
+[INFO] [1797244600.542950676] [map_saver_test_node]: Saving map from 'map' topic to '' file
+[WARN] [1797244600.542989742] [map_saver_test_node]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1797244600.543001534] [map_saver_test_node]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[WARN] [map_io]: Map file unspecified. Map will be saved to map_1797244600 file
+[WARN] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [map_io]: Received a 3 X 3 map @ 0.05 m/pix
+[INFO] [map_io]: Writing map occupancy data to map_1797244600.pgm
+[INFO] [map_io]: Writing map metadata to map_1797244600.yaml
+[INFO] [map_io]: Map saved
+[INFO] [1797244600.571022200] [map_saver_test_node]: Map saved successfully
+[INFO] [1797244600.571396675] [map_saver_test_node]: Destroying
+[       OK ] MapSaverCLI.CLITest (22586 ms)
+[----------] 1 test from MapSaverCLI (22586 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (22586 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_saver_cli.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test_results/nav2_map_server/test_map_saver_cli.gtest.xml'
+</system-out>
+	</testcase>
+</testsuite>

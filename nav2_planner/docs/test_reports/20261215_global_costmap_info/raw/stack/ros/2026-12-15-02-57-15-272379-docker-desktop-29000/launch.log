@@ -1,0 +1,17 @@
+1797303435.2735202 [INFO] [launch]: All log files can be found below /workspaces/capella_coverage_server/src/navigation2/nav2_planner/docs/test_reports/20261215_global_costmap_info/raw/stack/ros/2026-12-15-02-57-15-272379-docker-desktop-29000
+1797303435.2737665 [INFO] [launch]: Default logging verbosity is set to INFO
+1797303440.2922673 [INFO] [component_container_isolated-1]: process started with pid [29202]
+1797303440.6215887 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+1797303440.7068098 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+1797303440.7280576 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+1797303440.7372510 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+1797303440.7860677 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+1797303440.8280923 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+1797303440.8533370 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+1797303440.9094448 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+1797303440.9166200 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+1797303440.9542909 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+1797303441.0034714 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+1797303451.2071214 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1797303452.2519920 [INFO] [component_container_isolated-1]: sending signal 'SIGINT' to process[component_container_isolated-1]
+1797303453.8584020 [INFO] [component_container_isolated-1]: process has finished cleanly [pid 29202]

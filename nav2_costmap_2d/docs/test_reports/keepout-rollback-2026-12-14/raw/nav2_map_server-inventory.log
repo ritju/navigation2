@@ -1,0 +1,19 @@
+Internal ctest changing into directory: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server
+Test project /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server
+  Test  #1: test_map_switch_publish_heartbeat
+  Test  #2: test_map_switch_response_heartbeat
+  Test  #3: test_composed_map_switch_shutdown
+  Test  #4: cppcheck
+  Test  #5: cpplint
+  Test  #6: flake8
+  Test  #7: lint_cmake
+  Test  #8: pep257
+  Test  #9: uncrustify
+  Test #10: xmllint
+  Test #11: test_map_io
+  Test #12: test_costmap_filter_info_server
+  Test #13: test_map_server_node
+  Test #14: test_map_saver_node
+  Test #15: test_map_saver_cli
+
+Total Tests: 15

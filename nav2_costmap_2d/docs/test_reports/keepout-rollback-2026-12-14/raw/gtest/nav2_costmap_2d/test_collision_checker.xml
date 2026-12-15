@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nav2_costmap_2d" tests="1" failures="0" time="8.297" errors="0" skipped="0">
+  <testcase classname="nav2_costmap_2d" name="test_collision_checker.missing_result" time="8.297">
+    
+  </testcase>
+</testsuite>

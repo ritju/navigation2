@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" disabled="0" errors="0" time="22.586" timestamp="2026-12-14T10:36:18" name="AllTests">
+  <testsuite name="MapSaverCLI" tests="1" failures="0" disabled="0" errors="0" time="22.586" timestamp="2026-12-14T10:36:18">
+    <testcase name="CLITest" status="run" result="completed" time="22.586" timestamp="2026-12-14T10:36:18" classname="nav2_map_server.MapSaverCLI" />
+  </testsuite>
+</testsuites>

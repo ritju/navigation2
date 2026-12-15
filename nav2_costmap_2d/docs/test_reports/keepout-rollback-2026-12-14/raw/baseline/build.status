@@ -1,0 +1,4 @@
+start_utc=2026-12-14T10:36:13Z
+command=bash /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/docs/test_reports/keepout-rollback-2026-12-14/raw/baseline/build.bash /tmp/nav2-keepout-rollback.LUbFKB d28f2625
+end_utc=2026-12-14T10:36:58Z
+exit_code=0

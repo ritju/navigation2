@@ -1,0 +1,28 @@
+[INFO] [1797303106.478624892] [map_switch_20358.map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797303106.478837415] [map_switch_20358.map_server]: Creating
+[INFO] [1797303106.667793530] [map_switch_20358.map_server]: Configuring
+[INFO] [1797303106.667895278] [map_switch_20358.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797303106.671731131] [map_switch_20358.map_server]: Activating
+[INFO] [1797303106.673184330] [map_switch_20358.map_server]: Created bond on independent executor (/map_switch_20358/bond)
+[INFO] [1797303106.974779146] [map_switch_20358.map_server]: Handling LoadMap request
+[INFO] [1797303106.995034598] [map_switch_20358.map_server]: LoadMap prepared in 0.020 s, publish took 0.000 s, callback total 0.020 s (96 x 64); service response transport follows callback
+[INFO] [1797303111.909514244] [map_switch_20358.map_server]: Handling LoadMap request
+[INFO] [1797303111.923675549] [map_switch_20358.map_server]: LoadMap prepared in 0.014 s, publish took 0.000 s, callback total 0.014 s (128 x 96); service response transport follows callback
+[INFO] [1797303118.150424789] [map_switch_20358.map_server]: Handling LoadMap request
+[INFO] [1797303122.656266580] [map_switch_20358.map_server]: Handling GetMap request
+[INFO] [1797303122.658570518] [map_switch_20358.map_server]: Deactivating
+[INFO] [1797303122.659963539] [map_switch_20358.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303122.763626316] [map_switch_20358.map_server]: Cleaning up
+[INFO] [1797303122.771184347] [map_switch_20358.map_server]: Configuring
+[INFO] [1797303122.771272343] [map_switch_20358.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797303122.774194330] [map_switch_20358.map_server]: Activating
+[INFO] [1797303122.775386620] [map_switch_20358.map_server]: Created bond on independent executor (/map_switch_20358/bond)
+[INFO] [1797303123.383857389] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797303123.384146681] [map_switch_20358.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1797303123.384307297] [map_switch_20358.map_server]: Deactivating
+[INFO] [1797303123.384807726] [map_switch_20358.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303124.489053856] [map_switch_20358.map_server]: Cleaning up
+[INFO] [1797303124.489238820] [map_switch_20358.map_server]: Destroying bond (map_server) to lifecycle manager.

@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "arguments": {
+    "container_executable": "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_util/component_container_isolated",
+    "delay_library": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so",
+    "output": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results",
+    "domain_id": 185
+  },
+  "stop_seconds": 4.98325526699773,
+  "exit_code": -11,
+  "error": "AssertionError: exit code -11"
+}

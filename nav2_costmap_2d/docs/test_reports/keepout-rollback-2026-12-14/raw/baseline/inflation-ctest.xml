@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="1"
+	failures="1"
+	disabled="0"
+	skipped="0"
+	hostname="docker-desktop"
+	time="3"
+	timestamp="2026-12-14T10:37:40"
+	>
+	<testcase name="inflation_tests" classname="inflation_tests" time="3.76783" status="fail">
+		<failure message=""/>
+		<system-out>-- run_test.py: extra environment variables:
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/baseline/build/test/integration/inflation_tests_exec
+ - TEST_LAUNCH_DIR=/tmp/nav2-keepout-rollback.LUbFKB/baseline/source/nav2_costmap_2d/test/test_launch_files
+ - TEST_MAP=/tmp/nav2-keepout-rollback.LUbFKB/baseline/source/nav2_costmap_2d/test/map/TenByTen.yaml
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/baseline/build/test/integration':
+ - /tmp/nav2-keepout-rollback.LUbFKB/baseline/source/nav2_costmap_2d/test/integration/costmap_tests_launch.py
+[INFO] [launch]: All log files can be found below /tmp/nav2-keepout-rollback.LUbFKB/ros-log-baseline/2026-12-14-10-37-46-142216-docker-desktop-85417
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [85425]
+[INFO] [lifecycle_manager-2]: process started with pid [85427]
+[INFO] [costmap_tests-3]: process started with pid [85429]
+[costmap_tests-3] Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[costmap_tests-3] [==========] Running 10 tests from 1 test suite.
+[costmap_tests-3] [----------] Global test environment set-up.
+[costmap_tests-3] [----------] 10 tests from TestNode
+[costmap_tests-3] [ RUN      ] TestNode.testAdjacentToObstacleCanStillMove
+[lifecycle_manager-2] 1797244666.178308 [189] lifecycle_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] 1797244666.179247 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[map_server-1] 1797244666.182330 [189] map_server: selected interface "lo" is not multicast-capable: disabling multicast
+[lifecycle_manager-2] [INFO] [1797244666.183956691] [lifecycle_manager]: Creating
+[lifecycle_manager-2] [INFO] [1797244666.185341108] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating and initializing lifecycle service clients[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[costmap_tests-3] [INFO] [1797244666.186036340] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244666.186358865] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] /tmp/nav2-keepout-rollback.LUbFKB/baseline/source/nav2_costmap_2d/test/integration/inflation_tests.cpp:239: Failure
+[costmap_tests-3] Value of: nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE &gt; costmap-&gt;getCost(2, 1)
+[costmap_tests-3]   Actual: false
+[costmap_tests-3] Expected: true
+[costmap_tests-3] [INFO] [1797244666.186544550] [inflation_test_node]: Destroying
+[lifecycle_manager-2] [INFO] [1797244666.188661045] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mStarting managed nodes bringup...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244666.188701083] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mConfiguring map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244666.188795747] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1797244666.188848370] [map_server]: Creating
+[map_server-1] [INFO] [1797244666.207304694] [map_server]: Configuring
+[map_server-1] [INFO] [map_io]: Loading yaml file: /tmp/nav2-keepout-rollback.LUbFKB/baseline/source/nav2_costmap_2d/test/map/TenByTen.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 0
+[map_server-1] [DEBUG] [map_io]: origin[1]: 0
+[map_server-1] [DEBUG] [map_io]: origin[2]: 0
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: /tmp/nav2-keepout-rollback.LUbFKB/baseline/source/nav2_costmap_2d/test/map/TenByTen.pgm
+[map_server-1] [DEBUG] [map_io]: Read map /tmp/nav2-keepout-rollback.LUbFKB/baseline/source/nav2_costmap_2d/test/map/TenByTen.pgm: 10 X 10 map @ 1 m/cell
+[lifecycle_manager-2] [INFO] [1797244666.209714107] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mActivating map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244666.209840539] [map_server]: Activating
+[map_server-1] [INFO] [1797244666.210774921] [map_server]: Created bond on independent executor (/bond)
+[lifecycle_manager-2] [INFO] [1797244666.311894753] [lifecycle_manager]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1797244666.311941754] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mManaged nodes are active[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244666.311950249] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[costmap_tests-3] [  FAILED  ] TestNode.testAdjacentToObstacleCanStillMove (312 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflationShouldNotCreateUnknowns
+[costmap_tests-3] 1797244666.492009 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244666.495808900] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244666.495964003] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244666.496127671] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflationShouldNotCreateUnknowns (210 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflationInUnkown
+[costmap_tests-3] 1797244666.701107 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244666.704682191] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244666.705051393] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244666.705324010] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflationInUnkown (309 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflationAroundUnkown
+[costmap_tests-3] 1797244667.010512 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244667.014113598] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244667.014567800] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflationAroundUnkown (308 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testCostFunctionCorrectness
+[costmap_tests-3] 1797244667.318182 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244667.321825011] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244667.322028260] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244667.322293073] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testCostFunctionCorrectness (207 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflationOrderCorrectness
+[costmap_tests-3] 1797244667.525516 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244667.530832473] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244667.531252606] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244667.531449688] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflationOrderCorrectness (311 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflation
+[costmap_tests-3] 1797244667.835718 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244667.840332862] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244667.840794533] [inflation_test_node]: Subscribing to the map topic (map) with transient local durability
+[costmap_tests-3] [INFO] [1797244667.841977984] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244667.843628617] [inflation_test_node]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244667.843924928] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflation (408 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflation2
+[costmap_tests-3] 1797244668.244462 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244668.252085186] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244668.252342337] [inflation_test_node]: Subscribing to the map topic (map) with transient local durability
+[costmap_tests-3] [INFO] [1797244668.252624716] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244668.255353967] [inflation_test_node]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244668.255806233] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflation2 (213 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflation3
+[costmap_tests-3] 1797244668.457615 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244668.462260950] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244668.462626044] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] map:
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3] map:
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0  72   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0  85 154 196 154  85   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0 154 253 253 253 154   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0  72 196 253 254 253 196  72   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0 154 253 253 253 154   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0  85 154 196 154  85   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0  72   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3] /tmp/nav2-keepout-rollback.LUbFKB/baseline/source/nav2_costmap_2d/test/integration/inflation_tests.cpp:595: Failure
+[costmap_tests-3] Expected equality of these values:
+[costmap_tests-3]   countValues(*costmap, nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE)
+[costmap_tests-3]     Which is: 8
+[costmap_tests-3]   4u
+[costmap_tests-3]     Which is: 4
+[costmap_tests-3] [INFO] [1797244668.462872420] [inflation_test_node]: Destroying
+[costmap_tests-3] [  FAILED  ] TestNode.testInflation3 (309 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testDynParamsSet
+[costmap_tests-3] 1797244668.766109 [189] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244668.769896091] [test_costmap.test_costmap]: 
+[costmap_tests-3] 	test_costmap lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244668.770612314] [test_costmap.test_costmap]: Creating Costmap
+[costmap_tests-3] [INFO] [1797244668.771266237] [test_costmap.test_costmap]: Configuring
+[costmap_tests-3] [INFO] [1797244668.772834739] [test_costmap.test_costmap]: Using plugin "static_layer"
+[costmap_tests-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class nav2_costmap_2d::InflationLayer. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+[costmap_tests-3]          at line 253 in /opt/ros/humble/include/class_loader/class_loader/class_loader_core.hpp
+[costmap_tests-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class nav2_costmap_2d::StaticLayer. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+[costmap_tests-3]          at line 253 in /opt/ros/humble/include/class_loader/class_loader/class_loader_core.hpp
+[costmap_tests-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class nav2_costmap_2d::ObstacleLayer. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+[costmap_tests-3]          at line 253 in /opt/ros/humble/include/class_loader/class_loader/class_loader_core.hpp
+[costmap_tests-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class nav2_costmap_2d::VoxelLayer. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+[costmap_tests-3]          at line 253 in /opt/ros/humble/include/class_loader/class_loader/class_loader_core.hpp
+[costmap_tests-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class nav2_costmap_2d::RangeSensorLayer. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+[costmap_tests-3]          at line 253 in /opt/ros/humble/include/class_loader/class_loader/class_loader_core.hpp
+[costmap_tests-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class nav2_costmap_2d::DenoiseLayer. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+[costmap_tests-3]          at line 253 in /opt/ros/humble/include/class_loader/class_loader/class_loader_core.hpp
+[costmap_tests-3] [INFO] [1797244668.774434542] [test_costmap.test_costmap]: Subscribing to the map topic (/map) with transient local durability
+[costmap_tests-3] [INFO] [1797244668.774686344] [test_costmap.test_costmap]: Initialized plugin "static_layer"
+[costmap_tests-3] [INFO] [1797244668.774705401] [test_costmap.test_costmap]: Using plugin "obstacle_layer"
+[costmap_tests-3] [INFO] [1797244668.774868682] [test_costmap.test_costmap]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244668.774884658] [test_costmap.test_costmap]: Initialized plugin "obstacle_layer"
+[costmap_tests-3] [INFO] [1797244668.774892773] [test_costmap.test_costmap]: Using plugin "inflation_layer"
+[costmap_tests-3] [INFO] [1797244668.775145086] [test_costmap.test_costmap]: Initialized plugin "inflation_layer"
+[costmap_tests-3] [INFO] [1797244668.780482840] [test_costmap.test_costmap]: Activating
+[costmap_tests-3] [INFO] [1797244668.780562652] [test_costmap.test_costmap]: Checking transform
+[costmap_tests-3] [INFO] [1797244668.780682580] [test_costmap.test_costmap]: start
+[costmap_tests-3] [INFO] [1797244669.032124533] [test_costmap.test_costmap]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244669.032382576] [test_costmap.test_costmap]: Deactivating
+[costmap_tests-3] [INFO] [1797244669.180857984] [test_costmap.test_costmap]: Cleaning up
+[costmap_tests-3] [INFO] [1797244669.193095293] [test_costmap.test_costmap]: Shutting down
+[costmap_tests-3] [INFO] [1797244669.205155563] [test_costmap.test_costmap]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testDynParamsSet (609 ms)
+[costmap_tests-3] [----------] 10 tests from TestNode (3196 ms total)
+[costmap_tests-3] 
+[costmap_tests-3] [----------] Global test environment tear-down
+[costmap_tests-3] [==========] 10 tests from 1 test suite ran. (3196 ms total)
+[costmap_tests-3] [  PASSED  ] 8 tests.
+[costmap_tests-3] [  FAILED  ] 2 tests, listed below:
+[costmap_tests-3] [  FAILED  ] TestNode.testAdjacentToObstacleCanStillMove
+[costmap_tests-3] [  FAILED  ] TestNode.testInflation3
+[costmap_tests-3] 
+[costmap_tests-3]  2 FAILED TESTS
+[ERROR] [costmap_tests-3]: process has died [pid 85429, exit code 1, cmd '/tmp/nav2-keepout-rollback.LUbFKB/baseline/build/test/integration/inflation_tests_exec'].
+[INFO] [lifecycle_manager-2]: sending signal 'SIGINT' to process[lifecycle_manager-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-2] [INFO] [1797244669.376853315] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-2] [INFO] [1797244669.376931043] [lifecycle_manager]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager)
+[lifecycle_manager-2] [INFO] [1797244669.376968884] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mTerminating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244669.377115653] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1797244669.377190353] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1797244669.377245593] [map_server]: Deactivating
+[map_server-1] [INFO] [1797244669.377375771] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244669.481977532] [map_server]: Cleaning up
+[map_server-1] [INFO] [1797244669.482044836] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1797244669.481989867] [lifecycle_manager]: Destroying lifecycle_manager
+[map_server-1] [INFO] [1797244669.487550818] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244669.488617710] [map_server]: Destroying
+[INFO] [map_server-1]: process has finished cleanly [pid 85425]
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 85427]
+-- run_test.py: return code 1
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/baseline/build/test_results/nav2_costmap_2d/inflation_tests.xml' with failed test
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/baseline/build/test_results/nav2_costmap_2d/inflation_tests.xml'
+</system-out>
+	</testcase>
+</testsuite>

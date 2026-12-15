@@ -465,7 +465,7 @@ PlannerServer::PlannerServer(const rclcpp::NodeOptions & options)
   costmap_ros_ = std::make_shared<nav2_costmap_2d::Costmap2DROS>(
     "global_costmap", std::string{get_namespace()}, "global_costmap");
   rclcpp::Logger global_costmap_logger = rclcpp::get_logger("global_costmap.global_costmap");
-  global_costmap_logger.set_level(rclcpp::Logger::Level::Warn);
+  global_costmap_logger.set_level(rclcpp::Logger::Level::Info);
 }
 
 PlannerServer::~PlannerServer()

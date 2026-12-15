@@ -1,0 +1,1572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="19"
+	failures="1"
+	disabled="0"
+	skipped="0"
+	hostname="docker-desktop"
+	time="41"
+	timestamp="2026-12-14T10:34:52"
+	>
+	<testcase name="array_parser_test" classname="array_parser_test" time="0.0533345" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/array_parser_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/array_parser_test.gtest.xml
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from array_parser
+[ RUN      ] array_parser.basic_operation
+[       OK ] array_parser.basic_operation (0 ms)
+[ RUN      ] array_parser.missing_open
+[       OK ] array_parser.missing_open (0 ms)
+[ RUN      ] array_parser.missing_close
+[       OK ] array_parser.missing_close (0 ms)
+[ RUN      ] array_parser.wrong_depth
+[       OK ] array_parser.wrong_depth (0 ms)
+[----------] 4 tests from array_parser (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 4 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/array_parser_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/array_parser_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="collision_footprint_test" classname="collision_footprint_test" time="0.0573056" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/collision_footprint_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/collision_footprint_test.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 12 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 12 tests from collision_footprint
+[ RUN      ] collision_footprint.test_basic
+[       OK ] collision_footprint.test_basic (0 ms)
+[ RUN      ] collision_footprint.test_point_cost
+[       OK ] collision_footprint.test_point_cost (0 ms)
+[ RUN      ] collision_footprint.test_world_to_map
+[       OK ] collision_footprint.test_world_to_map (0 ms)
+[ RUN      ] collision_footprint.test_footprint_at_pose_with_movement
+[       OK ] collision_footprint.test_footprint_at_pose_with_movement (0 ms)
+[ RUN      ] collision_footprint.test_point_and_line_cost
+[       OK ] collision_footprint.test_point_and_line_cost (0 ms)
+[ RUN      ] collision_footprint.not_enough_points
+[       OK ] collision_footprint.not_enough_points (0 ms)
+[ RUN      ] collision_footprint.to_point_32
+[       OK ] collision_footprint.to_point_32 (0 ms)
+[ RUN      ] collision_footprint.to_polygon
+[       OK ] collision_footprint.to_polygon (0 ms)
+[ RUN      ] collision_footprint.make_footprint_from_string
+[       OK ] collision_footprint.make_footprint_from_string (0 ms)
+[ RUN      ] collision_footprint.make_footprint_from_string_parse_error
+[ERROR] [1797244492.498720596] [nav2_costmap_2d]: Error parsing footprint parameter: 'Unterminated vector string.'
+[ERROR] [1797244492.498730491] [nav2_costmap_2d]:   Footprint string was '[[bad_string'.
+[       OK ] collision_footprint.make_footprint_from_string_parse_error (0 ms)
+[ RUN      ] collision_footprint.make_footprint_from_string_two_points_error
+[ERROR] [1797244492.498734721] [nav2_costmap_2d]: Error parsing footprint parameter: 'Unterminated vector string.'
+[ERROR] [1797244492.498735733] [nav2_costmap_2d]:   Footprint string was '[[1, 2.2], [.3, -4e4]'.
+[       OK ] collision_footprint.make_footprint_from_string_two_points_error (0 ms)
+[ RUN      ] collision_footprint.make_footprint_from_string_not_pairs
+[ERROR] [1797244492.498739642] [nav2_costmap_2d]: Points in the footprint specification must be pairs of numbers. Found a point with 3 numbers.
+[       OK ] collision_footprint.make_footprint_from_string_not_pairs (0 ms)
+[----------] 12 tests from collision_footprint (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 12 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/collision_footprint_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/collision_footprint_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="costmap_convesion_test" classname="costmap_convesion_test" time="0.052408" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/costmap_convesion_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_convesion_test.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TestNode
+[ RUN      ] TestNode.convertOccGridToCostmap
+[       OK ] TestNode.convertOccGridToCostmap (0 ms)
+[----------] 1 test from TestNode (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_convesion_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_convesion_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="declare_parameter_test" classname="declare_parameter_test" time="0.0638961" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/declare_parameter_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/declare_parameter_test.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from DeclareParameter
+[ RUN      ] DeclareParameter.useValidParameter
+1797244492.600326 [187] declare_pa: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244492.605910819] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244492.606053293] [test_node]: Destroying
+[       OK ] DeclareParameter.useValidParameter (10 ms)
+[ RUN      ] DeclareParameter.useInvalidParameter
+1797244492.609762 [187] declare_pa: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244492.612372504] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244492.612495680] [test_node]: Destroying
+[       OK ] DeclareParameter.useInvalidParameter (6 ms)
+[----------] 2 tests from DeclareParameter (16 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (16 ms total)
+[  PASSED  ] 2 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/declare_parameter_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/declare_parameter_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="costmap_filter_test" classname="costmap_filter_test" time="0.0493087" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/costmap_filter_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_filter_test.gtest.xml
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CostmapFilter
+[ RUN      ] CostmapFilter.testWorldToMask
+[       OK ] CostmapFilter.testWorldToMask (0 ms)
+[----------] 1 test from CostmapFilter (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_filter_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_filter_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="keepout_filter_test" classname="keepout_filter_test" time="0.610414" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/keepout_filter_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/keepout_filter_test.gtest.xml
+[==========] Running 7 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 7 tests from TestNode
+[ RUN      ] TestNode.testFreeMasterLethalKeepout
+1797244492.723525 [187] keepout_fi: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244492.732089694] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244492.733407046] [test_node]: KeepoutFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244492.733603263] [test_node]: KeepoutFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244492.733625000] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244492.743912786] [test_node]: KeepoutFilter: Received filter mask from mask topic.
+[INFO] [1797244492.757508153] [test_node]: Destroying
+[       OK ] TestNode.testFreeMasterLethalKeepout (38 ms)
+[ RUN      ] TestNode.testUnknownMasterNonLethalKeepout
+1797244492.761544 [187] keepout_fi: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244492.766679049] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244492.767428023] [test_node]: KeepoutFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244492.767586443] [test_node]: KeepoutFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244492.767614080] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244492.777831140] [test_node]: KeepoutFilter: Received filter mask from mask topic.
+[INFO] [1797244492.793828764] [test_node]: Destroying
+[       OK ] TestNode.testUnknownMasterNonLethalKeepout (38 ms)
+[ RUN      ] TestNode.testFreeKeepout
+1797244492.799654 [187] keepout_fi: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244492.805263350] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244492.806036017] [test_node]: KeepoutFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244492.806165777] [test_node]: KeepoutFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244492.806184931] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244492.816444589] [test_node]: KeepoutFilter: Received filter mask from mask topic.
+[INFO] [1797244492.828875893] [test_node]: Destroying
+[       OK ] TestNode.testFreeKeepout (35 ms)
+[ RUN      ] TestNode.testUnknownKeepout
+1797244492.834219 [187] keepout_fi: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244492.838542757] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244492.839146582] [test_node]: KeepoutFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244492.839333926] [test_node]: KeepoutFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244492.839411801] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244492.849705363] [test_node]: KeepoutFilter: Received filter mask from mask topic.
+[INFO] [1797244492.862194690] [test_node]: Destroying
+[       OK ] TestNode.testUnknownKeepout (33 ms)
+[ RUN      ] TestNode.testInfoRePublish
+1797244492.867574 [187] keepout_fi: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244492.872802633] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244492.873468338] [test_node]: KeepoutFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244492.873591850] [test_node]: KeepoutFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244492.873610417] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244492.883845975] [test_node]: KeepoutFilter: Received filter mask from mask topic.
+[WARN] [1797244492.896111459] [test_node]: KeepoutFilter: New costmap filter info arrived from costmap_filter_info topic. Updating old filter info.
+[ERROR] [1797244492.896260902] [test_node]: KeepoutFilter: For proper use of keepout filter base and multiplier in CostmapFilterInfo message should be set to their default values (0.000000 and 1.000000)
+[INFO] [1797244492.896303885] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[WARN] [1797244492.906705227] [test_node]: KeepoutFilter: New filter mask arrived from mask topic. Updating old filter mask.
+[INFO] [1797244493.000032698] [test_node]: Destroying
+[       OK ] TestNode.testInfoRePublish (138 ms)
+[ RUN      ] TestNode.testMaskRePublish
+1797244493.005595 [187] keepout_fi: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244493.010906084] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244493.011501600] [test_node]: KeepoutFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244493.011626621] [test_node]: KeepoutFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244493.011645541] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244493.021872207] [test_node]: KeepoutFilter: Received filter mask from mask topic.
+[WARN] [1797244493.033833469] [test_node]: KeepoutFilter: New filter mask arrived from mask topic. Updating old filter mask.
+[INFO] [1797244493.137365674] [test_node]: Destroying
+[       OK ] TestNode.testMaskRePublish (136 ms)
+[ RUN      ] TestNode.testDifferentFrames
+1797244493.140712 [187] keepout_fi: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244493.146032281] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244493.146752847] [test_node]: KeepoutFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244493.146937281] [test_node]: KeepoutFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244493.146971339] [test_node]: KeepoutFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244493.157256299] [test_node]: KeepoutFilter: Received filter mask from mask topic.
+[INFO] [1797244493.271385118] [test_node]: Destroying
+[       OK ] TestNode.testDifferentFrames (135 ms)
+[----------] 7 tests from TestNode (553 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 1 test suite ran. (553 ms total)
+[  PASSED  ] 7 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/keepout_filter_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/keepout_filter_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="speed_filter_test" classname="speed_filter_test" time="5.64793" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/speed_filter_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/speed_filter_test.gtest.xml
+[==========] Running 9 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 9 tests from TestNode
+[ RUN      ] TestNode.testPercentSpeedLimit
+1797244493.328048 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244493.335596657] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244493.336681776] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244493.337905175] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244493.337933318] [test_node]: SpeedFilter: Using expressed in a percent from maximum speedspeed_limit = 0.000000 + filter_mask_data * 1.000000
+[INFO] [1797244493.337940264] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244493.348205313] [test_node]: SpeedFilter: Received filter mask from mask topic.
+[ERROR] [1797244494.484715579] [test_node]: SpeedFilter: Found unknown cell in filter_mask[0, 0], which is invalid for this kind of filter
+[INFO] [1797244494.588371983] [test_node]: Destroying
+[       OK ] TestNode.testPercentSpeedLimit (1264 ms)
+[ RUN      ] TestNode.testIncorrectPercentSpeedLimit
+1797244494.592349 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244494.596827676] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244494.597462104] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244494.598529628] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244494.598555608] [test_node]: SpeedFilter: Using expressed in a percent from maximum speedspeed_limit = -50.000000 + filter_mask_data * 2.000000
+[INFO] [1797244494.598563193] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244494.608751762] [test_node]: SpeedFilter: Received filter mask from mask topic.
+[WARN] [1797244494.629022893] [test_node]: SpeedFilter: Speed limit in filter_mask[0, 1] is -48.000000%, out of bounds of [0, 100]. Setting it to no-limit value.
+[WARN] [1797244494.649355790] [test_node]: SpeedFilter: Speed limit in filter_mask[9, 10] is 150.000000%, out of bounds of [0, 100]. Setting it to no-limit value.
+[INFO] [1797244494.664266331] [test_node]: Destroying
+[       OK ] TestNode.testIncorrectPercentSpeedLimit (82 ms)
+[ RUN      ] TestNode.testAbsoluteSpeedLimit
+1797244494.675414 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244494.683613244] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244494.685383032] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244494.686911746] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244494.686945815] [test_node]: SpeedFilter: Using absolute speed_limit = 1.230000 + filter_mask_data * 4.500000
+[INFO] [1797244494.686953220] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244494.697351184] [test_node]: SpeedFilter: Received filter mask from mask topic.
+[ERROR] [1797244493.267908308] [test_node]: SpeedFilter: Found unknown cell in filter_mask[0, 0], which is invalid for this kind of filter
+[INFO] [1797244493.371246349] [test_node]: Destroying
+[       OK ] TestNode.testAbsoluteSpeedLimit (-1298 ms)
+[ RUN      ] TestNode.testIncorrectAbsoluteSpeedLimit
+1797244493.376108 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244493.381313767] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244493.381929171] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244493.382958145] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244493.382982353] [test_node]: SpeedFilter: Using absolute speed_limit = -50.000000 + filter_mask_data * 2.000000
+[INFO] [1797244493.382990663] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244493.393237789] [test_node]: SpeedFilter: Received filter mask from mask topic.
+[WARN] [1797244493.413581385] [test_node]: SpeedFilter: Speed limit in filter_mask[0, 1] is less than 0 m/s, which can not be true. Setting it to no-limit value.
+[INFO] [1797244493.448366810] [test_node]: Destroying
+[       OK ] TestNode.testIncorrectAbsoluteSpeedLimit (5979 ms)
+[ RUN      ] TestNode.testOutOfBounds
+1797244499.355109 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244499.359361521] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244499.359929988] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244499.360962827] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244499.360986741] [test_node]: SpeedFilter: Using expressed in a percent from maximum speedspeed_limit = 0.000000 + filter_mask_data * 1.000000
+[INFO] [1797244499.360993802] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244499.371227592] [test_node]: SpeedFilter: Received filter mask from mask topic.
+[INFO] [1797244499.596331495] [test_node]: Destroying
+[       OK ] TestNode.testOutOfBounds (246 ms)
+[ RUN      ] TestNode.testInfoRePublish
+1797244499.601651 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244499.607072335] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244499.607664424] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244499.608761319] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244499.608785593] [test_node]: SpeedFilter: Using absolute speed_limit = 1.230000 + filter_mask_data * 4.500000
+[INFO] [1797244499.608792459] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244499.619061579] [test_node]: SpeedFilter: Received filter mask from mask topic.
+[WARN] [1797244499.631134154] [test_node]: SpeedFilter: New costmap filter info arrived from costmap_filter_info topic. Updating old filter info.
+[INFO] [1797244499.631237144] [test_node]: SpeedFilter: Using expressed in a percent from maximum speedspeed_limit = 0.100000 + filter_mask_data * 0.200000
+[INFO] [1797244499.631257865] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[WARN] [1797244499.641530575] [test_node]: SpeedFilter: New filter mask arrived from mask topic. Updating old filter mask.
+[ERROR] [1797244499.863965046] [test_node]: SpeedFilter: Found unknown cell in filter_mask[0, 0], which is invalid for this kind of filter
+[INFO] [1797244499.967572249] [test_node]: Destroying
+[       OK ] TestNode.testInfoRePublish (372 ms)
+[ RUN      ] TestNode.testMaskRePublish
+1797244499.973743 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244499.978882440] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244499.979468746] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244499.980592014] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244499.980615173] [test_node]: SpeedFilter: Using absolute speed_limit = 1.230000 + filter_mask_data * 4.500000
+[INFO] [1797244499.980622373] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244499.990873193] [test_node]: SpeedFilter: Received filter mask from mask topic.
+[WARN] [1797244500.003197636] [test_node]: SpeedFilter: New filter mask arrived from mask topic. Updating old filter mask.
+[ERROR] [1797244500.235652544] [test_node]: SpeedFilter: Found unknown cell in filter_mask[0, 0], which is invalid for this kind of filter
+[INFO] [1797244500.338910127] [test_node]: Destroying
+[       OK ] TestNode.testMaskRePublish (371 ms)
+[ RUN      ] TestNode.testIncorrectFilterType
+1797244500.343837 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244500.349646240] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244500.350371109] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244500.351657983] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[ERROR] [1797244500.351689482] [test_node]: SpeedFilter: Mode is not supported
+[INFO] [1797244500.863909035] [test_node]: Destroying
+[       OK ] TestNode.testIncorrectFilterType (524 ms)
+[ RUN      ] TestNode.testDifferentFrame
+1797244500.868208 [187] speed_filt: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244500.873820492] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244500.874738127] [test_node]: SpeedFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244500.876397944] [test_node]: SpeedFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244500.876443397] [test_node]: SpeedFilter: Using expressed in a percent from maximum speedspeed_limit = 0.000000 + filter_mask_data * 1.000000
+[INFO] [1797244500.876455546] [test_node]: SpeedFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244500.886776376] [test_node]: SpeedFilter: Received filter mask from mask topic.
+[ERROR] [1797244502.150469967] [test_node]: SpeedFilter: Found unknown cell in filter_mask[0, 0], which is invalid for this kind of filter
+[INFO] [1797244502.253731296] [test_node]: Destroying
+[       OK ] TestNode.testDifferentFrame (1391 ms)
+[----------] 9 tests from TestNode (8931 ms total)
+
+[----------] Global test environment tear-down
+[==========] 9 tests from 1 test suite ran. (8932 ms total)
+[  PASSED  ] 9 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/speed_filter_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/speed_filter_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="binary_filter_test" classname="binary_filter_test" time="7.07177" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/binary_filter_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/binary_filter_test.gtest.xml
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from TestNode
+[ RUN      ] TestNode.testBinaryState
+1797244502.308769 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244502.316585626] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244502.317595552] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244502.317819080] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244502.318856471] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244502.318879634] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244502.329159631] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[INFO] [1797244502.439461307] [test_node]: BinaryFilter: Switched on
+[WARN] [1797244502.549779652] [test_node]: BinaryFilter: Filter mask [0, 0] data is unknown. Do nothing.
+[INFO] [1797244502.649998107] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244502.650055168] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244502.653153530] [test_node]: Destroying
+[       OK ] TestNode.testBinaryState (350 ms)
+[ RUN      ] TestNode.testBinaryStateScaled
+1797244502.658386 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244502.663448867] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244502.664293897] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244502.664526234] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244502.665709260] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244502.665733852] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244502.675975281] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[INFO] [1797244502.686091760] [test_node]: BinaryFilter: Switched on
+[INFO] [1797244504.399588721] [test_node]: BinaryFilter: Switched off
+[WARN] [1797244505.111338767] [test_node]: BinaryFilter: Filter mask [0, 0] data is unknown. Do nothing.
+[INFO] [1797244505.211599302] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244505.211655929] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244505.217506658] [test_node]: Destroying
+[       OK ] TestNode.testBinaryStateScaled (2565 ms)
+[ RUN      ] TestNode.testInvertedBinaryState
+1797244505.223177 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244505.227680448] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244505.228357392] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244505.228551704] [test_node]: BinaryFilter: Switched on
+[INFO] [1797244505.229621766] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244505.229649000] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244505.239882243] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[INFO] [1797244505.350163907] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244505.560635424] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244505.560681426] [test_node]: BinaryFilter: Switched on
+[INFO] [1797244505.564378167] [test_node]: Destroying
+[       OK ] TestNode.testInvertedBinaryState (345 ms)
+[ RUN      ] TestNode.testOutOfBounds
+1797244505.568388 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244505.572705821] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244505.573270439] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244505.573396105] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244505.574242341] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244505.574263854] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244505.584485710] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[INFO] [1797244505.594610310] [test_node]: BinaryFilter: Switched on
+[WARN] [1797244505.604829712] [test_node]: BinaryFilter: Robot is outside of filter mask. Resetting binary state to default.
+[INFO] [1797244505.604934892] [test_node]: BinaryFilter: Switched off
+[WARN] [1797244505.705160357] [test_node]: BinaryFilter: Robot is outside of filter mask. Resetting binary state to default.
+[INFO] [1797244505.705237890] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244505.805424419] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244505.805479082] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244505.808514996] [test_node]: Destroying
+[       OK ] TestNode.testOutOfBounds (246 ms)
+[ RUN      ] TestNode.testInfoRePublish
+1797244505.814268 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244505.820410974] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244505.821741801] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244505.821932211] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244505.823105401] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244505.823125271] [test_node]: BinaryFilter: Subscribing to "dummy_topic" topic for filter mask...
+[WARN] [1797244506.337189509] [test_node]: BinaryFilter: New costmap filter info arrived from costmap_filter_info topic. Updating old filter info.
+[INFO] [1797244506.337403146] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244506.347842754] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[INFO] [1797244506.540243206] [test_node]: BinaryFilter: Switched on
+[INFO] [1797244506.750866516] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244506.750917094] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244506.754287912] [test_node]: Destroying
+[       OK ] TestNode.testInfoRePublish (945 ms)
+[ RUN      ] TestNode.testMaskRePublish
+1797244506.759208 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244506.763780442] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244506.764629771] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244506.764818752] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244506.765860133] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244506.765889505] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244506.776163580] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[WARN] [1797244506.788213563] [test_node]: BinaryFilter: New filter mask arrived from mask topic. Updating old filter mask.
+[INFO] [1797244506.990648885] [test_node]: BinaryFilter: Switched on
+[INFO] [1797244507.201216297] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244507.201271875] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244507.204402482] [test_node]: Destroying
+[       OK ] TestNode.testMaskRePublish (449 ms)
+[ RUN      ] TestNode.testIncorrectFilterType
+1797244507.208334 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244507.212546876] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244507.213230931] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244507.213476904] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244507.214647609] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[ERROR] [1797244507.214671081] [test_node]: BinaryFilter: Mode 200 is not supported
+[INFO] [1797244507.724515926] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244507.724601274] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244507.727586490] [test_node]: Destroying
+[       OK ] TestNode.testIncorrectFilterType (523 ms)
+[ RUN      ] TestNode.testDifferentFrame
+1797244507.731629 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244507.736103074] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244507.736800860] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244507.736970258] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244507.737898718] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244507.737920290] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244507.748138694] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[INFO] [1797244507.981449553] [test_node]: BinaryFilter: Switched on
+[WARN] [1797244508.102280334] [test_node]: BinaryFilter: Filter mask [0, 0] data is unknown. Do nothing.
+[INFO] [1797244508.202590224] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244508.202660526] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244508.208590884] [test_node]: Destroying
+[       OK ] TestNode.testDifferentFrame (484 ms)
+[ RUN      ] TestNode.testIncorrectFrame
+1797244508.216038 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244508.229094800] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244508.230532791] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244508.230762651] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244508.232011302] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244508.232081985] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244508.242513793] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[ERROR] [1797244508.757958880] [test_node]: CostmapFilter: failed to get costmap frame (odom) transformation to mask frame (map) with error: "map" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1797244509.259487299] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244509.259583410] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244509.264684690] [test_node]: Destroying
+[       OK ] TestNode.testIncorrectFrame (1055 ms)
+[ RUN      ] TestNode.testResetState
+1797244509.271424 [187] binary_fil: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244509.276760656] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244509.277626090] [test_node]: BinaryFilter: Subscribing to "costmap_filter_info" topic for filter info...
+[INFO] [1797244509.277851539] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244509.279183684] [test_node]: BinaryFilter: Received filter info from costmap_filter_info topic.
+[INFO] [1797244509.279216381] [test_node]: BinaryFilter: Subscribing to "mask" topic for filter mask...
+[INFO] [1797244509.289517356] [test_node]: BinaryFilter: Received filter mask from mask topic.
+[INFO] [1797244509.299675076] [test_node]: BinaryFilter: Switched on
+[INFO] [1797244509.309958483] [test_node]: BinaryFilter: Resetting the filter to default state
+[INFO] [1797244509.310054269] [test_node]: BinaryFilter: Switched off
+[INFO] [1797244509.323706972] [test_node]: Destroying
+[       OK ] TestNode.testResetState (58 ms)
+[----------] 10 tests from TestNode (7021 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (7021 ms total)
+[  PASSED  ] 10 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/binary_filter_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/binary_filter_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="copy_window_test" classname="copy_window_test" time="0.0549195" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/copy_window_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/copy_window_test.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from CopyWindow
+[ RUN      ] CopyWindow.copyValidWindow
+[       OK ] CopyWindow.copyValidWindow (0 ms)
+[ RUN      ] CopyWindow.copyInvalidWindow
+[       OK ] CopyWindow.copyInvalidWindow (0 ms)
+[----------] 2 tests from CopyWindow (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 2 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/copy_window_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/copy_window_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="costmap_filter_service_test" classname="costmap_filter_service_test" time="0.0594981" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/costmap_filter_service_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_filter_service_test.gtest.xml
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TestNode
+[ RUN      ] TestNode.testEnableService
+1797244509.436554 [187] costmap_fi: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244509.440932540] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244509.441465578] [test_node]: Testing enabling service
+[INFO] [1797244509.441629423] [test_node]: Waiting for enabling service
+[INFO] [1797244509.442136319] [test_node]: Destroying
+[       OK ] TestNode.testEnableService (11 ms)
+[----------] 1 test from TestNode (11 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (11 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_filter_service_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_filter_service_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="denoise_layer_test" classname="denoise_layer_test" time="0.0896301" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/unit/denoise_layer_test --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/denoise_layer_test.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 55 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 23 tests from DenoiseLayerTester
+[ RUN      ] DenoiseLayerTester.removeSinglePixels4way
+[       OK ] DenoiseLayerTester.removeSinglePixels4way (0 ms)
+[ RUN      ] DenoiseLayerTester.removeSinglePixels4wayNoInformationIsEmpty
+[       OK ] DenoiseLayerTester.removeSinglePixels4wayNoInformationIsEmpty (0 ms)
+[ RUN      ] DenoiseLayerTester.removeSinglePixels8way
+[       OK ] DenoiseLayerTester.removeSinglePixels8way (0 ms)
+[ RUN      ] DenoiseLayerTester.removeSinglePixelsFromExtremelySmallImage
+[       OK ] DenoiseLayerTester.removeSinglePixelsFromExtremelySmallImage (0 ms)
+[ RUN      ] DenoiseLayerTester.removeSinglePixelsFromNonBinary
+[       OK ] DenoiseLayerTester.removeSinglePixelsFromNonBinary (0 ms)
+[ RUN      ] DenoiseLayerTester.removePixelsGroup4way
+[       OK ] DenoiseLayerTester.removePixelsGroup4way (0 ms)
+[ RUN      ] DenoiseLayerTester.removePixelsGroup4wayNoInformationIsEmpty
+[       OK ] DenoiseLayerTester.removePixelsGroup4wayNoInformationIsEmpty (0 ms)
+[ RUN      ] DenoiseLayerTester.removePixelsGroup8way
+[       OK ] DenoiseLayerTester.removePixelsGroup8way (0 ms)
+[ RUN      ] DenoiseLayerTester.removePixelsGroupFromExtremelySmallImage
+[       OK ] DenoiseLayerTester.removePixelsGroupFromExtremelySmallImage (0 ms)
+[ RUN      ] DenoiseLayerTester.removePixelsGroupFromNonBinary
+[       OK ] DenoiseLayerTester.removePixelsGroupFromNonBinary (0 ms)
+[ RUN      ] DenoiseLayerTester.denoiseSingles
+[       OK ] DenoiseLayerTester.denoiseSingles (0 ms)
+[ RUN      ] DenoiseLayerTester.denoiseGroups
+[       OK ] DenoiseLayerTester.denoiseGroups (0 ms)
+[ RUN      ] DenoiseLayerTester.denoiseEmpty
+[       OK ] DenoiseLayerTester.denoiseEmpty (0 ms)
+[ RUN      ] DenoiseLayerTester.denoiseNothing
+[       OK ] DenoiseLayerTester.denoiseNothing (0 ms)
+[ RUN      ] DenoiseLayerTester.constructorAndDestructor
+[       OK ] DenoiseLayerTester.constructorAndDestructor (0 ms)
+[ RUN      ] DenoiseLayerTester.reset
+[       OK ] DenoiseLayerTester.reset (0 ms)
+[ RUN      ] DenoiseLayerTester.isClearable
+[       OK ] DenoiseLayerTester.isClearable (0 ms)
+[ RUN      ] DenoiseLayerTester.updateBounds
+[       OK ] DenoiseLayerTester.updateBounds (0 ms)
+[ RUN      ] DenoiseLayerTester.updateCostsIfDisabled
+[       OK ] DenoiseLayerTester.updateCostsIfDisabled (0 ms)
+[ RUN      ] DenoiseLayerTester.updateCosts
+[       OK ] DenoiseLayerTester.updateCosts (0 ms)
+[ RUN      ] DenoiseLayerTester.initializeDefault
+1797244509.499428 [187] denoise_la: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244509.504042747] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244509.504276172] [test_node]: Destroying
+[       OK ] DenoiseLayerTester.initializeDefault (11 ms)
+[ RUN      ] DenoiseLayerTester.initializeCustom
+1797244509.511021 [187] denoise_la: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244509.515992551] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244509.516083847] [test_node]: Destroying
+[       OK ] DenoiseLayerTester.initializeCustom (11 ms)
+[ RUN      ] DenoiseLayerTester.initializeInvalid
+1797244509.521234 [187] denoise_la: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244509.525463387] [test_node]: 
+	test_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[WARN] [1797244509.525577447] [test_node]: DenoiseLayer::onInitialize(): param minimal_group_size: -1. A value of 1 or less means that all map cells will be left as they are.
+[WARN] [1797244509.525599327] [test_node]: DenoiseLayer::onInitialize(): param group_connectivity_type: 3. Possible values are  4 (neighbors pixels are connected horizontally and vertically) or 8 (neighbors pixels are connected horizontally, vertically and diagonally).The default value 8 will be used
+[INFO] [1797244509.525612155] [test_node]: Destroying
+[       OK ] DenoiseLayerTester.initializeInvalid (9 ms)
+[----------] 23 tests from DenoiseLayerTester (31 ms total)
+
+[----------] 7 tests from ImageTester
+[ RUN      ] ImageTester.emptyProps
+[       OK ] ImageTester.emptyProps (0 ms)
+[ RUN      ] ImageTester.memoryAccess
+[       OK ] ImageTester.memoryAccess (0 ms)
+[ RUN      ] ImageTester.forEach
+[       OK ] ImageTester.forEach (0 ms)
+[ RUN      ] ImageTester.convert
+[       OK ] ImageTester.convert (0 ms)
+[ RUN      ] ImageTester.convertDifferentSizes
+[       OK ] ImageTester.convertDifferentSizes (0 ms)
+[ RUN      ] ImageTester.convertEmptyImages
+[       OK ] ImageTester.convertEmptyImages (0 ms)
+[ RUN      ] ImageTester.convertWrongSize
+[       OK ] ImageTester.convertWrongSize (0 ms)
+[----------] 7 tests from ImageTester (0 ms total)
+
+[----------] 1 test from OutOfBounds
+[ RUN      ] OutOfBounds.outOfBoundsAccess
+[       OK ] OutOfBounds.outOfBoundsAccess (0 ms)
+[----------] 1 test from OutOfBounds (0 ms total)
+
+[----------] 10 tests from ImageProcTester
+[ RUN      ] ImageProcTester.calculateHistogramWithoutTruncation
+[       OK ] ImageProcTester.calculateHistogramWithoutTruncation (0 ms)
+[ RUN      ] ImageProcTester.calculateHistogramWithTruncation
+[       OK ] ImageProcTester.calculateHistogramWithTruncation (0 ms)
+[ RUN      ] ImageProcTester.calculateHistogramOfEmpty
+[       OK ] ImageProcTester.calculateHistogramOfEmpty (0 ms)
+[ RUN      ] ImageProcTester.emptyImage
+[       OK ] ImageProcTester.emptyImage (0 ms)
+[ RUN      ] ImageProcTester.wrongShapeSize
+[       OK ] ImageProcTester.wrongShapeSize (0 ms)
+[ RUN      ] ImageProcTester.wrongSize
+[       OK ] ImageProcTester.wrongSize (0 ms)
+[ RUN      ] ImageProcTester.singlePixelImage
+[       OK ] ImageProcTester.singlePixelImage (0 ms)
+[ RUN      ] ImageProcTester.cornersImage
+[       OK ] ImageProcTester.cornersImage (0 ms)
+[ RUN      ] ImageProcTester.horizontalBordersImage
+[       OK ] ImageProcTester.horizontalBordersImage (0 ms)
+[ RUN      ] ImageProcTester.verticalBordersImage
+[       OK ] ImageProcTester.verticalBordersImage (0 ms)
+[----------] 10 tests from ImageProcTester (0 ms total)
+
+[----------] 2 tests from EquivalenceLabelTrees
+[ RUN      ] EquivalenceLabelTrees.newLabelsTest
+[       OK ] EquivalenceLabelTrees.newLabelsTest (0 ms)
+[ RUN      ] EquivalenceLabelTrees.unionTest
+[       OK ] EquivalenceLabelTrees.unionTest (0 ms)
+[----------] 2 tests from EquivalenceLabelTrees (0 ms total)
+
+[----------] 12 tests from ConnectedComponentsTester
+[ RUN      ] ConnectedComponentsTester.way4EmptyTest
+[       OK ] ConnectedComponentsTester.way4EmptyTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way4SinglePixelTest
+[       OK ] ConnectedComponentsTester.way4SinglePixelTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way4ImageSmallTest
+[       OK ] ConnectedComponentsTester.way4ImageSmallTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way4LabelsOverflowTest
+[       OK ] ConnectedComponentsTester.way4LabelsOverflowTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way4ImageStepsTest
+[       OK ] ConnectedComponentsTester.way4ImageStepsTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way8ImageStepsTest
+[       OK ] ConnectedComponentsTester.way8ImageStepsTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way4ImageSieveTest
+[       OK ] ConnectedComponentsTester.way4ImageSieveTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way4ImageFingerTest
+[       OK ] ConnectedComponentsTester.way4ImageFingerTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way8ImageFingerTest
+[       OK ] ConnectedComponentsTester.way8ImageFingerTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way4ImageSpiralTest
+[       OK ] ConnectedComponentsTester.way4ImageSpiralTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.way8ImageSpiralTest
+[       OK ] ConnectedComponentsTester.way8ImageSpiralTest (0 ms)
+[ RUN      ] ConnectedComponentsTester.groupsRemoverUint16LabelOverflow
+[       OK ] ConnectedComponentsTester.groupsRemoverUint16LabelOverflow (3 ms)
+[----------] 12 tests from ConnectedComponentsTester (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 55 tests from 6 test suites ran. (35 ms total)
+[  PASSED  ] 55 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/denoise_layer_test.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/denoise_layer_test.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="dyn_params_tests" classname="dyn_params_tests" time="0.981124" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration/dyn_params_tests --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/dyn_params_tests.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DynParamTestNode
+[ RUN      ] DynParamTestNode.testDynParamsSet
+1797244509.591135 [187] dyn_params: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244509.597726265] [test_costmap.test_costmap]: 
+	test_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244509.599029761] [test_costmap.test_costmap]: Creating Costmap
+[INFO] [1797244509.599327383] [test_costmap.test_costmap]: Configuring
+[INFO] [1797244509.600718897] [test_costmap.test_costmap]: Using plugin "static_layer"
+[INFO] [1797244509.603067230] [test_costmap.test_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1797244509.603378781] [test_costmap.test_costmap]: Initialized plugin "static_layer"
+[INFO] [1797244509.603402210] [test_costmap.test_costmap]: Using plugin "obstacle_layer"
+[INFO] [1797244509.603470381] [test_costmap.test_costmap]: Subscribed to Topics: 
+[INFO] [1797244509.603513734] [test_costmap.test_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1797244509.603532333] [test_costmap.test_costmap]: Using plugin "inflation_layer"
+[INFO] [1797244509.603703876] [test_costmap.test_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1797244509.605980015] [test_costmap.test_costmap]: Activating
+[INFO] [1797244509.606004383] [test_costmap.test_costmap]: Checking transform
+[INFO] [1797244509.606017517] [test_costmap.test_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797244510.106176335] [test_costmap.test_costmap]: start
+[ERROR] [1797244510.357175021] [test_costmap.test_costmap]: The configured inflation radius (0.550) is smaller than the computed inscribed radius (1.221) of your footprint, it is highly recommended to set inflation radius to be at least as big as the inscribed radius to avoid collisions
+[ERROR] [1797244510.357231488] [test_costmap.test_costmap]: The configured inflation radius (0.550) is smaller than the computed inscribed radius (3.577) of your footprint, it is highly recommended to set inflation radius to be at least as big as the inscribed radius to avoid collisions
+[ERROR] [1797244510.357269262] [test_costmap.test_costmap]: The configured inflation radius (0.550) is smaller than the computed inscribed radius (2.670) of your footprint, it is highly recommended to set inflation radius to be at least as big as the inscribed radius to avoid collisions
+[INFO] [1797244510.357274044] [test_costmap.test_costmap]: Checking transform
+[WARN] [1797244510.357310190] [nav2_costmap_2d]: Robot is out of bounds of the costmap!
+[INFO] [1797244510.357436933] [test_costmap.test_costmap]: Deactivating
+[INFO] [1797244510.506422888] [test_costmap.test_costmap]: Cleaning up
+[INFO] [1797244510.509674289] [test_costmap.test_costmap]: Shutting down
+[INFO] [1797244510.510644439] [test_costmap.test_costmap]: Destroying
+[       OK ] DynParamTestNode.testDynParamsSet (926 ms)
+[----------] 1 test from DynParamTestNode (926 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (926 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/dyn_params_tests.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/dyn_params_tests.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="test_collision_checker" classname="test_collision_checker" time="8.34596" status="run">
+		<system-out>-- run_test.py: extra environment variables:
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration/test_collision_checker_exec
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/test_launch_files
+ - TEST_MAP=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/integration/costmap_tests_launch.py
+[INFO] [launch]: All log files can be found below /tmp/nav2-keepout-rollback.LUbFKB/ros-log/2026-12-14-10-35-10-798443-docker-desktop-81511
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [81520]
+[INFO] [lifecycle_manager-2]: process started with pid [81522]
+[INFO] [costmap_tests-3]: process started with pid [81524]
+[costmap_tests-3] Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[costmap_tests-3] [==========] Running 3 tests from 1 test suite.
+[costmap_tests-3] [----------] Global test environment set-up.
+[costmap_tests-3] [----------] 3 tests from TestNode
+[costmap_tests-3] [ RUN      ] TestNode.unknownSpace
+[costmap_tests-3] 1797244510.851839 [187] test_colli: selected interface "lo" is not multicast-capable: disabling multicast
+[lifecycle_manager-2] 1797244510.854336 [187] lifecycle_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244510.864105313] [test_collision_checker]: 
+[costmap_tests-3] 	test_collision_checker lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244510.864330471] [test_collision_checker]: Configuring
+[lifecycle_manager-2] [INFO] [1797244510.867809319] [lifecycle_manager]: Creating
+[costmap_tests-3] [INFO] [1797244510.868029326] [test_collision_checker]: Subscribing to the map topic (map) with transient local durability
+[lifecycle_manager-2] [INFO] [1797244510.869528206] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating and initializing lifecycle service clients[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] 1797244510.873642 [187] map_server: selected interface "lo" is not multicast-capable: disabling multicast
+[map_server-1] [INFO] [1797244510.884086929] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1797244510.884204298] [map_server]: Creating
+[lifecycle_manager-2] [INFO] [1797244510.884120751] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mStarting managed nodes bringup...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244510.884172635] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mConfiguring map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244510.901094330] [map_server]: Configuring
+[map_server-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 0
+[map_server-1] [DEBUG] [map_io]: origin[1]: 0
+[map_server-1] [DEBUG] [map_io]: origin[2]: 0
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.pgm
+[map_server-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.pgm: 10 X 10 map @ 1 m/cell
+[lifecycle_manager-2] [INFO] [1797244510.906012987] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mActivating map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244510.906156493] [map_server]: Activating
+[costmap_tests-3] [INFO] [1797244510.906283564] [test_collision_checker]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244510.906727586] [test_collision_checker]: Activating
+[costmap_tests-3] [ERROR] [1797244510.906800885] [test_collision_checker]: The configured inflation radius (0.550) is smaller than the computed inscribed radius (0.981) of your footprint, it is highly recommended to set inflation radius to be at least as big as the inscribed radius to avoid collisions
+[costmap_tests-3] [WARN] [1797244510.906864319] [nav2_costmap_2d]: Robot is out of bounds of the costmap!
+[map_server-1] [INFO] [1797244510.907799207] [map_server]: Created bond on independent executor (/bond)
+[lifecycle_manager-2] [INFO] [1797244511.009063470] [lifecycle_manager]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1797244511.009139760] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mManaged nodes are active[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244511.009150257] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[costmap_tests-3] [ERROR] [1797244511.907007385] [test_collision_checker]: Pose Goes Off Grid.
+[costmap_tests-3] [INFO] [1797244513.907465370] [test_collision_checker]: Deactivating
+[costmap_tests-3] [INFO] [1797244513.907529975] [test_collision_checker]: Cleaning Up
+[costmap_tests-3] [INFO] [1797244513.914659153] [test_collision_checker]: Destroying
+[costmap_tests-3] [       OK ] TestNode.unknownSpace (3260 ms)
+[costmap_tests-3] [ RUN      ] TestNode.FreeSpace
+[costmap_tests-3] 1797244514.110771 [187] test_colli: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244514.114695972] [test_collision_checker]: 
+[costmap_tests-3] 	test_collision_checker lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244514.114879058] [test_collision_checker]: Configuring
+[costmap_tests-3] [INFO] [1797244514.116521464] [test_collision_checker]: Subscribing to the map topic (map) with transient local durability
+[costmap_tests-3] [INFO] [1797244514.117931404] [test_collision_checker]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244514.118251236] [test_collision_checker]: Activating
+[costmap_tests-3] [ERROR] [1797244514.118285502] [test_collision_checker]: The configured inflation radius (0.550) is smaller than the computed inscribed radius (0.981) of your footprint, it is highly recommended to set inflation radius to be at least as big as the inscribed radius to avoid collisions
+[costmap_tests-3] [INFO] [1797244516.118681731] [test_collision_checker]: Deactivating
+[costmap_tests-3] [INFO] [1797244516.118744929] [test_collision_checker]: Cleaning Up
+[costmap_tests-3] [INFO] [1797244516.124998040] [test_collision_checker]: Destroying
+[costmap_tests-3] [       OK ] TestNode.FreeSpace (2212 ms)
+[costmap_tests-3] [ RUN      ] TestNode.CollisionSpace
+[costmap_tests-3] 1797244516.323143 [187] test_colli: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244516.326922957] [test_collision_checker]: 
+[costmap_tests-3] 	test_collision_checker lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244516.327138384] [test_collision_checker]: Configuring
+[costmap_tests-3] [INFO] [1797244516.328780753] [test_collision_checker]: Subscribing to the map topic (map) with transient local durability
+[costmap_tests-3] [INFO] [1797244516.330261175] [test_collision_checker]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244516.330566077] [test_collision_checker]: Activating
+[costmap_tests-3] [ERROR] [1797244516.330601782] [test_collision_checker]: The configured inflation radius (0.550) is smaller than the computed inscribed radius (0.981) of your footprint, it is highly recommended to set inflation radius to be at least as big as the inscribed radius to avoid collisions
+[costmap_tests-3] [INFO] [1797244518.330990040] [test_collision_checker]: Deactivating
+[costmap_tests-3] [INFO] [1797244518.331051214] [test_collision_checker]: Cleaning Up
+[costmap_tests-3] [INFO] [1797244518.334231604] [test_collision_checker]: Destroying
+[costmap_tests-3] [       OK ] TestNode.CollisionSpace (2211 ms)
+[costmap_tests-3] [----------] 3 tests from TestNode (7683 ms total)
+[costmap_tests-3] 
+[costmap_tests-3] [----------] Global test environment tear-down
+[costmap_tests-3] [==========] 3 tests from 1 test suite ran. (7683 ms total)
+[costmap_tests-3] [  PASSED  ] 3 tests.
+[INFO] [costmap_tests-3]: process has finished cleanly [pid 81524]
+[INFO] [lifecycle_manager-2]: sending signal 'SIGINT' to process[lifecycle_manager-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-2] [INFO] [1797244518.536979181] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-2] [INFO] [1797244518.537066239] [lifecycle_manager]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager)
+[lifecycle_manager-2] [INFO] [1797244518.537113654] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mTerminating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244518.537341120] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1797244518.537419386] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1797244518.537469811] [map_server]: Deactivating
+[map_server-1] [INFO] [1797244518.537607813] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244518.678514603] [map_server]: Cleaning up
+[map_server-1] [INFO] [1797244518.678574555] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1797244518.678606037] [lifecycle_manager]: Destroying lifecycle_manager
+[map_server-1] [INFO] [1797244518.684617376] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244518.685642666] [map_server]: Destroying
+[INFO] [map_server-1]: process has finished cleanly [pid 81520]
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 81522]
+-- run_test.py: return code 0
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/test_collision_checker.xml' with successful test
+</system-out>
+	</testcase>
+	<testcase name="footprint_tests" classname="footprint_tests" time="10.2448" status="run">
+		<system-out>-- run_test.py: extra environment variables:
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration/footprint_tests_exec
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/test_launch_files
+ - TEST_MAP=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/integration/costmap_tests_launch.py
+[INFO] [launch]: All log files can be found below /tmp/nav2-keepout-rollback.LUbFKB/ros-log/2026-12-14-10-35-19-044234-docker-desktop-81770
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [81771]
+[INFO] [lifecycle_manager-2]: process started with pid [81773]
+[INFO] [costmap_tests-3]: process started with pid [81775]
+[lifecycle_manager-2] 1797244519.078766 [187] lifecycle_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[costmap_tests-3] [==========] Running 5 tests from 1 test suite.
+[costmap_tests-3] [----------] Global test environment set-up.
+[costmap_tests-3] [----------] 5 tests from TestNode
+[costmap_tests-3] [ RUN      ] TestNode.footprint_empty
+[costmap_tests-3] [       OK ] TestNode.footprint_empty (0 ms)
+[costmap_tests-3] [ RUN      ] TestNode.unpadded_footprint_from_string_param
+[costmap_tests-3] [       OK ] TestNode.unpadded_footprint_from_string_param (0 ms)
+[costmap_tests-3] [ RUN      ] TestNode.padded_footprint_from_string_param
+[costmap_tests-3] [       OK ] TestNode.padded_footprint_from_string_param (0 ms)
+[costmap_tests-3] [ RUN      ] TestNode.radius_param
+[costmap_tests-3] [       OK ] TestNode.radius_param (0 ms)
+[costmap_tests-3] [ RUN      ] TestNode.footprint_from_same_level_param
+[costmap_tests-3] [       OK ] TestNode.footprint_from_same_level_param (0 ms)
+[costmap_tests-3] [----------] 5 tests from TestNode (0 ms total)
+[costmap_tests-3] 
+[costmap_tests-3] [----------] Global test environment tear-down
+[costmap_tests-3] [==========] 5 tests from 1 test suite ran. (0 ms total)
+[costmap_tests-3] [  PASSED  ] 5 tests.
+[INFO] [costmap_tests-3]: process has finished cleanly [pid 81775]
+[INFO] [lifecycle_manager-2]: sending signal 'SIGINT' to process[lifecycle_manager-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-2] [INFO] [1797244519.082431832] [rclcpp]: signal_handler(signum=2)
+[ERROR] [map_server-1]: process has died [pid 81771, exit code -2, cmd '/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_map_server/map_server --ros-args -r __node:=map_server --params-file /tmp/launch_params_nxz002_7'].
+[ERROR] [lifecycle_manager-2]: process[lifecycle_manager-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [lifecycle_manager-2]: sending signal 'SIGTERM' to process[lifecycle_manager-2]
+[lifecycle_manager-2] [INFO] [1797244524.087515981] [rclcpp]: signal_handler(signum=15)
+[ERROR] [lifecycle_manager-2]: process[lifecycle_manager-2] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [lifecycle_manager-2]: sending signal 'SIGKILL' to process[lifecycle_manager-2]
+[ERROR] [lifecycle_manager-2]: process has died [pid 81773, exit code -9, cmd '/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager --params-file /tmp/launch_params_9mf7kfzb --params-file /tmp/launch_params_7mmqnriq'].
+-- run_test.py: return code 0
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/footprint_tests.xml' with successful test
+</system-out>
+	</testcase>
+	<testcase name="inflation_tests" classname="inflation_tests" time="3.83933" status="fail">
+		<failure message=""/>
+		<system-out>-- run_test.py: extra environment variables:
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration/inflation_tests_exec
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/test_launch_files
+ - TEST_MAP=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/integration/costmap_tests_launch.py
+[INFO] [launch]: All log files can be found below /tmp/nav2-keepout-rollback.LUbFKB/ros-log/2026-12-14-10-35-26-705985-docker-desktop-82040
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [82041]
+[INFO] [lifecycle_manager-2]: process started with pid [82043]
+[INFO] [costmap_tests-3]: process started with pid [82045]
+[lifecycle_manager-2] 1797244526.738276 [187] lifecycle_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[costmap_tests-3] [==========] Running 10 tests from 1 test suite.
+[costmap_tests-3] [----------] Global test environment set-up.
+[costmap_tests-3] [----------] 10 tests from TestNode
+[costmap_tests-3] [ RUN      ] TestNode.testAdjacentToObstacleCanStillMove
+[costmap_tests-3] 1797244526.741694 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[map_server-1] 1797244526.743783 [187] map_server: selected interface "lo" is not multicast-capable: disabling multicast
+[lifecycle_manager-2] [INFO] [1797244526.743887922] [lifecycle_manager]: Creating
+[lifecycle_manager-2] [INFO] [1797244526.745161239] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating and initializing lifecycle service clients[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[costmap_tests-3] [INFO] [1797244526.747656441] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244526.748101484] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244526.748342637] [inflation_test_node]: Destroying
+[costmap_tests-3] /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/integration/inflation_tests.cpp:239: Failure
+[costmap_tests-3] Value of: nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE &gt; costmap-&gt;getCost(2, 1)
+[costmap_tests-3]   Actual: false
+[costmap_tests-3] Expected: true
+[lifecycle_manager-2] [INFO] [1797244526.749803110] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mStarting managed nodes bringup...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244526.749834594] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mConfiguring map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244526.750010562] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1797244526.750060860] [map_server]: Creating
+[map_server-1] [INFO] [1797244526.767896181] [map_server]: Configuring
+[map_server-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 0
+[map_server-1] [DEBUG] [map_io]: origin[1]: 0
+[map_server-1] [DEBUG] [map_io]: origin[2]: 0
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.pgm
+[map_server-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.pgm: 10 X 10 map @ 1 m/cell
+[lifecycle_manager-2] [INFO] [1797244526.770864830] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mActivating map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244526.771057828] [map_server]: Activating
+[map_server-1] [INFO] [1797244526.772119455] [map_server]: Created bond on independent executor (/bond)
+[lifecycle_manager-2] [INFO] [1797244532.766381614] [lifecycle_manager]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1797244532.766433008] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mManaged nodes are active[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244532.766439913] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[costmap_tests-3] [  FAILED  ] TestNode.testAdjacentToObstacleCanStillMove (6205 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflationShouldNotCreateUnknowns
+[costmap_tests-3] 1797244532.946185 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244532.956679658] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244532.958022132] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244532.958248576] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflationShouldNotCreateUnknowns (411 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflationInUnkown
+[costmap_tests-3] 1797244533.357804 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244533.362982269] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244533.363269341] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244533.363474254] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflationInUnkown (211 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflationAroundUnkown
+[costmap_tests-3] 1797244533.568511 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244533.572476669] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244533.572926590] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflationAroundUnkown (309 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testCostFunctionCorrectness
+[costmap_tests-3] 1797244533.877565 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244533.882171339] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244533.882681925] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244533.883033700] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testCostFunctionCorrectness (208 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflationOrderCorrectness
+[costmap_tests-3] 1797244534.085475 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244534.093043302] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244534.093503534] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244534.093787671] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflationOrderCorrectness (411 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflation
+[costmap_tests-3] 1797244534.496025 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244534.499851371] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244534.500322933] [inflation_test_node]: Subscribing to the map topic (map) with transient local durability
+[costmap_tests-3] [INFO] [1797244534.501091909] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244534.502142741] [inflation_test_node]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244534.502356998] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflation (407 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflation2
+[costmap_tests-3] 1797244534.903415 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244534.907414677] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244534.907934849] [inflation_test_node]: Subscribing to the map topic (map) with transient local durability
+[costmap_tests-3] [INFO] [1797244534.908307300] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244534.909384732] [inflation_test_node]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244534.909569141] [inflation_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testInflation2 (409 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testInflation3
+[costmap_tests-3] 1797244535.311933 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244535.315409546] [inflation_test_node]: 
+[costmap_tests-3] 	inflation_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244535.315573005] [inflation_test_node]: Subscribed to Topics: 
+[costmap_tests-3] map:
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3] map:
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0  72   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0  85 154 196 154  85   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0 154 253 253 253 154   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0  72 196 253 254 253 196  72   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0 154 253 253 253 154   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0  85 154 196 154  85   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0  72   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3]    0   0   0   0   0   0   0   0   0   0
+[costmap_tests-3] 
+[costmap_tests-3] /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/integration/inflation_tests.cpp:595: Failure
+[costmap_tests-3] Expected equality of these values:
+[costmap_tests-3]   countValues(*costmap, nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE)
+[costmap_tests-3]     Which is: 8
+[costmap_tests-3]   4u
+[costmap_tests-3]     Which is: 4
+[costmap_tests-3] [INFO] [1797244535.315779764] [inflation_test_node]: Destroying
+[costmap_tests-3] [  FAILED  ] TestNode.testInflation3 (209 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testDynParamsSet
+[costmap_tests-3] 1797244535.523968 [187] inflation_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244535.533293030] [test_costmap.test_costmap]: 
+[costmap_tests-3] 	test_costmap lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244535.533797670] [test_costmap.test_costmap]: Creating Costmap
+[costmap_tests-3] [INFO] [1797244535.534513424] [test_costmap.test_costmap]: Configuring
+[costmap_tests-3] [INFO] [1797244535.535992667] [test_costmap.test_costmap]: Using plugin "static_layer"
+[costmap_tests-3] [INFO] [1797244535.536529812] [test_costmap.test_costmap]: Subscribing to the map topic (/map) with transient local durability
+[costmap_tests-3] [INFO] [1797244535.536710274] [test_costmap.test_costmap]: Initialized plugin "static_layer"
+[costmap_tests-3] [INFO] [1797244535.536725037] [test_costmap.test_costmap]: Using plugin "obstacle_layer"
+[costmap_tests-3] [INFO] [1797244535.536894627] [test_costmap.test_costmap]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244535.536913884] [test_costmap.test_costmap]: Initialized plugin "obstacle_layer"
+[costmap_tests-3] [INFO] [1797244535.536919373] [test_costmap.test_costmap]: Using plugin "inflation_layer"
+[costmap_tests-3] [INFO] [1797244535.537153020] [test_costmap.test_costmap]: Initialized plugin "inflation_layer"
+[costmap_tests-3] [INFO] [1797244535.539608202] [test_costmap.test_costmap]: Activating
+[costmap_tests-3] [INFO] [1797244535.539638698] [test_costmap.test_costmap]: Checking transform
+[costmap_tests-3] [INFO] [1797244535.539697665] [test_costmap.test_costmap]: start
+[costmap_tests-3] [INFO] [1797244535.591165294] [test_costmap.test_costmap]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [INFO] [1797244535.591477917] [test_costmap.test_costmap]: Deactivating
+[costmap_tests-3] [INFO] [1797244535.739830867] [test_costmap.test_costmap]: Cleaning up
+[costmap_tests-3] [INFO] [1797244535.753192676] [test_costmap.test_costmap]: Shutting down
+[costmap_tests-3] [INFO] [1797244535.762332632] [test_costmap.test_costmap]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testDynParamsSet (416 ms)
+[costmap_tests-3] [----------] 10 tests from TestNode (9196 ms total)
+[costmap_tests-3] 
+[costmap_tests-3] [----------] Global test environment tear-down
+[costmap_tests-3] [==========] 10 tests from 1 test suite ran. (9196 ms total)
+[costmap_tests-3] [  PASSED  ] 8 tests.
+[costmap_tests-3] [  FAILED  ] 2 tests, listed below:
+[costmap_tests-3] [  FAILED  ] TestNode.testAdjacentToObstacleCanStillMove
+[costmap_tests-3] [  FAILED  ] TestNode.testInflation3
+[costmap_tests-3] 
+[costmap_tests-3]  2 FAILED TESTS
+[ERROR] [costmap_tests-3]: process has died [pid 82045, exit code 1, cmd '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration/inflation_tests_exec'].
+[INFO] [lifecycle_manager-2]: sending signal 'SIGINT' to process[lifecycle_manager-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-2] [INFO] [1797244535.938441640] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-2] [INFO] [1797244535.938510954] [lifecycle_manager]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager)
+[lifecycle_manager-2] [INFO] [1797244535.938544805] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mTerminating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244535.938685647] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1797244535.938767269] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1797244535.938822946] [map_server]: Deactivating
+[map_server-1] [INFO] [1797244535.938938709] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244536.114573659] [map_server]: Cleaning up
+[map_server-1] [INFO] [1797244536.114643565] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1797244536.115151417] [lifecycle_manager]: Destroying lifecycle_manager
+[map_server-1] [INFO] [1797244536.119667181] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244536.119883016] [map_server]: Destroying
+[INFO] [map_server-1]: process has finished cleanly [pid 82041]
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 82043]
+-- run_test.py: return code 1
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/inflation_tests.xml' with failed test
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/inflation_tests.xml'
+</system-out>
+	</testcase>
+	<testcase name="obstacle_tests" classname="obstacle_tests" time="2.58536" status="run">
+		<system-out>-- run_test.py: extra environment variables:
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration/obstacle_tests_exec
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/test_launch_files
+ - TEST_MAP=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/integration/costmap_tests_launch.py
+[INFO] [launch]: All log files can be found below /tmp/nav2-keepout-rollback.LUbFKB/ros-log/2026-12-14-10-35-36-445384-docker-desktop-82213
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [82214]
+[INFO] [lifecycle_manager-2]: process started with pid [82216]
+[INFO] [costmap_tests-3]: process started with pid [82218]
+[lifecycle_manager-2] 1797244536.479071 [187] lifecycle_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[costmap_tests-3] [==========] Running 5 tests from 1 test suite.
+[costmap_tests-3] [----------] Global test environment set-up.
+[costmap_tests-3] [----------] 5 tests from TestNode
+[costmap_tests-3] [ RUN      ] TestNode.testRepeatedResets
+[costmap_tests-3] 1797244536.483147 [187] obstacle_t: selected interface "lo" is not multicast-capable: disabling multicast
+[lifecycle_manager-2] [INFO] [1797244536.483879417] [lifecycle_manager]: Creating
+[lifecycle_manager-2] [INFO] [1797244536.484906905] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating and initializing lifecycle service clients[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] 1797244536.485580 [187] map_server: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244536.490114793] [obstacle_test_node]: 
+[costmap_tests-3] 	obstacle_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244536.490503358] [obstacle_test_node]: Subscribing to the map topic (map) with transient local durability
+[costmap_tests-3] [INFO] [1797244536.491311368] [obstacle_test_node]: Destroying
+[lifecycle_manager-2] [INFO] [1797244536.492136397] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mStarting managed nodes bringup...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244536.492180059] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mConfiguring map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244536.492353903] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1797244536.492415738] [map_server]: Creating
+[map_server-1] [INFO] [1797244536.510351289] [map_server]: Configuring
+[map_server-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 0
+[map_server-1] [DEBUG] [map_io]: origin[1]: 0
+[map_server-1] [DEBUG] [map_io]: origin[2]: 0
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.pgm
+[map_server-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.pgm: 10 X 10 map @ 1 m/cell
+[lifecycle_manager-2] [INFO] [1797244536.512627942] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mActivating map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244536.512724799] [map_server]: Activating
+[map_server-1] [INFO] [1797244536.513525382] [map_server]: Created bond on independent executor (/bond)
+[lifecycle_manager-2] [INFO] [1797244536.614334804] [lifecycle_manager]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1797244536.614380975] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mManaged nodes are active[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244536.614387965] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[costmap_tests-3] [       OK ] TestNode.testRepeatedResets (311 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testRaytracing
+[costmap_tests-3] 1797244536.794434 [187] obstacle_t: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244536.798094365] [obstacle_test_node]: 
+[costmap_tests-3] 	obstacle_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244536.798281913] [obstacle_test_node]: Subscribing to the map topic (map) with transient local durability
+[costmap_tests-3] [INFO] [1797244536.798630714] [obstacle_test_node]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244536.798822316] [obstacle_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testRaytracing (308 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testDynParamsSetObstacle
+[costmap_tests-3] 1797244537.103149 [187] obstacle_t: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244537.107719063] [obstacle_test_node]: 
+[costmap_tests-3] 	obstacle_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244537.110823700] [test_costmap.test_costmap]: 
+[costmap_tests-3] 	test_costmap lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244537.111221333] [test_costmap.test_costmap]: Creating Costmap
+[costmap_tests-3] [INFO] [1797244537.112020550] [test_costmap.test_costmap]: Configuring
+[costmap_tests-3] [INFO] [1797244537.113156765] [test_costmap.test_costmap]: Using plugin "obstacle_layer"
+[costmap_tests-3] [INFO] [1797244537.113603865] [test_costmap.test_costmap]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244537.113639377] [test_costmap.test_costmap]: Initialized plugin "obstacle_layer"
+[costmap_tests-3] [INFO] [1797244537.116038626] [test_costmap.test_costmap]: Activating
+[costmap_tests-3] [INFO] [1797244537.116073151] [test_costmap.test_costmap]: Checking transform
+[costmap_tests-3] [INFO] [1797244537.116169664] [test_costmap.test_costmap]: start
+[costmap_tests-3] [INFO] [1797244537.367629471] [test_costmap.test_costmap]: Deactivating
+[costmap_tests-3] [INFO] [1797244537.516323028] [test_costmap.test_costmap]: Cleaning up
+[costmap_tests-3] [INFO] [1797244537.533429794] [test_costmap.test_costmap]: Shutting down
+[costmap_tests-3] [INFO] [1797244537.541854955] [test_costmap.test_costmap]: Destroying
+[costmap_tests-3] [INFO] [1797244537.566802573] [obstacle_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testDynParamsSetObstacle (611 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testDynParamsSetVoxel
+[costmap_tests-3] 1797244537.713950 [187] obstacle_t: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244537.718932313] [obstacle_test_node]: 
+[costmap_tests-3] 	obstacle_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244537.721868740] [test_costmap.test_costmap]: 
+[costmap_tests-3] 	test_costmap lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244537.722181185] [test_costmap.test_costmap]: Creating Costmap
+[costmap_tests-3] [INFO] [1797244537.722605865] [test_costmap.test_costmap]: Configuring
+[costmap_tests-3] [INFO] [1797244537.723524003] [test_costmap.test_costmap]: Using plugin "voxel_layer"
+[costmap_tests-3] [INFO] [1797244537.723903785] [test_costmap.test_costmap]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244537.724510654] [test_costmap.test_costmap]: Initialized plugin "voxel_layer"
+[costmap_tests-3] [INFO] [1797244537.725943664] [test_costmap.test_costmap]: Activating
+[costmap_tests-3] [INFO] [1797244537.725971568] [test_costmap.test_costmap]: Checking transform
+[costmap_tests-3] [INFO] [1797244537.726024317] [test_costmap.test_costmap]: start
+[costmap_tests-3] [WARN] [1797244537.777519057] [test_costmap.test_costmap]: publish voxel map is not a dynamic parameter cannot be changed while running. Rejecting parameter update.
+[costmap_tests-3] [INFO] [1797244537.777724605] [test_costmap.test_costmap]: Deactivating
+[costmap_tests-3] [INFO] [1797244537.926161747] [test_costmap.test_costmap]: Cleaning up
+[costmap_tests-3] [INFO] [1797244537.941193428] [test_costmap.test_costmap]: Shutting down
+[costmap_tests-3] [INFO] [1797244537.951351734] [test_costmap.test_costmap]: Destroying
+[costmap_tests-3] [INFO] [1797244537.973862857] [obstacle_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testDynParamsSetVoxel (410 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testDynParamsSetStatic
+[costmap_tests-3] 1797244538.124624 [187] obstacle_t: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244538.128752638] [obstacle_test_node]: 
+[costmap_tests-3] 	obstacle_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244538.131070626] [test_costmap.test_costmap]: 
+[costmap_tests-3] 	test_costmap lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244538.131314965] [test_costmap.test_costmap]: Creating Costmap
+[costmap_tests-3] [INFO] [1797244538.132083761] [test_costmap.test_costmap]: Configuring
+[costmap_tests-3] [INFO] [1797244538.132916164] [test_costmap.test_costmap]: Using plugin "static_layer"
+[costmap_tests-3] [INFO] [1797244538.133208324] [test_costmap.test_costmap]: Subscribing to the map topic (/map) with transient local durability
+[costmap_tests-3] [INFO] [1797244538.133356662] [test_costmap.test_costmap]: Initialized plugin "static_layer"
+[costmap_tests-3] [INFO] [1797244538.133370251] [test_costmap.test_costmap]: Using plugin "obstacle_layer"
+[costmap_tests-3] [INFO] [1797244538.133639165] [test_costmap.test_costmap]: Subscribed to Topics: 
+[costmap_tests-3] [INFO] [1797244538.133672285] [test_costmap.test_costmap]: Initialized plugin "obstacle_layer"
+[costmap_tests-3] [INFO] [1797244538.133681282] [test_costmap.test_costmap]: Using plugin "inflation_layer"
+[costmap_tests-3] [INFO] [1797244538.134009852] [test_costmap.test_costmap]: Initialized plugin "inflation_layer"
+[costmap_tests-3] [INFO] [1797244538.135496769] [test_costmap.test_costmap]: Activating
+[costmap_tests-3] [INFO] [1797244538.135521342] [test_costmap.test_costmap]: Checking transform
+[costmap_tests-3] [INFO] [1797244538.135559067] [test_costmap.test_costmap]: start
+[costmap_tests-3] [INFO] [1797244538.186913601] [test_costmap.test_costmap]: StaticLayer: Resizing costmap to 10 X 10 at 1.000000 m/pix
+[costmap_tests-3] [WARN] [1797244538.186997223] [test_costmap.test_costmap]: static_layer.map_subscribe_transient_local is not a dynamic parameter cannot be changed while running. Rejecting parameter update.
+[costmap_tests-3] [WARN] [1797244538.187003141] [test_costmap.test_costmap]: static_layer.map_topic is not a dynamic parameter cannot be changed while running. Rejecting parameter update.
+[costmap_tests-3] [WARN] [1797244538.187007063] [test_costmap.test_costmap]: static_layer.subscribe_to_updates is not a dynamic parameter cannot be changed while running. Rejecting parameter update.
+[costmap_tests-3] [INFO] [1797244538.187143599] [test_costmap.test_costmap]: Deactivating
+[costmap_tests-3] [INFO] [1797244538.335695999] [test_costmap.test_costmap]: Cleaning up
+[costmap_tests-3] [INFO] [1797244538.351927187] [test_costmap.test_costmap]: Shutting down
+[costmap_tests-3] [INFO] [1797244538.362296911] [test_costmap.test_costmap]: Destroying
+[costmap_tests-3] [INFO] [1797244538.382022187] [obstacle_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testDynParamsSetStatic (410 ms)
+[costmap_tests-3] [----------] 5 tests from TestNode (2051 ms total)
+[costmap_tests-3] 
+[costmap_tests-3] [----------] Global test environment tear-down
+[costmap_tests-3] [==========] 5 tests from 1 test suite ran. (2051 ms total)
+[costmap_tests-3] [  PASSED  ] 5 tests.
+[INFO] [costmap_tests-3]: process has finished cleanly [pid 82218]
+[INFO] [lifecycle_manager-2]: sending signal 'SIGINT' to process[lifecycle_manager-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-2] [INFO] [1797244538.535641440] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-2] [INFO] [1797244538.535712162] [lifecycle_manager]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager)
+[lifecycle_manager-2] [INFO] [1797244538.535748324] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mTerminating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244538.535996582] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1797244538.536073706] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1797244538.536145902] [map_server]: Deactivating
+[map_server-1] [INFO] [1797244538.536305909] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1797244538.697103337] [lifecycle_manager]: Destroying lifecycle_manager
+[map_server-1] [INFO] [1797244538.697135556] [map_server]: Cleaning up
+[map_server-1] [INFO] [1797244538.697174643] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244538.701590965] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244538.702647879] [map_server]: Destroying
+[INFO] [map_server-1]: process has finished cleanly [pid 82214]
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 82216]
+-- run_test.py: return code 0
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/obstacle_tests.xml' with successful test
+</system-out>
+	</testcase>
+	<testcase name="range_tests" classname="range_tests" time="1.40851" status="run">
+		<system-out>-- run_test.py: extra environment variables:
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration/range_tests_exec
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/test_launch_files
+ - TEST_MAP=/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/integration':
+ - /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/integration/costmap_tests_launch.py
+[INFO] [launch]: All log files can be found below /tmp/nav2-keepout-rollback.LUbFKB/ros-log/2026-12-14-10-35-39-044812-docker-desktop-82322
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [82330]
+[INFO] [lifecycle_manager-2]: process started with pid [82332]
+[INFO] [costmap_tests-3]: process started with pid [82334]
+[lifecycle_manager-2] 1797244539.077110 [187] lifecycle_: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[costmap_tests-3] [==========] Running 3 tests from 1 test suite.
+[costmap_tests-3] [----------] Global test environment set-up.
+[costmap_tests-3] [----------] 3 tests from TestNode
+[costmap_tests-3] [ RUN      ] TestNode.testClearingAtMaxRange
+[costmap_tests-3] 1797244539.079357 [187] range_test: selected interface "lo" is not multicast-capable: disabling multicast
+[map_server-1] 1797244539.081949 [187] map_server: selected interface "lo" is not multicast-capable: disabling multicast
+[lifecycle_manager-2] [INFO] [1797244539.083010979] [lifecycle_manager]: Creating
+[lifecycle_manager-2] [INFO] [1797244539.085131144] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating and initializing lifecycle service clients[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[costmap_tests-3] [INFO] [1797244539.086319223] [range_test_node]: 
+[costmap_tests-3] 	range_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244539.086892738] [range_test_node]: range: ALL as input_sensor_type given
+[costmap_tests-3] [INFO] [1797244539.087526667] [range_test_node]: RangeSensorLayer: subscribed to topic /range/topic
+[costmap_tests-3] [INFO] [1797244539.087958327] [range_test_node]: Destroying
+[lifecycle_manager-2] [INFO] [1797244539.089449248] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mStarting managed nodes bringup...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244539.089544835] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mConfiguring map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244539.089623909] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1797244539.089682771] [map_server]: Creating
+[map_server-1] [INFO] [1797244539.107770921] [map_server]: Configuring
+[map_server-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 0
+[map_server-1] [DEBUG] [map_io]: origin[1]: 0
+[map_server-1] [DEBUG] [map_io]: origin[2]: 0
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.pgm
+[map_server-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/test/map/TenByTen.pgm: 10 X 10 map @ 1 m/cell
+[lifecycle_manager-2] [INFO] [1797244539.109926274] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mActivating map_server[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244539.110036355] [map_server]: Activating
+[map_server-1] [INFO] [1797244539.110927009] [map_server]: Created bond on independent executor (/bond)
+[lifecycle_manager-2] [INFO] [1797244539.222021610] [lifecycle_manager]: Server map_server connected with bond.
+[lifecycle_manager-2] [INFO] [1797244539.222080403] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mManaged nodes are active[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[lifecycle_manager-2] [INFO] [1797244539.222091090] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mCreating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[costmap_tests-3] [       OK ] TestNode.testClearingAtMaxRange (313 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testProbabalisticModelForward
+[costmap_tests-3] 1797244539.392435 [187] range_test: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244539.396122788] [range_test_node]: 
+[costmap_tests-3] 	range_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244539.396476990] [range_test_node]: range: ALL as input_sensor_type given
+[costmap_tests-3] [INFO] [1797244539.396680849] [range_test_node]: RangeSensorLayer: subscribed to topic /range/topic
+[costmap_tests-3] [INFO] [1797244539.398119536] [range_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testProbabalisticModelForward (309 ms)
+[costmap_tests-3] [ RUN      ] TestNode.testProbabalisticModelDownward
+[costmap_tests-3] 1797244539.701705 [187] range_test: selected interface "lo" is not multicast-capable: disabling multicast
+[costmap_tests-3] [INFO] [1797244539.705919775] [range_test_node]: 
+[costmap_tests-3] 	range_test_node lifecycle node launched. 
+[costmap_tests-3] 	Waiting on external lifecycle transitions to activate
+[costmap_tests-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[costmap_tests-3] [INFO] [1797244539.706472246] [range_test_node]: range: ALL as input_sensor_type given
+[costmap_tests-3] [INFO] [1797244539.706609409] [range_test_node]: RangeSensorLayer: subscribed to topic /range/topic
+[costmap_tests-3] [INFO] [1797244539.706773831] [range_test_node]: Destroying
+[costmap_tests-3] [       OK ] TestNode.testProbabalisticModelDownward (308 ms)
+[costmap_tests-3] [----------] 3 tests from TestNode (930 ms total)
+[costmap_tests-3] 
+[costmap_tests-3] [----------] Global test environment tear-down
+[costmap_tests-3] [==========] 3 tests from 1 test suite ran. (930 ms total)
+[costmap_tests-3] [  PASSED  ] 3 tests.
+[INFO] [costmap_tests-3]: process has finished cleanly [pid 82334]
+[INFO] [lifecycle_manager-2]: sending signal 'SIGINT' to process[lifecycle_manager-2]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[lifecycle_manager-2] [INFO] [1797244540.011456885] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-2] [INFO] [1797244540.011547484] [lifecycle_manager]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager)
+[lifecycle_manager-2] [INFO] [1797244540.011588405] [lifecycle_manager]: [NON-XML-CHAR-0x1B][34m[NON-XML-CHAR-0x1B][1mTerminating bond timer...[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][0m
+[map_server-1] [INFO] [1797244540.011920002] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1797244540.012043656] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1797244540.012107445] [map_server]: Deactivating
+[map_server-1] [INFO] [1797244540.012289277] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-2] [INFO] [1797244540.014065823] [lifecycle_manager]: Destroying lifecycle_manager
+[map_server-1] [INFO] [1797244540.103036434] [map_server]: Cleaning up
+[map_server-1] [INFO] [1797244540.103110175] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244540.107563537] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244540.107726957] [map_server]: Destroying
+[INFO] [lifecycle_manager-2]: process has finished cleanly [pid 82332]
+[INFO] [map_server-1]: process has finished cleanly [pid 82330]
+-- run_test.py: return code 0
+-- run_test.py: generate result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/range_tests.xml' with successful test
+</system-out>
+	</testcase>
+	<testcase name="costmap_bresenham_2d" classname="costmap_bresenham_2d" time="0.0618022" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/regression':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/regression/costmap_bresenham_2d --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_bresenham_2d.gtest.xml
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from costmap_2d
+[ RUN      ] costmap_2d.bresenham2DBoundariesCheck
+[       OK ] costmap_2d.bresenham2DBoundariesCheck (0 ms)
+[ RUN      ] costmap_2d.bresenham2DSamePoint
+[       OK ] costmap_2d.bresenham2DSamePoint (0 ms)
+[----------] 2 tests from costmap_2d (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (1 ms total)
+[  PASSED  ] 2 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_bresenham_2d.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/costmap_bresenham_2d.gtest.xml'
+</system-out>
+	</testcase>
+	<testcase name="plugin_api_order" classname="plugin_api_order" time="0.465652" status="run">
+		<system-out>-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/regression':
+ - /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test/regression/plugin_api_order --gtest_output=xml:/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/plugin_api_order.gtest.xml
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CostmapPluginsTester
+[ RUN      ] CostmapPluginsTester.checkPluginAPIOrder
+1797244540.378665 [187] plugin_api: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244540.382972797] [costmap_ros.costmap_ros]: 
+	costmap_ros lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797244540.383276852] [costmap_ros.costmap_ros]: Creating Costmap
+[INFO] [1797244540.383422569] [costmap_ros.costmap_ros]: Configuring
+[INFO] [1797244540.384426761] [costmap_ros.costmap_ros]: Using plugin "order_layer"
+[INFO] [1797244540.384725050] [costmap_ros.costmap_ros]: Initialized plugin "order_layer"
+[INFO] [1797244540.386753120] [costmap_ros.costmap_ros]: Activating
+[INFO] [1797244540.386788896] [costmap_ros.costmap_ros]: Checking transform
+[INFO] [1797244540.386893767] [costmap_ros.costmap_ros]: start
+[INFO] [1797244540.637060149] [costmap_ros.costmap_ros]: Deactivating
+[INFO] [1797244540.787055930] [costmap_ros.costmap_ros]: Cleaning up
+[INFO] [1797244540.789558303] [costmap_ros.costmap_ros]: Shutting down
+[INFO] [1797244540.789700658] [costmap_ros.costmap_ros]: Destroying
+[       OK ] CostmapPluginsTester.checkPluginAPIOrder (415 ms)
+[----------] 1 test from CostmapPluginsTester (415 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (415 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/plugin_api_order.gtest.xml'
+-- run_test.py: verify result file '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_costmap_2d/test_results/nav2_costmap_2d/plugin_api_order.gtest.xml'
+</system-out>
+	</testcase>
+</testsuite>

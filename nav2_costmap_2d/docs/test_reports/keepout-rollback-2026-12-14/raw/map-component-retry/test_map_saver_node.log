@@ -1,0 +1,94 @@
+Working directory: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component
+Command: timeout 60s /usr/bin/python3 -u /opt/ros/humble/share/ament_cmake_test/cmake/run_test.py /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/docs/test_reports/keepout-rollback-2026-12-14/raw/map-component-retry/test_map_saver_node.xml --package-name nav2_map_server --generate-result-on-success --env TEST_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/test_launch_files TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component/test_map_saver_node --command /usr/bin/python3 /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_saver_launch.py
+-- run_test.py: extra environment variables:
+ - TEST_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component/test_map_saver_node
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/test_launch_files
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component':
+ - /usr/bin/python3 /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_saver_launch.py
+[INFO] [launch]: All log files can be found below /tmp/nav2-keepout-rollback.LUbFKB/ros-log-components/2026-12-14-10-37-07-683660-docker-desktop-84691
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_saver_server-1]: process started with pid [84692]
+[INFO] [test_map_saver_publisher-2]: process started with pid [84694]
+[INFO] [test_map_saver_node-3]: process started with pid [84696]
+[test_map_saver_publisher-2] 1797244627.764066 [190] test_map_s: selected interface "lo" is not multicast-capable: disabling multicast
+[map_saver_server-1] 1797244627.766186 [190] map_saver_: selected interface "lo" is not multicast-capable: disabling multicast
+[test_map_saver_node-3] 1797244627.766471 [190] test_map_s: selected interface "lo" is not multicast-capable: disabling multicast
+[test_map_saver_node-3] [INFO] [1797244627.774512598] [map_client_test]: Creating Test Node
+[map_saver_server-1] [INFO] [1797244627.774780780] [map_saver]: 
+[map_saver_server-1] 	map_saver lifecycle node launched. 
+[map_saver_server-1] 	Waiting on external lifecycle transitions to activate
+[map_saver_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_saver_server-1] [INFO] [1797244627.775026257] [map_saver]: Creating
+[map_saver_server-1] [INFO] [1797244636.090068094] [map_saver]: Configuring
+[map_saver_server-1] [INFO] [1797244636.091435383] [map_saver]: Activating
+[map_saver_server-1] [INFO] [1797244636.091464926] [map_saver]: Creating bond (map_saver) to lifecycle manager.
+[test_map_saver_node-3] [INFO] [1797244636.092043961] [map_client_test]: Testing SaveMap service
+[test_map_saver_node-3] [INFO] [1797244636.092999023] [map_client_test]: Waiting for save_map service
+[map_saver_server-1] [INFO] [1797244636.093581405] [map_saver]: Saving map from 'map' topic to '/tmp/testmap' file
+[map_saver_server-1] [INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[map_saver_server-1] [INFO] [map_io]: Writing map occupancy data to /tmp/testmap.png
+[map_saver_server-1] [INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[map_saver_server-1] [INFO] [map_io]: Map saved
+[map_saver_server-1] [INFO] [1797244636.122273847] [map_saver]: Map saved successfully
+[test_map_saver_node-3] [INFO] [1797244636.126795491] [map_client_test]: Testing SaveMap service
+[test_map_saver_node-3] [INFO] [1797244636.127011856] [map_client_test]: Waiting for save_map service
+[map_saver_server-1] [WARN] [1797244636.127484210] [map_saver]: Map mode parameter not recognized: '', using default value (trinary)
+[map_saver_server-1] [INFO] [1797244636.127538834] [map_saver]: Saving map from '' topic to '/tmp/testmap' file
+[map_saver_server-1] [WARN] [1797244636.127545858] [map_saver]: Map topic unspecified. Map messages will be read from 'map' topic
+[map_saver_server-1] [WARN] [1797244636.127549898] [map_saver]: Free threshold unspecified. Setting it to default value: 0.196000
+[map_saver_server-1] [WARN] [1797244636.127555603] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[map_saver_server-1] [WARN] [map_io]: Image format unspecified. Setting it to: pgm
+[map_saver_server-1] [INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[map_saver_server-1] [INFO] [map_io]: Writing map occupancy data to /tmp/testmap.pgm
+[map_saver_server-1] [INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[map_saver_server-1] [INFO] [map_io]: Map saved
+[map_saver_server-1] [INFO] [1797244636.142054332] [map_saver]: Map saved successfully
+[test_map_saver_node-3] [INFO] [1797244636.146868022] [map_client_test]: Testing SaveMap service
+[test_map_saver_node-3] [INFO] [1797244636.147083520] [map_client_test]: Waiting for save_map service
+[map_saver_server-1] [INFO] [1797244636.160101215] [map_saver]: Saving map from 'invalid_map' topic to '/tmp/testmap' file
+[map_saver_server-1] [ERROR] [1797244641.160524773] [map_saver]: Failed to spin map subscription
+[map_saver_server-1] [INFO] [1797244641.161131350] [map_saver]: Saving map from 'map' topic to '/tmp/testmap' file
+[map_saver_server-1] [WARN] [map_io]: Requested image format 'invalid_format' is not one of the recommended formats: 'bmp', 'pgm', 'png'
+[map_saver_server-1] [WARN] [map_io]: Format 'invalid_format' is not usable. Using 'png' instead:
+[map_saver_server-1] Magick: Coder not found (invalid_format) reported by Magick++/lib/Exception.cpp:435 (throwExceptionExplicit)
+[map_saver_server-1] [INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[map_saver_server-1] [INFO] [map_io]: Writing map occupancy data to /tmp/testmap.png
+[map_saver_server-1] [INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[map_saver_server-1] [INFO] [map_io]: Map saved
+[map_saver_server-1] [INFO] [1797244641.174545061] [map_saver]: Map saved successfully
+[map_saver_server-1] [WARN] [1797244641.178796185] [map_saver]: Map mode parameter not recognized: 'invalid_mode', using default value (trinary)
+[map_saver_server-1] [INFO] [1797244641.178840983] [map_saver]: Saving map from 'map' topic to '/tmp/testmap' file
+[map_saver_server-1] [INFO] [map_io]: Received a 10 X 10 map @ 0.1 m/pix
+[map_saver_server-1] [INFO] [map_io]: Writing map occupancy data to /tmp/testmap.png
+[map_saver_server-1] [INFO] [map_io]: Writing map metadata to /tmp/testmap.yaml
+[map_saver_server-1] [INFO] [map_io]: Map saved
+[map_saver_server-1] [INFO] [1797244641.198292972] [map_saver]: Map saved successfully
+[map_saver_server-1] [INFO] [1797244641.205648312] [map_saver]: Saving map from 'map' topic to '/tmp/testmap' file
+[map_saver_server-1] [ERROR] [map_io]: Threshold_occupied must be 1.0 or less
+[map_saver_server-1] [ERROR] [1797244641.216443463] [map_saver]: Failed to save the map
+[map_saver_server-1] [ERROR] [map_io]: Failed to write map for reason: Incorrect thresholds
+[map_saver_server-1] [INFO] [1797244641.216721874] [map_saver]: Saving map from 'map' topic to '/tmp/testmap' file
+[map_saver_server-1] [ERROR] [map_io]: Free threshold must be 0.0 or greater
+[map_saver_server-1] [ERROR] [1797244641.227508964] [map_saver]: Failed to save the map
+[map_saver_server-1] [ERROR] [map_io]: Failed to write map for reason: Incorrect thresholds
+[map_saver_server-1] [INFO] [1797244641.227751532] [map_saver]: Saving map from 'map' topic to '/tmp/testmap' file
+[map_saver_server-1] [ERROR] [map_io]: Threshold_free must be smaller than threshold_occupied
+[map_saver_server-1] [ERROR] [1797244641.238399800] [map_saver]: Failed to save the map
+[map_saver_server-1] [ERROR] [map_io]: Failed to write map for reason: Incorrect thresholds
+[map_saver_server-1] [INFO] [1797244641.361542372] [map_saver]: Deactivating
+[map_saver_server-1] [INFO] [1797244641.361620556] [map_saver]: Destroying bond (map_saver) to lifecycle manager.
+[map_saver_server-1] [INFO] [1797244641.364034436] [map_saver]: Cleaning up
+[INFO] [test_map_saver_node-3]: process has finished cleanly [pid 84696]
+[INFO] [test_map_saver_publisher-2]: sending signal 'SIGINT' to process[test_map_saver_publisher-2]
+[INFO] [map_saver_server-1]: sending signal 'SIGINT' to process[map_saver_server-1]
+[test_map_saver_publisher-2] [INFO] [1797244641.770787104] [rclcpp]: signal_handler(signum=2)
+[map_saver_server-1] [INFO] [1797244641.771126244] [rclcpp]: signal_handler(signum=2)
+[map_saver_server-1] [INFO] [1797244641.771274915] [map_saver]: Running Nav2 LifecycleNode rcl preshutdown (map_saver)
+[map_saver_server-1] [INFO] [1797244641.771321561] [map_saver]: Destroying bond (map_saver) to lifecycle manager.
+[map_saver_server-1] [INFO] [1797244641.771699092] [map_saver]: Destroying
+[INFO] [map_saver_server-1]: process has finished cleanly [pid 84692]
+[INFO] [test_map_saver_publisher-2]: process has finished cleanly [pid 84694]
+-- run_test.py: return code 0
+-- run_test.py: generate result file '/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/docs/test_reports/keepout-rollback-2026-12-14/raw/map-component-retry/test_map_saver_node.xml' with successful test
+Exit code: 0

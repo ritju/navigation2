@@ -1,0 +1,427 @@
+{"time": 1797303149.3786516, "name": "lifecycle_manager_localization", "level": 20, "message": "\u001b[34m\u001b[1mActivating map_server\u001b[0m\u001b[0m"}
+{"time": 1797303149.3790505, "name": "map_server", "level": 20, "message": "Activating"}
+{"time": 1797303149.3792627, "name": "map_server", "level": 20, "message": "Created bond on independent executor (/bond)"}
+{"time": 1797303149.476248, "name": "lifecycle_manager_localization", "level": 20, "message": "Server map_server connected with bond."}
+{"time": 1797303149.4849424, "name": "lifecycle_manager_localization", "level": 20, "message": "\u001b[34m\u001b[1mCreating bond timer...\u001b[0m\u001b[0m"}
+{"time": 1797303149.550551, "name": "local_costmap.local_costmap", "level": 20, "message": "StaticLayer: Resizing static layer to 981 X 920 at 0.050000 m/pix"}
+{"time": 1797303156.007231, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating controller_server\u001b[0m\u001b[0m"}
+{"time": 1797303156.0130641, "name": "controller_server", "level": 20, "message": "Activating"}
+{"time": 1797303156.0165062, "name": "local_costmap.local_costmap", "level": 20, "message": "Activating"}
+{"time": 1797303156.220439, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303156.2663047, "name": "controller_server", "level": 20, "message": "Creating bond (controller_server) to lifecycle manager."}
+{"time": 1797303156.3711386, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server controller_server connected with bond."}
+{"time": 1797303156.3716211, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating smoother_server\u001b[0m\u001b[0m"}
+{"time": 1797303156.3725479, "name": "smoother_server", "level": 20, "message": "Activating"}
+{"time": 1797303156.3733811, "name": "smoother_server", "level": 20, "message": "Creating bond (smoother_server) to lifecycle manager."}
+{"time": 1797303156.4898996, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server smoother_server connected with bond."}
+{"time": 1797303156.4906225, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating planner_server\u001b[0m\u001b[0m"}
+{"time": 1797303156.6115425, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 0.60s, it should be updated every 0.50s."}
+{"time": 1797303156.6120234, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 0.60s, it should be updated every 0.50s."}
+{"time": 1797303156.7448845, "name": "planner_server", "level": 20, "message": "Creating bond (planner_server) to lifecycle manager."}
+{"time": 1797303156.8126543, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 0.80s, it should be updated every 0.50s."}
+{"time": 1797303156.8130639, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 0.80s, it should be updated every 0.50s."}
+{"time": 1797303156.8486547, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server planner_server connected with bond."}
+{"time": 1797303156.8489375, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating behavior_server\u001b[0m\u001b[0m"}
+{"time": 1797303156.8491895, "name": "behavior_server", "level": 20, "message": "Activating"}
+{"time": 1797303156.8494198, "name": "behavior_server", "level": 20, "message": "Activating spin"}
+{"time": 1797303156.8497562, "name": "behavior_server", "level": 20, "message": "Activating backup"}
+{"time": 1797303156.8501122, "name": "behavior_server", "level": 20, "message": "Activating drive_on_heading"}
+{"time": 1797303156.850475, "name": "behavior_server", "level": 20, "message": "Activating assisted_teleop"}
+{"time": 1797303156.8507905, "name": "behavior_server", "level": 20, "message": "Activating wait"}
+{"time": 1797303156.851121, "name": "behavior_server", "level": 20, "message": "Creating bond (behavior_server) to lifecycle manager."}
+{"time": 1797303156.9522705, "name": "lifecycle_manager_navigation", "level": 20, "message": "Server behavior_server connected with bond."}
+{"time": 1797303156.9528515, "name": "lifecycle_manager_navigation", "level": 20, "message": "\u001b[34m\u001b[1mActivating bt_navigator\u001b[0m\u001b[0m"}
+{"time": 1797303156.955813, "name": "bt_navigator", "level": 20, "message": "Activating"}
+{"time": 1797303157.016643, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.00s, it should be updated every 0.50s."}
+{"time": 1797303157.0173607, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.00s, it should be updated every 0.50s."}
+{"time": 1797303157.2115076, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.20s, it should be updated every 0.50s."}
+{"time": 1797303157.2125132, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.20s, it should be updated every 0.50s."}
+{"time": 1797303157.4198031, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.40s, it should be updated every 0.50s."}
+{"time": 1797303157.4210677, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.40s, it should be updated every 0.50s."}
+{"time": 1797303157.612159, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.60s, it should be updated every 0.50s."}
+{"time": 1797303157.6129248, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.60s, it should be updated every 0.50s."}
+{"time": 1797303157.8106718, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.80s, it should be updated every 0.50s."}
+{"time": 1797303157.8114731, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 1.80s, it should be updated every 0.50s."}
+{"time": 1797303157.963997, "name": "bt_navigator_navigate_through_poses_rclcpp_node", "level": 40, "message": "\"path_check\" action server not available after waiting for 1 s"}
+{"time": 1797303157.9915957, "name": "bt_navigator", "level": 40, "message": "Exception when loading BT: Action server path_check not available"}
+{"time": 1797303157.992388, "name": "bt_navigator", "level": 40, "message": "Error loading XML file: /workspaces/capella_coverage_server/install/share/teb_local_planner/behavior_trees/navigate_through_poses_compatible.xml"}
+{"time": 1797303157.9950907, "name": "lifecycle_manager_navigation", "level": 40, "message": "Failed to change state for node: bt_navigator"}
+{"time": 1797303157.9966254, "name": "lifecycle_manager_navigation", "level": 40, "message": "Failed to bring up all requested nodes. Aborting bringup."}
+{"time": 1797303158.014117, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.00s, it should be updated every 0.50s."}
+{"time": 1797303158.018756, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.00s, it should be updated every 0.50s."}
+{"time": 1797303158.2105887, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.20s, it should be updated every 0.50s."}
+{"time": 1797303158.2114627, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.20s, it should be updated every 0.50s."}
+{"time": 1797303158.4169526, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.40s, it should be updated every 0.50s."}
+{"time": 1797303158.4175434, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.40s, it should be updated every 0.50s."}
+{"time": 1797303158.4178565, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303158.6108973, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.60s, it should be updated every 0.50s."}
+{"time": 1797303158.6122434, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.60s, it should be updated every 0.50s."}
+{"time": 1797303158.8119292, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.80s, it should be updated every 0.50s."}
+{"time": 1797303158.8123968, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 2.80s, it should be updated every 0.50s."}
+{"time": 1797303159.01369, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.00s, it should be updated every 0.50s."}
+{"time": 1797303159.0142784, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.00s, it should be updated every 0.50s."}
+{"time": 1797303159.2110963, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.20s, it should be updated every 0.50s."}
+{"time": 1797303159.2126293, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.20s, it should be updated every 0.50s."}
+{"time": 1797303159.4143186, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.40s, it should be updated every 0.50s."}
+{"time": 1797303159.4149132, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.40s, it should be updated every 0.50s."}
+{"time": 1797303159.612763, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.60s, it should be updated every 0.50s."}
+{"time": 1797303159.6133518, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.60s, it should be updated every 0.50s."}
+{"time": 1797303159.8116784, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.80s, it should be updated every 0.50s."}
+{"time": 1797303159.8125284, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 3.80s, it should be updated every 0.50s."}
+{"time": 1797303160.0185645, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.00s, it should be updated every 0.50s."}
+{"time": 1797303160.0264528, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.00s, it should be updated every 0.50s."}
+{"time": 1797303160.2176933, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.20s, it should be updated every 0.50s."}
+{"time": 1797303160.2225218, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.20s, it should be updated every 0.50s."}
+{"time": 1797303160.4105654, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.40s, it should be updated every 0.50s."}
+{"time": 1797303160.4109027, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.40s, it should be updated every 0.50s."}
+{"time": 1797303160.6144373, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.60s, it should be updated every 0.50s."}
+{"time": 1797303160.614842, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.60s, it should be updated every 0.50s."}
+{"time": 1797303160.615135, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303160.8128178, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.80s, it should be updated every 0.50s."}
+{"time": 1797303160.813356, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 4.80s, it should be updated every 0.50s."}
+{"time": 1797303161.0119, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.00s, it should be updated every 0.50s."}
+{"time": 1797303161.014652, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.00s, it should be updated every 0.50s."}
+{"time": 1797303161.2118416, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.20s, it should be updated every 0.50s."}
+{"time": 1797303161.2124398, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.20s, it should be updated every 0.50s."}
+{"time": 1797303161.424366, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.40s, it should be updated every 0.50s."}
+{"time": 1797303161.4252324, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.40s, it should be updated every 0.50s."}
+{"time": 1797303161.6113358, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.60s, it should be updated every 0.50s."}
+{"time": 1797303161.618335, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.60s, it should be updated every 0.50s."}
+{"time": 1797303161.826695, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.80s, it should be updated every 0.50s."}
+{"time": 1797303161.828103, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 5.80s, it should be updated every 0.50s."}
+{"time": 1797303162.0105474, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.00s, it should be updated every 0.50s."}
+{"time": 1797303162.0142953, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.00s, it should be updated every 0.50s."}
+{"time": 1797303162.2215202, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.21s, it should be updated every 0.50s."}
+{"time": 1797303162.2225523, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.21s, it should be updated every 0.50s."}
+{"time": 1797303162.411059, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.40s, it should be updated every 0.50s."}
+{"time": 1797303162.421273, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.40s, it should be updated every 0.50s."}
+{"time": 1797303162.6116536, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.60s, it should be updated every 0.50s."}
+{"time": 1797303162.6125028, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.60s, it should be updated every 0.50s."}
+{"time": 1797303162.6129339, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303162.8107638, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.80s, it should be updated every 0.50s."}
+{"time": 1797303162.811299, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 6.80s, it should be updated every 0.50s."}
+{"time": 1797303163.0127761, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.00s, it should be updated every 0.50s."}
+{"time": 1797303163.0131743, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.00s, it should be updated every 0.50s."}
+{"time": 1797303163.2108939, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.20s, it should be updated every 0.50s."}
+{"time": 1797303163.2128649, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.20s, it should be updated every 0.50s."}
+{"time": 1797303163.4108284, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.40s, it should be updated every 0.50s."}
+{"time": 1797303163.4112377, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.40s, it should be updated every 0.50s."}
+{"time": 1797303163.6163113, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.60s, it should be updated every 0.50s."}
+{"time": 1797303163.6167245, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.60s, it should be updated every 0.50s."}
+{"time": 1797303163.8144994, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.80s, it should be updated every 0.50s."}
+{"time": 1797303163.81508, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 7.80s, it should be updated every 0.50s."}
+{"time": 1797303164.0116518, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.00s, it should be updated every 0.50s."}
+{"time": 1797303164.015794, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.00s, it should be updated every 0.50s."}
+{"time": 1797303164.212784, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.20s, it should be updated every 0.50s."}
+{"time": 1797303164.2134423, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.20s, it should be updated every 0.50s."}
+{"time": 1797303164.4132562, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.40s, it should be updated every 0.50s."}
+{"time": 1797303164.4172988, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.40s, it should be updated every 0.50s."}
+{"time": 1797303164.610542, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.60s, it should be updated every 0.50s."}
+{"time": 1797303164.611008, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.60s, it should be updated every 0.50s."}
+{"time": 1797303164.6128407, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303164.8104637, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.80s, it should be updated every 0.50s."}
+{"time": 1797303164.8108728, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 8.80s, it should be updated every 0.50s."}
+{"time": 1797303165.011566, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.00s, it should be updated every 0.50s."}
+{"time": 1797303165.0147338, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.00s, it should be updated every 0.50s."}
+{"time": 1797303165.2106419, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.20s, it should be updated every 0.50s."}
+{"time": 1797303165.2118895, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.20s, it should be updated every 0.50s."}
+{"time": 1797303165.410683, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.40s, it should be updated every 0.50s."}
+{"time": 1797303165.4111223, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.40s, it should be updated every 0.50s."}
+{"time": 1797303165.6119514, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.60s, it should be updated every 0.50s."}
+{"time": 1797303165.6123018, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.60s, it should be updated every 0.50s."}
+{"time": 1797303165.8130174, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.80s, it should be updated every 0.50s."}
+{"time": 1797303165.8144472, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 9.80s, it should be updated every 0.50s."}
+{"time": 1797303166.012634, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.00s, it should be updated every 0.50s."}
+{"time": 1797303166.0132668, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.00s, it should be updated every 0.50s."}
+{"time": 1797303166.2137747, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.20s, it should be updated every 0.50s."}
+{"time": 1797303166.2146816, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.20s, it should be updated every 0.50s."}
+{"time": 1797303166.414734, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.40s, it should be updated every 0.50s."}
+{"time": 1797303166.415043, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.40s, it should be updated every 0.50s."}
+{"time": 1797303166.6115725, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.60s, it should be updated every 0.50s."}
+{"time": 1797303166.615893, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.60s, it should be updated every 0.50s."}
+{"time": 1797303166.6164424, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303166.8172984, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.80s, it should be updated every 0.50s."}
+{"time": 1797303166.8176453, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 10.81s, it should be updated every 0.50s."}
+{"time": 1797303167.0130603, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.00s, it should be updated every 0.50s."}
+{"time": 1797303167.0146313, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.00s, it should be updated every 0.50s."}
+{"time": 1797303167.2116754, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.20s, it should be updated every 0.50s."}
+{"time": 1797303167.2138305, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.20s, it should be updated every 0.50s."}
+{"time": 1797303167.4228215, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.41s, it should be updated every 0.50s."}
+{"time": 1797303167.4234087, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.41s, it should be updated every 0.50s."}
+{"time": 1797303167.61075, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.60s, it should be updated every 0.50s."}
+{"time": 1797303167.6113324, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.60s, it should be updated every 0.50s."}
+{"time": 1797303167.8145056, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.80s, it should be updated every 0.50s."}
+{"time": 1797303167.8150764, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 11.80s, it should be updated every 0.50s."}
+{"time": 1797303168.023803, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.01s, it should be updated every 0.50s."}
+{"time": 1797303168.0248218, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.01s, it should be updated every 0.50s."}
+{"time": 1797303168.2135398, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.20s, it should be updated every 0.50s."}
+{"time": 1797303168.2143786, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.20s, it should be updated every 0.50s."}
+{"time": 1797303168.4109461, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.40s, it should be updated every 0.50s."}
+{"time": 1797303168.4121048, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.40s, it should be updated every 0.50s."}
+{"time": 1797303168.6117547, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.60s, it should be updated every 0.50s."}
+{"time": 1797303168.6145804, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.60s, it should be updated every 0.50s."}
+{"time": 1797303168.8226688, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.80s, it should be updated every 0.50s."}
+{"time": 1797303168.8232038, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 12.80s, it should be updated every 0.50s."}
+{"time": 1797303168.8234599, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303169.0111153, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.00s, it should be updated every 0.50s."}
+{"time": 1797303169.0119388, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.00s, it should be updated every 0.50s."}
+{"time": 1797303169.2236643, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.20s, it should be updated every 0.50s."}
+{"time": 1797303169.2242465, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.20s, it should be updated every 0.50s."}
+{"time": 1797303169.4104416, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.40s, it should be updated every 0.50s."}
+{"time": 1797303169.4107792, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.40s, it should be updated every 0.50s."}
+{"time": 1797303169.6110153, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.60s, it should be updated every 0.50s."}
+{"time": 1797303169.6173418, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.60s, it should be updated every 0.50s."}
+{"time": 1797303169.816571, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.80s, it should be updated every 0.50s."}
+{"time": 1797303169.8172765, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 13.80s, it should be updated every 0.50s."}
+{"time": 1797303170.0150723, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.00s, it should be updated every 0.50s."}
+{"time": 1797303170.0158625, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.00s, it should be updated every 0.50s."}
+{"time": 1797303170.2119393, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.20s, it should be updated every 0.50s."}
+{"time": 1797303170.212438, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.20s, it should be updated every 0.50s."}
+{"time": 1797303170.4164937, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.40s, it should be updated every 0.50s."}
+{"time": 1797303170.4197857, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.40s, it should be updated every 0.50s."}
+{"time": 1797303170.6165705, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.60s, it should be updated every 0.50s."}
+{"time": 1797303170.6179914, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.60s, it should be updated every 0.50s."}
+{"time": 1797303170.8231208, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.81s, it should be updated every 0.50s."}
+{"time": 1797303170.8239973, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 14.81s, it should be updated every 0.50s."}
+{"time": 1797303170.8245335, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303171.0110385, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.00s, it should be updated every 0.50s."}
+{"time": 1797303171.0114825, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.00s, it should be updated every 0.50s."}
+{"time": 1797303171.2150555, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.20s, it should be updated every 0.50s."}
+{"time": 1797303171.215737, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.20s, it should be updated every 0.50s."}
+{"time": 1797303171.4129086, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.40s, it should be updated every 0.50s."}
+{"time": 1797303171.4176753, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.40s, it should be updated every 0.50s."}
+{"time": 1797303171.616366, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.60s, it should be updated every 0.50s."}
+{"time": 1797303171.6174572, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.60s, it should be updated every 0.50s."}
+{"time": 1797303171.8184402, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.80s, it should be updated every 0.50s."}
+{"time": 1797303171.8190556, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 15.80s, it should be updated every 0.50s."}
+{"time": 1797303172.0115678, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.00s, it should be updated every 0.50s."}
+{"time": 1797303172.0140636, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.00s, it should be updated every 0.50s."}
+{"time": 1797303172.21107, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.20s, it should be updated every 0.50s."}
+{"time": 1797303172.2123742, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.20s, it should be updated every 0.50s."}
+{"time": 1797303172.425992, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.41s, it should be updated every 0.50s."}
+{"time": 1797303172.4265347, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.41s, it should be updated every 0.50s."}
+{"time": 1797303172.6170344, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.60s, it should be updated every 0.50s."}
+{"time": 1797303172.617441, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.60s, it should be updated every 0.50s."}
+{"time": 1797303172.813628, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.80s, it should be updated every 0.50s."}
+{"time": 1797303172.8145835, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 16.80s, it should be updated every 0.50s."}
+{"time": 1797303173.01141, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.00s, it should be updated every 0.50s."}
+{"time": 1797303173.0151868, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.00s, it should be updated every 0.50s."}
+{"time": 1797303173.0195248, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303173.2142065, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.20s, it should be updated every 0.50s."}
+{"time": 1797303173.2147539, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.20s, it should be updated every 0.50s."}
+{"time": 1797303173.4136982, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.40s, it should be updated every 0.50s."}
+{"time": 1797303173.417284, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.40s, it should be updated every 0.50s."}
+{"time": 1797303173.6206443, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.61s, it should be updated every 0.50s."}
+{"time": 1797303173.62259, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.61s, it should be updated every 0.50s."}
+{"time": 1797303173.8150694, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.80s, it should be updated every 0.50s."}
+{"time": 1797303173.8159604, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 17.80s, it should be updated every 0.50s."}
+{"time": 1797303174.015388, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.00s, it should be updated every 0.50s."}
+{"time": 1797303174.016459, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.00s, it should be updated every 0.50s."}
+{"time": 1797303174.212963, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.20s, it should be updated every 0.50s."}
+{"time": 1797303174.2135725, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.20s, it should be updated every 0.50s."}
+{"time": 1797303174.4148278, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.40s, it should be updated every 0.50s."}
+{"time": 1797303174.4202533, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.40s, it should be updated every 0.50s."}
+{"time": 1797303174.622065, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.60s, it should be updated every 0.50s."}
+{"time": 1797303174.6245294, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.60s, it should be updated every 0.50s."}
+{"time": 1797303174.8160176, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.80s, it should be updated every 0.50s."}
+{"time": 1797303174.8168044, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 18.80s, it should be updated every 0.50s."}
+{"time": 1797303175.018475, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.01s, it should be updated every 0.50s."}
+{"time": 1797303175.0188746, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.01s, it should be updated every 0.50s."}
+{"time": 1797303175.0206654, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303175.2143133, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.20s, it should be updated every 0.50s."}
+{"time": 1797303175.2157786, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.20s, it should be updated every 0.50s."}
+{"time": 1797303175.4111104, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.40s, it should be updated every 0.50s."}
+{"time": 1797303175.415082, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.40s, it should be updated every 0.50s."}
+{"time": 1797303175.611167, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.60s, it should be updated every 0.50s."}
+{"time": 1797303175.6121843, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.60s, it should be updated every 0.50s."}
+{"time": 1797303175.8121316, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.80s, it should be updated every 0.50s."}
+{"time": 1797303175.8126156, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 19.80s, it should be updated every 0.50s."}
+{"time": 1797303176.0121505, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.00s, it should be updated every 0.50s."}
+{"time": 1797303176.0128145, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.00s, it should be updated every 0.50s."}
+{"time": 1797303176.2140656, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.20s, it should be updated every 0.50s."}
+{"time": 1797303176.2145317, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.20s, it should be updated every 0.50s."}
+{"time": 1797303176.4109242, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.40s, it should be updated every 0.50s."}
+{"time": 1797303176.4129236, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.40s, it should be updated every 0.50s."}
+{"time": 1797303176.6307435, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.61s, it should be updated every 0.50s."}
+{"time": 1797303176.6315086, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.62s, it should be updated every 0.50s."}
+{"time": 1797303176.810685, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.80s, it should be updated every 0.50s."}
+{"time": 1797303176.8187912, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 20.80s, it should be updated every 0.50s."}
+{"time": 1797303177.0158138, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 21.00s, it should be updated every 0.50s."}
+{"time": 1797303177.0162463, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 21.00s, it should be updated every 0.50s."}
+{"time": 1797303177.2170503, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 21.21s, it should be updated every 0.50s."}
+{"time": 1797303177.2175817, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 21.21s, it should be updated every 0.50s."}
+{"time": 1797303177.2178717, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303177.410696, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 21.40s, it should be updated every 0.50s."}
+{"time": 1797303177.4133906, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 21.40s, it should be updated every 0.50s."}
+{"time": 1797303178.202315, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 22.19s, it should be updated every 0.50s."}
+{"time": 1797303178.20276, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 22.19s, it should be updated every 0.50s."}
+{"time": 1797303178.4004357, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 22.39s, it should be updated every 0.50s."}
+{"time": 1797303178.401202, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 22.39s, it should be updated every 0.50s."}
+{"time": 1797303178.6032097, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 22.59s, it should be updated every 0.50s."}
+{"time": 1797303178.6042764, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 22.59s, it should be updated every 0.50s."}
+{"time": 1797303179.5095775, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 23.50s, it should be updated every 0.50s."}
+{"time": 1797303179.5100338, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 23.50s, it should be updated every 0.50s."}
+{"time": 1797303179.5103865, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303179.7125282, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 23.70s, it should be updated every 0.50s."}
+{"time": 1797303179.7135246, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 23.70s, it should be updated every 0.50s."}
+{"time": 1797303179.9103153, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 23.90s, it should be updated every 0.50s."}
+{"time": 1797303179.9107435, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 23.90s, it should be updated every 0.50s."}
+{"time": 1797303180.1102288, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.10s, it should be updated every 0.50s."}
+{"time": 1797303180.1111739, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.10s, it should be updated every 0.50s."}
+{"time": 1797303180.3108773, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.30s, it should be updated every 0.50s."}
+{"time": 1797303180.3114758, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.30s, it should be updated every 0.50s."}
+{"time": 1797303180.5125246, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.50s, it should be updated every 0.50s."}
+{"time": 1797303180.5128522, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.50s, it should be updated every 0.50s."}
+{"time": 1797303180.709965, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.70s, it should be updated every 0.50s."}
+{"time": 1797303180.7105482, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.70s, it should be updated every 0.50s."}
+{"time": 1797303180.911954, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.90s, it should be updated every 0.50s."}
+{"time": 1797303180.9128823, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 24.90s, it should be updated every 0.50s."}
+{"time": 1797303181.1187558, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.11s, it should be updated every 0.50s."}
+{"time": 1797303181.1191545, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.11s, it should be updated every 0.50s."}
+{"time": 1797303181.3101256, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.30s, it should be updated every 0.50s."}
+{"time": 1797303181.3110628, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.30s, it should be updated every 0.50s."}
+{"time": 1797303181.5124962, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.50s, it should be updated every 0.50s."}
+{"time": 1797303181.5133505, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.50s, it should be updated every 0.50s."}
+{"time": 1797303181.5143259, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303181.7101102, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.70s, it should be updated every 0.50s."}
+{"time": 1797303181.7107422, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.70s, it should be updated every 0.50s."}
+{"time": 1797303181.9289157, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.90s, it should be updated every 0.50s."}
+{"time": 1797303181.9294372, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 25.90s, it should be updated every 0.50s."}
+{"time": 1797303182.115519, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.10s, it should be updated every 0.50s."}
+{"time": 1797303182.1161332, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.10s, it should be updated every 0.50s."}
+{"time": 1797303182.3096225, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.30s, it should be updated every 0.50s."}
+{"time": 1797303182.3104491, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.30s, it should be updated every 0.50s."}
+{"time": 1797303182.5095096, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.50s, it should be updated every 0.50s."}
+{"time": 1797303182.5119677, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.50s, it should be updated every 0.50s."}
+{"time": 1797303182.7104952, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.70s, it should be updated every 0.50s."}
+{"time": 1797303182.71146, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.70s, it should be updated every 0.50s."}
+{"time": 1797303182.9097414, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.90s, it should be updated every 0.50s."}
+{"time": 1797303182.915283, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 26.90s, it should be updated every 0.50s."}
+{"time": 1797303183.1100278, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.10s, it should be updated every 0.50s."}
+{"time": 1797303183.110698, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.10s, it should be updated every 0.50s."}
+{"time": 1797303183.3120043, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.30s, it should be updated every 0.50s."}
+{"time": 1797303183.312609, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.30s, it should be updated every 0.50s."}
+{"time": 1797303183.5287488, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.50s, it should be updated every 0.50s."}
+{"time": 1797303183.5294535, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.50s, it should be updated every 0.50s."}
+{"time": 1797303183.5297198, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303183.7100723, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.70s, it should be updated every 0.50s."}
+{"time": 1797303183.7193725, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.70s, it should be updated every 0.50s."}
+{"time": 1797303183.910067, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.90s, it should be updated every 0.50s."}
+{"time": 1797303183.9109323, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 27.90s, it should be updated every 0.50s."}
+{"time": 1797303184.1122136, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.10s, it should be updated every 0.50s."}
+{"time": 1797303184.1133122, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.10s, it should be updated every 0.50s."}
+{"time": 1797303184.3222075, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.31s, it should be updated every 0.50s."}
+{"time": 1797303184.322842, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.31s, it should be updated every 0.50s."}
+{"time": 1797303184.5107112, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.50s, it should be updated every 0.50s."}
+{"time": 1797303184.5110283, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.50s, it should be updated every 0.50s."}
+{"time": 1797303184.7094963, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.70s, it should be updated every 0.50s."}
+{"time": 1797303184.7103846, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.70s, it should be updated every 0.50s."}
+{"time": 1797303184.9111876, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.90s, it should be updated every 0.50s."}
+{"time": 1797303184.9115741, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 28.90s, it should be updated every 0.50s."}
+{"time": 1797303185.1149917, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.10s, it should be updated every 0.50s."}
+{"time": 1797303185.1159399, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.10s, it should be updated every 0.50s."}
+{"time": 1797303185.3112657, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.30s, it should be updated every 0.50s."}
+{"time": 1797303185.3118374, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.30s, it should be updated every 0.50s."}
+{"time": 1797303185.515928, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.50s, it should be updated every 0.50s."}
+{"time": 1797303185.5164, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.50s, it should be updated every 0.50s."}
+{"time": 1797303185.5167923, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303185.713411, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.70s, it should be updated every 0.50s."}
+{"time": 1797303185.7141821, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.70s, it should be updated every 0.50s."}
+{"time": 1797303185.9136662, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.90s, it should be updated every 0.50s."}
+{"time": 1797303185.914311, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 29.90s, it should be updated every 0.50s."}
+{"time": 1797303186.1094205, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.10s, it should be updated every 0.50s."}
+{"time": 1797303186.1098673, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.10s, it should be updated every 0.50s."}
+{"time": 1797303186.3147862, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.30s, it should be updated every 0.50s."}
+{"time": 1797303186.3153193, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.30s, it should be updated every 0.50s."}
+{"time": 1797303186.509885, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.50s, it should be updated every 0.50s."}
+{"time": 1797303186.5102656, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.50s, it should be updated every 0.50s."}
+{"time": 1797303186.7121868, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.70s, it should be updated every 0.50s."}
+{"time": 1797303186.7125592, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.70s, it should be updated every 0.50s."}
+{"time": 1797303186.9093642, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.90s, it should be updated every 0.50s."}
+{"time": 1797303186.9116266, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 30.90s, it should be updated every 0.50s."}
+{"time": 1797303187.1147363, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.10s, it should be updated every 0.50s."}
+{"time": 1797303187.1177092, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.10s, it should be updated every 0.50s."}
+{"time": 1797303187.3095665, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.30s, it should be updated every 0.50s."}
+{"time": 1797303187.310095, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.30s, it should be updated every 0.50s."}
+{"time": 1797303187.5104215, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.50s, it should be updated every 0.50s."}
+{"time": 1797303187.521884, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.50s, it should be updated every 0.50s."}
+{"time": 1797303187.5239637, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303187.7196283, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.71s, it should be updated every 0.50s."}
+{"time": 1797303187.7201593, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.71s, it should be updated every 0.50s."}
+{"time": 1797303187.9155118, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.90s, it should be updated every 0.50s."}
+{"time": 1797303187.9160073, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 31.90s, it should be updated every 0.50s."}
+{"time": 1797303188.1101484, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.10s, it should be updated every 0.50s."}
+{"time": 1797303188.110975, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.10s, it should be updated every 0.50s."}
+{"time": 1797303188.3167799, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.30s, it should be updated every 0.50s."}
+{"time": 1797303188.3177662, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.30s, it should be updated every 0.50s."}
+{"time": 1797303188.51369, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.50s, it should be updated every 0.50s."}
+{"time": 1797303188.5144517, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.50s, it should be updated every 0.50s."}
+{"time": 1797303188.7133772, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.70s, it should be updated every 0.50s."}
+{"time": 1797303188.7137957, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.70s, it should be updated every 0.50s."}
+{"time": 1797303188.9160502, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.90s, it should be updated every 0.50s."}
+{"time": 1797303188.9198203, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 32.90s, it should be updated every 0.50s."}
+{"time": 1797303189.1162298, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.10s, it should be updated every 0.50s."}
+{"time": 1797303189.1170545, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.10s, it should be updated every 0.50s."}
+{"time": 1797303189.3137426, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.30s, it should be updated every 0.50s."}
+{"time": 1797303189.3142536, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.30s, it should be updated every 0.50s."}
+{"time": 1797303189.5095794, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.50s, it should be updated every 0.50s."}
+{"time": 1797303189.5101047, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.50s, it should be updated every 0.50s."}
+{"time": 1797303189.7156217, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.70s, it should be updated every 0.50s."}
+{"time": 1797303189.7176483, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.70s, it should be updated every 0.50s."}
+{"time": 1797303189.7223966, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303189.909673, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.90s, it should be updated every 0.50s."}
+{"time": 1797303189.9101403, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 33.90s, it should be updated every 0.50s."}
+{"time": 1797303190.1098378, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.10s, it should be updated every 0.50s."}
+{"time": 1797303190.111914, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.10s, it should be updated every 0.50s."}
+{"time": 1797303190.3268366, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.31s, it should be updated every 0.50s."}
+{"time": 1797303190.3286536, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.31s, it should be updated every 0.50s."}
+{"time": 1797303190.5100605, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.50s, it should be updated every 0.50s."}
+{"time": 1797303190.5111117, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.50s, it should be updated every 0.50s."}
+{"time": 1797303190.7166255, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.70s, it should be updated every 0.50s."}
+{"time": 1797303190.7177844, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.70s, it should be updated every 0.50s."}
+{"time": 1797303190.909756, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.90s, it should be updated every 0.50s."}
+{"time": 1797303190.910262, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 34.90s, it should be updated every 0.50s."}
+{"time": 1797303191.1135633, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.10s, it should be updated every 0.50s."}
+{"time": 1797303191.1142075, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.10s, it should be updated every 0.50s."}
+{"time": 1797303191.3184283, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.30s, it should be updated every 0.50s."}
+{"time": 1797303191.3200102, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.30s, it should be updated every 0.50s."}
+{"time": 1797303191.5095866, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.50s, it should be updated every 0.50s."}
+{"time": 1797303191.5103793, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.50s, it should be updated every 0.50s."}
+{"time": 1797303191.710302, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.70s, it should be updated every 0.50s."}
+{"time": 1797303191.71121, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.70s, it should be updated every 0.50s."}
+{"time": 1797303191.9232342, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.91s, it should be updated every 0.50s."}
+{"time": 1797303191.9239872, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 35.91s, it should be updated every 0.50s."}
+{"time": 1797303191.9243882, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303192.1119661, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.10s, it should be updated every 0.50s."}
+{"time": 1797303192.1166975, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.10s, it should be updated every 0.50s."}
+{"time": 1797303192.3099186, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.30s, it should be updated every 0.50s."}
+{"time": 1797303192.3156796, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.30s, it should be updated every 0.50s."}
+{"time": 1797303192.5095284, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.50s, it should be updated every 0.50s."}
+{"time": 1797303192.510675, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.50s, it should be updated every 0.50s."}
+{"time": 1797303192.712424, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.70s, it should be updated every 0.50s."}
+{"time": 1797303192.7133281, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.70s, it should be updated every 0.50s."}
+{"time": 1797303192.914628, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.90s, it should be updated every 0.50s."}
+{"time": 1797303192.9153666, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 36.90s, it should be updated every 0.50s."}
+{"time": 1797303193.1250627, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.10s, it should be updated every 0.50s."}
+{"time": 1797303193.1302757, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.10s, it should be updated every 0.50s."}
+{"time": 1797303193.3218887, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.30s, it should be updated every 0.50s."}
+{"time": 1797303193.326027, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.30s, it should be updated every 0.50s."}
+{"time": 1797303193.5154107, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.50s, it should be updated every 0.50s."}
+{"time": 1797303193.5159373, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.50s, it should be updated every 0.50s."}
+{"time": 1797303193.7213073, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.71s, it should be updated every 0.50s."}
+{"time": 1797303193.7220304, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.71s, it should be updated every 0.50s."}
+{"time": 1797303193.9097552, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.90s, it should be updated every 0.50s."}
+{"time": 1797303193.9107146, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 37.90s, it should be updated every 0.50s."}
+{"time": 1797303194.1105895, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.10s, it should be updated every 0.50s."}
+{"time": 1797303194.111011, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.10s, it should be updated every 0.50s."}
+{"time": 1797303194.111397, "name": "local_costmap.local_costmap", "level": 30, "message": "KeepoutFilter: Filter mask was not received"}
+{"time": 1797303194.3157895, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.30s, it should be updated every 0.50s."}
+{"time": 1797303194.3163881, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.30s, it should be updated every 0.50s."}
+{"time": 1797303194.5109508, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.50s, it should be updated every 0.50s."}
+{"time": 1797303194.512155, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.50s, it should be updated every 0.50s."}
+{"time": 1797303194.712402, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.70s, it should be updated every 0.50s."}
+{"time": 1797303194.7128558, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.70s, it should be updated every 0.50s."}
+{"time": 1797303194.9151394, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.90s, it should be updated every 0.50s."}
+{"time": 1797303194.9154942, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 38.90s, it should be updated every 0.50s."}
+{"time": 1797303195.1190617, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 39.10s, it should be updated every 0.50s."}
+{"time": 1797303195.1200476, "name": "local_costmap.local_costmap", "level": 30, "message": "/scan buffer updated in 39.10s, it should be updated every 0.50s."}

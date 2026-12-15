@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="5" failures="0" disabled="0" errors="0" time="0.001" timestamp="2026-12-14T10:34:51" name="AllTests">
+  <testsuite name="GeometryUtils" tests="5" failures="0" disabled="0" errors="0" time="0.001" timestamp="2026-12-14T10:34:51">
+    <testcase name="euclidean_distance_point_3d" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:51" classname="nav2_util.GeometryUtils" />
+    <testcase name="euclidean_distance_point_2d" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:51" classname="nav2_util.GeometryUtils" />
+    <testcase name="euclidean_distance_pose_3d" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:51" classname="nav2_util.GeometryUtils" />
+    <testcase name="euclidean_distance_pose_2d" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:51" classname="nav2_util.GeometryUtils" />
+    <testcase name="calculate_path_length" status="run" result="completed" time="0.001" timestamp="2026-12-14T10:34:51" classname="nav2_util.GeometryUtils" />
+  </testsuite>
+</testsuites>

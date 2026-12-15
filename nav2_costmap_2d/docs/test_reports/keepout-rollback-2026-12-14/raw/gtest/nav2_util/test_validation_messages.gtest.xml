@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="10" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:34:52" name="AllTests">
+  <testsuite name="ValidateMessagesTest" tests="10" failures="0" disabled="0" errors="0" time="0" timestamp="2026-12-14T10:34:52">
+    <testcase name="DoubleValueCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="TimeStampCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="HeaderCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="PointCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="QuaternionCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="PoseCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="MapMetaDataCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="OccupancyGridCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="PoseWithCovarianceCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+    <testcase name="PoseWithCovarianceStampedCheck" status="run" result="completed" time="0" timestamp="2026-12-14T10:34:52" classname="nav2_util.ValidateMessagesTest" />
+  </testsuite>
+</testsuites>

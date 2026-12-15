@@ -1,0 +1,58 @@
+1797303106.469161 [90] map_server: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797303106.478624892] [map_switch_20358.map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797303106.478837415] [map_switch_20358.map_server]: Creating
+[INFO] [1797303106.667793530] [map_switch_20358.map_server]: Configuring
+[INFO] [1797303106.667895278] [map_switch_20358.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797303106.671731131] [map_switch_20358.map_server]: Activating
+[INFO] [1797303106.673184330] [map_switch_20358.map_server]: Created bond on independent executor (/map_switch_20358/bond)
+[INFO] [1797303106.974779146] [map_switch_20358.map_server]: Handling LoadMap request
+[INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_0_96x64.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 1
+[DEBUG] [map_io]: origin[1]: -2
+[DEBUG] [map_io]: origin[2]: 0
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_0_96x64.png
+[DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_0_96x64.png: 96 X 64 map @ 0.1 m/cell
+[INFO] [1797303106.995034598] [map_switch_20358.map_server]: LoadMap prepared in 0.020 s, publish took 0.000 s, callback total 0.020 s (96 x 64); service response transport follows callback
+[map_switch_fault] delaying /map_switch_20358/map_server/load_map by 4.500 s
+[INFO] [1797303111.909514244] [map_switch_20358.map_server]: Handling LoadMap request
+[INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_1_128x96.yaml
+[DEBUG] [map_io]: resolution: 0.1
+[DEBUG] [map_io]: origin[0]: 2
+[DEBUG] [map_io]: origin[1]: -2
+[DEBUG] [map_io]: origin[2]: 0
+[DEBUG] [map_io]: free_thresh: 0.196
+[DEBUG] [map_io]: occupied_thresh: 0.65
+[DEBUG] [map_io]: mode: trinary
+[DEBUG] [map_io]: negate: 0
+[INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_1_128x96.png
+[DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/map_1_128x96.png: 128 X 96 map @ 0.1 m/cell
+[INFO] [1797303111.923675549] [map_switch_20358.map_server]: LoadMap prepared in 0.014 s, publish took 0.000 s, callback total 0.014 s (128 x 96); service response transport follows callback
+[map_switch_fault] delaying /map_switch_20358/map_server/load_map by 4.500 s
+[INFO] [1797303118.150424789] [map_switch_20358.map_server]: Handling LoadMap request
+[INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/missing.yaml
+[ERROR] [map_io]: Failed processing YAML file /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/missing.yaml at position (-1:-1) for reason: bad file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/response/missing.yaml
+[map_switch_fault] delaying /map_switch_20358/map_server/load_map by 4.500 s
+[INFO] [1797303122.656266580] [map_switch_20358.map_server]: Handling GetMap request
+[INFO] [1797303122.658570518] [map_switch_20358.map_server]: Deactivating
+[INFO] [1797303122.659963539] [map_switch_20358.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303122.763626316] [map_switch_20358.map_server]: Cleaning up
+[INFO] [1797303122.771184347] [map_switch_20358.map_server]: Configuring
+[INFO] [1797303122.771272343] [map_switch_20358.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797303122.774194330] [map_switch_20358.map_server]: Activating
+[INFO] [1797303122.775386620] [map_switch_20358.map_server]: Created bond on independent executor (/map_switch_20358/bond)
+[INFO] [1797303123.383857389] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797303123.384146681] [map_switch_20358.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1797303123.384307297] [map_switch_20358.map_server]: Deactivating
+[INFO] [1797303123.384807726] [map_switch_20358.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303124.489053856] [map_switch_20358.map_server]: Cleaning up
+[INFO] [1797303124.489238820] [map_switch_20358.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303124.490148465] [map_switch_20358.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303124.490295033] [map_switch_20358.map_server]: Destroying

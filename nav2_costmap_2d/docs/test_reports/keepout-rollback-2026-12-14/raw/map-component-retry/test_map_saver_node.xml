@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="map-component-retry" tests="1" failures="0" time="11.072" errors="0" skipped="0">
+  <testcase classname="map-component-retry" name="test_map_saver_node.missing_result" time="11.072">
+    
+  </testcase>
+</testsuite>

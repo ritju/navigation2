@@ -1,0 +1,12 @@
+AMENT_PREFIX_PATH=/tmp/nav2-keepout-rollback.LUbFKB/install:/opt/ros/humble
+LD_LIBRARY_PATH=/tmp/nav2-keepout-rollback.LUbFKB/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib
+RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+ROS_DISTRO=humble
+ROS_DOMAIN_ID=187
+ROS_LOCALHOST_ONLY=1
+ROS_LOG_DIR=/tmp/nav2-keepout-rollback.LUbFKB/ros-log
+ROS_PYTHON_VERSION=3
+ROS_VERSION=2
+/tmp/nav2-keepout-rollback.LUbFKB/install
+/tmp/nav2-keepout-rollback.LUbFKB/install
+/tmp/nav2-keepout-rollback.LUbFKB/install

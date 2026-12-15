@@ -1,0 +1,33 @@
+Internal ctest changing into directory: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util
+Test project /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util
+      Start  7: test_execution_timer
+ 1/12 Test  #7: test_execution_timer .............   Passed    0.05 sec
+      Start  8: test_node_utils
+ 2/12 Test  #8: test_node_utils ..................   Passed    1.11 sec
+      Start  9: test_service_client
+ 3/12 Test  #9: test_service_client ..............   Passed    0.08 sec
+      Start 10: test_string_utils
+ 4/12 Test #10: test_string_utils ................   Passed    0.05 sec
+      Start 11: test_lifecycle_utils
+ 5/12 Test #11: test_lifecycle_utils .............   Passed    0.07 sec
+      Start 12: test_actions
+ 6/12 Test #12: test_actions .....................   Passed    6.29 sec
+      Start 13: test_lifecycle_node
+ 7/12 Test #13: test_lifecycle_node ..............   Passed    2.08 sec
+      Start 14: test_lifecycle_cli_node
+ 8/12 Test #14: test_lifecycle_cli_node ..........   Passed    4.63 sec
+      Start 15: test_geometry_utils
+ 9/12 Test #15: test_geometry_utils ..............   Passed    0.04 sec
+      Start 16: test_odometry_utils
+10/12 Test #16: test_odometry_utils ..............   Passed    0.46 sec
+      Start 17: test_robot_utils
+11/12 Test #17: test_robot_utils .................   Passed    0.06 sec
+      Start 18: test_validation_messages
+12/12 Test #18: test_validation_messages .........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Label Time Summary:
+gtest    =  14.97 sec*proc (12 tests)
+
+Total Test time (real) =  14.98 sec

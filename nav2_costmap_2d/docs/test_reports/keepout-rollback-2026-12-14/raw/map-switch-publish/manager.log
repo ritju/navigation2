@@ -1,0 +1,24 @@
+1797244540.959615 [173] lifecycle_: selected interface "lo" is not multicast-capable: disabling multicast
+[INFO] [1797244540.964448927] [map_switch_82437.lifecycle_manager_localization]: Creating
+[INFO] [1797244540.965464972] [map_switch_82437.lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1797244541.118666946] [map_switch_82437.lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1797244541.118709538] [map_switch_82437.lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1797244541.120891308] [map_switch_82437.lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1797244541.224291391] [map_switch_82437.lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1797244541.224338147] [map_switch_82437.lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1797244541.224349006] [map_switch_82437.lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1797244551.245399266] [map_switch_82437.lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1797244551.245457622] [map_switch_82437.lifecycle_manager_localization]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1797244551.245468336] [map_switch_82437.lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[INFO] [1797244551.414224362] [map_switch_82437.lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[INFO] [1797244551.418616178] [map_switch_82437.lifecycle_manager_localization]: [34m[1mManaged nodes have been reset[0m[0m
+[INFO] [1797244551.418941336] [map_switch_82437.lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1797244551.418963911] [map_switch_82437.lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1797244551.419785913] [map_switch_82437.lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1797244551.520851838] [map_switch_82437.lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1797244551.520897792] [map_switch_82437.lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1797244551.520903835] [map_switch_82437.lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1797244551.992620599] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797244551.992706192] [map_switch_82437.lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[INFO] [1797244551.992746503] [map_switch_82437.lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1797244552.166224754] [map_switch_82437.lifecycle_manager_localization]: Destroying lifecycle_manager_localization

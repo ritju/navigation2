@@ -1,0 +1,4 @@
+start_utc=2026-12-14T10:34:37Z
+command=ctest --test-dir /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_util --no-tests=error --output-on-failure --output-junit /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/docs/test_reports/keepout-rollback-2026-12-14/raw/nav2_util-ctest.xml -LE \^linter\$ -j1 
+end_utc=2026-12-14T10:34:52Z
+exit_code=0

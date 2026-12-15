@@ -1,0 +1,18 @@
+2026-12-14T10:29:33Z
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+cmake version 3.22.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+11.4.0
+Python 3.10.12
+d28f26255650569a374ca184f3e7bc5366bb39fb
+ M nav2_costmap_2d/include/nav2_costmap_2d/costmap_filters/costmap_filter.hpp
+ M nav2_costmap_2d/include/nav2_costmap_2d/costmap_filters/keepout_filter.hpp
+ M nav2_costmap_2d/plugins/costmap_filters/keepout_filter.cpp
+ M nav2_costmap_2d/test/unit/keepout_filter_test.cpp
+?? nav2_costmap_2d/docs/
+ .../costmap_filters/costmap_filter.hpp             |  2 +-
+ .../costmap_filters/keepout_filter.hpp             |  6 --
+ .../plugins/costmap_filters/keepout_filter.cpp     | 39 ------------
+ nav2_costmap_2d/test/unit/keepout_filter_test.cpp  | 73 ----------------------
+ 4 files changed, 1 insertion(+), 119 deletions(-)

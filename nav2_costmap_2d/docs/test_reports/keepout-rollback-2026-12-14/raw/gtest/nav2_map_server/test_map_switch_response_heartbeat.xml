@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nav2_map_server" tests="1" failures="0" time="15.966" errors="0" skipped="0">
+  <testcase classname="nav2_map_server" name="test_map_switch_response_heartbeat.missing_result" time="15.966">
+    
+  </testcase>
+</testsuite>

@@ -1,5 +1,7 @@
 # 大地图切换可靠性测试与心跳隔离
 
+[2026-12-15 切图回归报告](test_reports/20261215_map_switch/report.md)覆盖独立进程大图切换、发布与响应延迟，以及组件化 Nav2 的全局代价地图更新和无效路径处理。
+
 ## 问题与结论
 
 现场日志中的 `CRITICAL FAILURE: SERVER map_server IS DOWN ... 4000 ms` 来自

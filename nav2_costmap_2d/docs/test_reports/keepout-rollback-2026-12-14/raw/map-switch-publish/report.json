@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "arguments": {
+    "server_executable": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_server",
+    "manager_executable": "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager",
+    "sizes": [
+      "96x64",
+      "128x80"
+    ],
+    "iterations": 2,
+    "lifecycle_cycles": 1,
+    "bond_timeout": 4.0,
+    "request_timeout": 30.0,
+    "publish_delay": 4.5,
+    "response_delay": 0.0,
+    "delay_library": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so",
+    "domain_id": 173,
+    "bond_topic": "bond",
+    "verify_crash_detection": false,
+    "output": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results"
+  },
+  "maps": [
+    {
+      "path": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_0_96x64.yaml",
+      "width": 96,
+      "height": 64,
+      "origin_x": 1.0,
+      "sha256": "784ad060a961cecd97a3f04fdfa467c85f5ac11ec1c23538625f6c8067484382"
+    },
+    {
+      "path": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_1_128x80.yaml",
+      "width": 128,
+      "height": 80,
+      "origin_x": 2.0,
+      "sha256": "6e3709a0844f7fe7e9ca7f35ffdad76053646de88080dc9425b73fcd2df4d783"
+    }
+  ],
+  "namespace": "/map_switch_82437",
+  "switches": [
+    {
+      "index": 0,
+      "map": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_0_96x64.yaml",
+      "response_seconds": 4.509829439004534,
+      "max_heartbeat_gap_seconds": 0.09629714400216471,
+      "state": "active"
+    },
+    {
+      "index": 1,
+      "map": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_publish_results/map_1_128x80.yaml",
+      "response_seconds": 4.509945152996806,
+      "max_heartbeat_gap_seconds": 0.09818125199672068,
+      "state": "active"
+    }
+  ],
+  "critical_failure": false
+}

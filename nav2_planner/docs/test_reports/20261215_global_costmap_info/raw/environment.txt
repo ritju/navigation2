@@ -1,0 +1,35 @@
+Tue Dec 15 02:56:35 UTC 2026
+d28f26255650569a374ca184f3e7bc5366bb39fb
+ M nav2_costmap_2d/include/nav2_costmap_2d/costmap_filters/costmap_filter.hpp
+ M nav2_costmap_2d/include/nav2_costmap_2d/costmap_filters/keepout_filter.hpp
+ M nav2_costmap_2d/plugins/costmap_filters/keepout_filter.cpp
+ M nav2_costmap_2d/test/unit/keepout_filter_test.cpp
+ M nav2_map_server/docs/map_switch_reliability.md
+ M nav2_planner/src/planner_server.cpp
+?? nav2_costmap_2d/docs/
+?? nav2_map_server/docs/test_reports/
+?? nav2_planner/docs/
+diff --git a/nav2_planner/src/planner_server.cpp b/nav2_planner/src/planner_server.cpp
+index e0caf6f0..9a5b2662 100644
+--- a/nav2_planner/src/planner_server.cpp
++++ b/nav2_planner/src/planner_server.cpp
+@@ -465,7 +465,7 @@ PlannerServer::PlannerServer(const rclcpp::NodeOptions & options)
+   costmap_ros_ = std::make_shared<nav2_costmap_2d::Costmap2DROS>(
+     "global_costmap", std::string{get_namespace()}, "global_costmap");
+   rclcpp::Logger global_costmap_logger = rclcpp::get_logger("global_costmap.global_costmap");
+-  global_costmap_logger.set_level(rclcpp::Logger::Level::Warn);
++  global_costmap_logger.set_level(rclcpp::Logger::Level::Info);
+ }
+ 
+ PlannerServer::~PlannerServer()
+humble rmw_cyclonedds_cpp
+7dceb3899888a673d7a66c3ca8b41461c1708db60582496f278f7af3a71e049d  src/navigation2/nav2_planner/src/planner_server.cpp
+ee612058e8180b681923fc9d3d387666b7facfac6e456c1a6989343e8664f568  src/nav2_bringup/params/nav2_params.yaml
+70d29ca15854d504427adfca394d1d6ab63c2620e5cdeb359f777e79ae8b05b7  sim/simulation_launcher/map/carto_turtle.yaml
+b48c4db6ced218daf02a87601f0214609866f57c6b81ddea0774e5048e330212  sim/simulation_launcher/map/carto_turtle.pgm
+30e5c7b209155dab4f683ee107821dd625080fbf5b25ca1582e4ab1ea1fec6b0  sim/simulation_launcher/map/small_world.yaml
+277f8e88a7f4158973b21c8070957e78bda6b4b3056c292259b7e34d1b20eed9  sim/simulation_launcher/map/small_world.pgm
+4f62fda8d531e5bb3562fc742e24b8614b8d03102d79a93fa5f1386d2be6acb6  sim/simulation_launcher/map/big_map.yaml
+c727e0646313bf0aeb0a8fdae37f0bace7da9582b882fb3d4b012fdc51a53f06  sim/simulation_launcher/map/big_map.pgm
+bfd425ccbf3710d829dddbc5627954785884818fac9850ce6b3b35de756a716e  install/lib/libplanner_server_core.so
+14862213e1c14c0e66f4e93362d8d9ece398ecfbdcef570ba51665f8c490c585  install/lib/nav2_planner/planner_server

@@ -1,0 +1,17 @@
+1797303143.2319183 [INFO] [launch]: All log files can be found below /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack/ros/2026-12-15-02-52-23-229586-docker-desktop-21354
+1797303143.2321274 [INFO] [launch]: Default logging verbosity is set to INFO
+1797303149.0990055 [INFO] [component_container_isolated-1]: process started with pid [21517]
+1797303149.1902306 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+1797303149.2327032 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+1797303149.2449238 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+1797303149.2766223 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+1797303149.3156250 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+1797303149.3334756 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+1797303149.3462903 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+1797303149.4178805 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+1797303149.4468503 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+1797303149.4844120 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+1797303149.4958742 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+1797303195.1288409 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1797303196.0397899 [INFO] [component_container_isolated-1]: sending signal 'SIGINT' to process[component_container_isolated-1]
+1797303197.1685653 [INFO] [component_container_isolated-1]: process has finished cleanly [pid 21517]

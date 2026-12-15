@@ -1,0 +1,7 @@
+git -C src/navigation2 diff --check -- nav2_planner && cmake --build build/nav2_planner --target planner_server -j 2
+[ 16%] Building CXX object CMakeFiles/planner_server_core.dir/src/planner_server.cpp.o
+[ 33%] Linking CXX shared library libplanner_server_core.so
+[ 66%] Built target planner_server_core
+[ 83%] Linking CXX executable planner_server
+[100%] Built target planner_server
+exit=0

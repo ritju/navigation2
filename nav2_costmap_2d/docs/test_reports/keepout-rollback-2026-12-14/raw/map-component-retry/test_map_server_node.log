@@ -1,0 +1,117 @@
+Working directory: /tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component
+Command: timeout 60s /usr/bin/python3 -u /opt/ros/humble/share/ament_cmake_test/cmake/run_test.py /workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/docs/test_reports/keepout-rollback-2026-12-14/raw/map-component-retry/test_map_server_node.xml --package-name nav2_map_server --generate-result-on-success --env TEST_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/test_launch_files TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component/test_map_server_node --command /usr/bin/python3 /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_server_launch.py
+-- run_test.py: extra environment variables:
+ - TEST_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test
+ - TEST_EXECUTABLE=/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component/test_map_server_node
+ - TEST_LAUNCH_DIR=/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/test_launch_files
+-- run_test.py: invoking following command in '/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/test/component':
+ - /usr/bin/python3 /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_server_launch.py
+[INFO] [launch]: All log files can be found below /tmp/nav2-keepout-rollback.LUbFKB/ros-log-components/2026-12-14-10-37-01-943601-docker-desktop-84550
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [84551]
+[INFO] [test_map_server_node-2]: process started with pid [84553]
+[test_map_server_node-2] 1797244622.023103 [190] test_map_s: selected interface "lo" is not multicast-capable: disabling multicast
+[map_server-1] 1797244622.028006 [190] map_server: selected interface "lo" is not multicast-capable: disabling multicast
+[test_map_server_node-2] [INFO] [1797244622.034238305] [map_client_test]: Creating Test Node
+[map_server-1] [INFO] [1797244622.034686307] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1797244622.034740763] [map_server]: Creating
+[map_server-1] [INFO] [1797244627.034791366] [map_server]: Configuring
+[map_server-1] [INFO] [map_io]: Loading yaml file: ../testmap.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 0.1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 2
+[map_server-1] [DEBUG] [map_io]: origin[1]: 3
+[map_server-1] [DEBUG] [map_io]: origin[2]: 1
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: ../testmap.png
+[map_server-1] [DEBUG] [map_io]: Read map ../testmap.png: 10 X 10 map @ 0.1 m/cell
+[map_server-1] [INFO] [1797244627.037010584] [map_server]: Activating
+[map_server-1] [INFO] [1797244627.038148759] [map_server]: Created bond on independent executor (/bond)
+[test_map_server_node-2] [INFO] [1797244627.038306710] [map_client_test]: Testing GetMap service
+[test_map_server_node-2] [INFO] [1797244627.038968029] [map_client_test]: Waiting for map service
+[map_server-1] [INFO] [1797244627.039192401] [map_server]: Handling GetMap request
+[test_map_server_node-2] [INFO] [1797244627.040772533] [map_client_test]: Testing LoadMap service
+[test_map_server_node-2] [INFO] [1797244627.041348822] [map_client_test]: Waiting for load_map service
+[map_server-1] [INFO] [1797244627.041627350] [map_server]: Handling LoadMap request
+[map_server-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 0.1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 2
+[map_server-1] [DEBUG] [map_io]: origin[1]: 3
+[map_server-1] [DEBUG] [map_io]: origin[2]: 1
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png
+[map_server-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png: 10 X 10 map @ 0.1 m/cell
+[map_server-1] [INFO] [1797244627.041909358] [map_server]: LoadMap prepared in 0.000 s, publish took 0.000 s, callback total 0.000 s (10 x 10); service response transport follows callback
+[test_map_server_node-2] [INFO] [1797244627.043404514] [map_client_test]: Testing LoadMap service
+[test_map_server_node-2] [INFO] [1797244627.043582149] [map_client_test]: Waiting for load_map service
+[test_map_server_node-2] [INFO] [1797244627.043606403] [map_client_test]: Sending load_map request with null file name
+[map_server-1] [INFO] [1797244627.053936976] [map_server]: Handling LoadMap request
+[map_server-1] [ERROR] [map_io]: YAML file name is empty, can't load!
+[test_map_server_node-2] [INFO] [1797244627.055333745] [map_client_test]: Testing LoadMap service
+[test_map_server_node-2] [INFO] [1797244627.055584800] [map_client_test]: Waiting for load_map service
+[test_map_server_node-2] [INFO] [1797244627.055613996] [map_client_test]: Sending load_map request with invalid yaml file name
+[map_server-1] [INFO] [1797244627.055767892] [map_server]: Handling LoadMap request
+[map_server-1] [ERROR] [map_io]: Failed processing YAML file invalid_file.yaml at position (-1:-1) for reason: bad file: invalid_file.yaml
+[map_server-1] [INFO] [map_io]: Loading yaml file: invalid_file.yaml
+[test_map_server_node-2] [INFO] [1797244627.057486679] [map_client_test]: Testing LoadMap service
+[test_map_server_node-2] [INFO] [1797244627.057741602] [map_client_test]: Waiting for load_map service
+[test_map_server_node-2] [INFO] [1797244627.057768922] [map_client_test]: Sending load_map request with invalid image file name
+[map_server-1] [INFO] [1797244627.057910248] [map_server]: Handling LoadMap request
+[map_server-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/invalid_image.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 0.1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 2
+[map_server-1] [DEBUG] [map_io]: origin[1]: 3
+[map_server-1] [DEBUG] [map_io]: origin[2]: 1
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/invalid.png
+[map_server-1] [ERROR] [map_io]: Failed to load image file /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/invalid.png for reason: Magick: Unable to open file (/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/invalid.png) reported by magick/blob.c:3089 (OpenBlob)
+[map_server-1] [INFO] [1797244627.058960387] [map_server]: Deactivating
+[map_server-1] [INFO] [1797244627.059116045] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244627.060408766] [map_server]: Cleaning up
+[test_map_server_node-2] [INFO] [1797244627.065006557] [map_client_test]: Removing yaml_filename-parameter before restarting
+[map_server-1] [INFO] [1797244627.065485601] [map_server]: Configuring
+[map_server-1] [INFO] [1797244627.065515470] [map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[test_map_server_node-2] [INFO] [1797244627.065991233] [map_client_test]: Testing LoadMap service while not being active
+[map_server-1] [WARN] [1797244627.066352204] [map_server]: Received LoadMap request but not in ACTIVE state, ignoring!
+[map_server-1] [INFO] [1797244627.066666234] [map_server]: Activating
+[map_server-1] [INFO] [1797244627.066964509] [map_server]: Created bond on independent executor (/bond)
+[test_map_server_node-2] [INFO] [1797244627.067047814] [map_client_test]: active again
+[map_server-1] [INFO] [1797244627.067115907] [map_server]: Handling LoadMap request
+[map_server-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.yaml
+[map_server-1] [DEBUG] [map_io]: resolution: 0.1
+[map_server-1] [DEBUG] [map_io]: origin[0]: 2
+[map_server-1] [DEBUG] [map_io]: origin[1]: 3
+[map_server-1] [DEBUG] [map_io]: origin[2]: 1
+[map_server-1] [DEBUG] [map_io]: free_thresh: 0.196
+[map_server-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[map_server-1] [DEBUG] [map_io]: mode: trinary
+[map_server-1] [DEBUG] [map_io]: negate: 0
+[map_server-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png
+[map_server-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/testmap.png: 10 X 10 map @ 0.1 m/cell
+[map_server-1] [INFO] [1797244627.067321103] [map_server]: LoadMap prepared in 0.000 s, publish took 0.000 s, callback total 0.000 s (10 x 10); service response transport follows callback
+[map_server-1] [INFO] [1797244627.178136060] [map_server]: Deactivating
+[map_server-1] [INFO] [1797244627.178255791] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244627.179723738] [map_server]: Cleaning up
+[map_server-1] [INFO] [1797244627.183426948] [map_server]: Shutting down
+[INFO] [test_map_server_node-2]: process has finished cleanly [pid 84553]
+[INFO] [map_server-1]: sending signal 'SIGINT' to process[map_server-1]
+[map_server-1] [INFO] [1797244627.543655892] [rclcpp]: signal_handler(signum=2)
+[map_server-1] [INFO] [1797244627.543721611] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-1] [INFO] [1797244627.543770157] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244627.544048517] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-1] [INFO] [1797244627.544184562] [map_server]: Destroying
+[INFO] [map_server-1]: process has finished cleanly [pid 84551]
+-- run_test.py: return code 0
+-- run_test.py: generate result file '/workspaces/capella_coverage_server/src/navigation2/nav2_costmap_2d/docs/test_reports/keepout-rollback-2026-12-14/raw/map-component-retry/test_map_server_node.xml' with successful test
+Exit code: 0

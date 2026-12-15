@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nav2_map_server" tests="1" failures="0" time="5.830" errors="1" skipped="0">
+  <testcase classname="nav2_map_server" name="test_composed_map_switch_shutdown.missing_result" time="5.830">
+    <error message='The test did not generate a result file:&#10;&#10;1797244571.861367 [185]    python3: selected interface "lo" is not multicast-capable: disabling multicast&#10;{"passed": false, "arguments": {"container_executable": "/tmp/nav2-keepout-rollback.LUbFKB/install/lib/nav2_util/component_container_isolated", "delay_library": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/libmap_switch_transport_delay.so", "output": "/tmp/nav2-keepout-rollback.LUbFKB/build/nav2_map_server/map_switch_shutdown_results", "domain_id": 185}, "stop_seconds": 4.98325526699773, "exit_code": -11, "error": "AssertionError: exit code -11"}&#10;'/>
+  </testcase>
+</testsuite>

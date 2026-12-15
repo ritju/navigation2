@@ -1,0 +1,9 @@
+[INFO] [1797303207.209418585] [collision_recover_node]: collision_recover_node (teb_costmap_obstacles-based) initialized (debug=false)
+[INFO] [1797303207.403338077] [collision_recover_node]: No obstacles received, do not check for collision.
+[INFO] [1797303209.529909567] [collision_recover_node]: No obstacles received, do not check for collision.
+[INFO] [1797303211.600871396] [collision_recover_node]: No obstacles received, do not check for collision.
+[INFO] [1797303213.702599497] [collision_recover_node]: No obstacles received, do not check for collision.
+[INFO] [1797303214.278918209] [collision_recover_node]: Failed to get footprint, do not check for collision.
+[INFO] [1797303216.391128319] [collision_recover_node]: Failed to get footprint, do not check for collision.
+[INFO] [1797303218.498149474] [collision_recover_node]: Failed to get footprint, do not check for collision.
+[INFO] [1797303225.061442683] [rclcpp]: signal_handler(signum=2)

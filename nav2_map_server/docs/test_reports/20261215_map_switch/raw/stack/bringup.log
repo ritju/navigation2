@@ -1,0 +1,763 @@
+[INFO] [launch]: All log files can be found below /workspaces/capella_coverage_server/src/navigation2/nav2_map_server/docs/test_reports/20261215_map_switch/raw/stack/ros/2026-12-15-02-52-23-229586-docker-desktop-21354
+[INFO] [launch]: Default logging verbosity is set to INFO
+Not set controller_cmd_vel_nav_topic name: Single/Multi ! Use default value Single !
+1797303144.118746 [91]       ros2: selected interface "lo" is not multicast-capable: disabling multicast
+Not set controller_cmd_vel_nav_topic name: Single/Multi ! Use default value Single !
+前轮转向=False：沿用 cmd_vel_nav_ctr → collision_monitor → cmd_vel_nav → velocity_smoother → cmd_vel
+[INFO] [component_container_isolated-1]: process started with pid [21517]
+[component_container_isolated-1] 1797303149.117428 [91] component_: selected interface "lo" is not multicast-capable: disabling multicast
+[component_container_isolated-1] [INFO] [1797303149.155753643] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libmap_server_core.so
+[component_container_isolated-1] [INFO] [1797303149.171743049] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-1] [INFO] [1797303149.171962416] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-1] [INFO] [1797303149.171976226] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-1] [INFO] [1797303149.185431528] [map_server]: 
+[component_container_isolated-1] 	map_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303149.185651549] [map_server]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.191032612] [nav2_container]: Load Library: /opt/ros/humble/lib/libsmoother_server_core.so
+[component_container_isolated-1] [INFO] [1797303149.220746508] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-1] [INFO] [1797303149.221422584] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-1] [INFO] [1797303149.227062943] [smoother_server]: 
+[component_container_isolated-1] 	smoother_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303149.229628820] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.233075730] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libnav2_lifecycle_manager_core.so
+[component_container_isolated-1] [INFO] [1797303149.235509105] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1797303149.235556999] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1797303149.238613087] [lifecycle_manager_localization]: Creating
+[component_container_isolated-1] [INFO] [1797303149.241803486] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.244549125] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1797303149.244714561] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303149.244862025] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libplanner_server_core.so
+[component_container_isolated-1] [INFO] [1797303149.251593231] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-1] [INFO] [1797303149.251685251] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-1] [INFO] [1797303149.254254036] [planner_server]: 
+[component_container_isolated-1] 	planner_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303149.255408158] [planner_server]: 创建中
+[component_container_isolated-1] [INFO] [1797303149.258878685] [map_server]: Configuring
+[component_container_isolated-1] [INFO] [map_io]: Loading yaml file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.yaml
+[component_container_isolated-1] [DEBUG] [map_io]: resolution: 0.05
+[component_container_isolated-1] [DEBUG] [map_io]: origin[0]: -20.2
+[component_container_isolated-1] [DEBUG] [map_io]: origin[1]: -24.7
+[component_container_isolated-1] [DEBUG] [map_io]: origin[2]: 0
+[component_container_isolated-1] [DEBUG] [map_io]: free_thresh: 0.25
+[component_container_isolated-1] [DEBUG] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-1] [DEBUG] [map_io]: mode: trinary
+[component_container_isolated-1] [DEBUG] [map_io]: negate: 0
+[component_container_isolated-1] [INFO] [map_io]: Loading image_file: /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.pgm
+[component_container_isolated-1] [INFO] [1797303149.267810745] [global_costmap.global_costmap]: 
+[component_container_isolated-1] 	global_costmap lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303149.270298889] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.284269851] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libbehavior_server_core.so
+[component_container_isolated-1] [INFO] [1797303149.304644147] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-1] [INFO] [1797303149.305774018] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-1] [INFO] [1797303149.310545976] [behavior_server]: 
+[component_container_isolated-1] 	behavior_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.316814447] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libbt_navigator_core.so
+[component_container_isolated-1] [INFO] [1797303149.325911373] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-1] [INFO] [1797303149.326175810] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-1] [INFO] [1797303149.331012069] [bt_navigator]: 
+[component_container_isolated-1] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.331304274] [bt_navigator]: Creating
+[component_container_isolated-1] [INFO] [1797303149.335441410] [nav2_container]: Load Library: /opt/ros/humble/lib/libwaypoint_follower_core.so
+[component_container_isolated-1] [INFO] [1797303149.336829384] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-1] [INFO] [1797303149.336891695] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-1] [INFO] [1797303149.343282095] [waypoint_follower]: 
+[component_container_isolated-1] 	waypoint_follower lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303149.344843400] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-1] [DEBUG] [map_io]: Read map /workspaces/capella_coverage_server/sim/simulation_launcher/map/carto_turtle.pgm: 981 X 920 map @ 0.05 m/cell
+[component_container_isolated-1] [INFO] [1797303149.371711103] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303149.371923924] [map_server]: Activating
+[component_container_isolated-1] [INFO] [1797303149.374815439] [map_server]: Created bond on independent executor (/bond)
+[component_container_isolated-1] [INFO] [1797303149.378110183] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libcontroller_server_core.so
+[component_container_isolated-1] [INFO] [1797303149.389325919] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-1] [INFO] [1797303149.389404607] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-1] [INFO] [1797303149.397040223] [controller_server]: 
+[component_container_isolated-1] 	controller_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303149.401387685] [controller_server]: Creating controller server
+[component_container_isolated-1] [INFO] [1797303149.407227941] [local_costmap.local_costmap]: 
+[component_container_isolated-1] 	local_costmap lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1797303149.407788202] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.422971796] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libvelocity_smoother_core.so
+[component_container_isolated-1] [INFO] [1797303149.430356755] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-1] [INFO] [1797303149.432142608] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-1] [INFO] [1797303149.441771374] [velocity_smoother]: 
+[component_container_isolated-1] 	velocity_smoother lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.449882180] [nav2_container]: Load Library: /workspaces/capella_coverage_server/install/lib/libcollision_monitor_core.so
+[component_container_isolated-1] [INFO] [1797303149.475849858] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303149.475998419] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-1] [INFO] [1797303149.476056453] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1797303149.476012545] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-1] [INFO] [1797303149.476167269] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-1] [INFO] [1797303149.480638300] [collision_monitor]: 
+[component_container_isolated-1] 	collision_monitor lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.486143712] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1797303149.486245035] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1797303149.492713041] [lifecycle_manager_navigation]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1797303149.495644981] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1797303149.503989980] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1797303149.504121484] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303149.505204188] [controller_server]: Configuring controller interface
+[component_container_isolated-1] [INFO] [1797303149.505526228] [controller_server]: getting goal checker plugins..
+[component_container_isolated-1] [INFO] [1797303149.505638341] [controller_server]: Controller frequency set to 10.0000Hz
+[component_container_isolated-1] [INFO] [1797303149.505695604] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-1] [INFO] [1797303149.519992069] [local_costmap.local_costmap]: Using plugin "static_layer"
+[component_container_isolated-1] [INFO] [1797303149.543120688] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-1] [INFO] [1797303149.544111483] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-1] [INFO] [1797303149.544155035] [local_costmap.local_costmap]: Using plugin "rgbd_obstacle_layer"
+[component_container_isolated-1] [INFO] [1797303149.544825326] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 981 X 920 at 0.050000 m/pix
+[component_container_isolated-1] [INFO] [1797303149.653442694] [local_costmap.local_costmap]: rgbd_obstacle_layer being initialized as SpatioTemporalVoxelLayer!
+[component_container_isolated-1] [INFO] [1797303149.654225337] [local_costmap.local_costmap]: rgbd_obstacle_layer's global frame is map.
+[component_container_isolated-1] [INFO] [1797303149.655998654] [local_costmap.local_costmap]: rgbd_obstacle_layer loaded parameters from parameter server.
+[component_container_isolated-1] [INFO] [1797303149.664701912] [local_costmap.local_costmap]: rgbd_obstacle_layer created underlying voxel grid.
+[component_container_isolated-1] [INFO] [1797303149.665905443] [ignore_polygon_manager]: ignore_width=20, ignore_range=5.20, debug_mode=1, ignore_height_above=0.20
+[component_container_isolated-1] [INFO] [1797303149.673069626] [ignore_polygon_manager]: Subscribed to edge_reference_paths_no_collision_check
+[component_container_isolated-1] [INFO] [1797303149.675540368] [ignore_polygon_manager]: Debug mode enabled: publishing collision points to 'local_costmap/rgbd_obstacle_layer/collision_points' topic
+[component_container_isolated-1] [INFO] [1797303149.675582010] [local_costmap.local_costmap]: rgbd_obstacle_layer ignore polygon manager created.
+[component_container_isolated-1] [INFO] [1797303149.686558065] [local_costmap.local_costmap]: Voxel filter activated.
+[component_container_isolated-1] [INFO] [1797303149.704900354] [local_costmap.local_costmap]: Voxel filter activated.
+[component_container_isolated-1] [INFO] [1797303149.711975034] [local_costmap.local_costmap]: rgbd_obstacle_layer initialization complete!
+[component_container_isolated-1] [INFO] [1797303149.712078526] [local_costmap.local_costmap]: Initialized plugin "rgbd_obstacle_layer"
+[component_container_isolated-1] [INFO] [1797303149.712108867] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1797303149.714835908] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1797303149.714929046] [local_costmap.local_costmap]: Using costmap filter "keepout_filter_1"
+[component_container_isolated-1] [INFO] [1797303149.731497886] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter_1"
+[component_container_isolated-1] [INFO] [1797303149.732307625] [local_costmap.local_costmap]: Using costmap filter "keepout_filter_2"
+[component_container_isolated-1] [INFO] [1797303149.735116831] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter_2"
+[component_container_isolated-1] [INFO] [1797303149.735178683] [local_costmap.local_costmap]: Using costmap filter "keepout_filter_3"
+[component_container_isolated-1] [INFO] [1797303149.740113383] [local_costmap.local_costmap]: Initialized costmap filter "keepout_filter_3"
+[component_container_isolated-1] [INFO] [1797303149.791865427] [controller_server]: Created progress_checker : progress_checker of type teb_local_planner::BoundedProgressChecker
+[component_container_isolated-1] [INFO] [1797303149.795069285] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-1] [INFO] [1797303149.796784623] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container_isolated-1] [INFO] [1797303149.803437898] [controller_server]: Created controller : FollowPath of type teb_local_planner::TebLocalPlannerROS
+[component_container_isolated-1] [WARN] [1797303149.804103608] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[component_container_isolated-1] [INFO] [1797303149.879235444] [TEBLocalPlanner]: Footprint model 'polygon' loaded for trajectory optimization.
+[component_container_isolated-1] [INFO] [1797303149.879297835] [controller_server]: 初始化: 全局路径前视距离 (max_global_plan_lookahead_dist) 5.00 m, max_vel_x: 0.70
+[component_container_isolated-1] [INFO] [1797303149.880096604] [controller_server]: 已启用多拓扑并行规划 (distinctive topologies)
+[component_container_isolated-1] [INFO] [1797303150.243679142] [controller_server]: 代价地图转换插件库路径: /workspaces/capella_coverage_server/install/lib/libcostmap_converter.so
+[component_container_isolated-1] [INFO] [1797303150.244182699] [controller_server]: CostmapToPolygonsDBSMCCH parameters loaded: cluster_max_distance=0.20, cluster_min_pts=1, cluster_max_pts=100, convex_hull_min_pt_separation=0.10, global_frame=map
+[component_container_isolated-1] [INFO] [1797303150.247518853] [controller_server]: 已加载代价地图转换插件: costmap_converter::CostmapToPolygonsDBSMCCH
+[component_container_isolated-1] [INFO] [1797303150.247943721] [controller_server]: TEB 独立订阅动态障碍话题 /dynamic_obstacles（PATH 停车门控，不并入 obstacles）
+[component_container_isolated-1] [INFO] [1797303150.248297556] [controller_server]: TEB 已订阅 /vehicle_poses_around 话题
+[component_container_isolated-1] [INFO] [1797303150.248497143] [controller_server]: TEB 已订阅 /nav/speed_limit 话题
+[component_container_isolated-1] [INFO] [1797303150.251432165] [controller_server]: 狭窄通道: TEB 已订阅 /narrow_passages，forward_drive 正常=100.00，窄通道=1.00，Marker 话题 teb_narrow_passages_markers
+[component_container_isolated-1] [INFO] [1797303150.251823768] [controller_server]: TEB 已订阅 /enable_backward，true 时强制倒车友好参数
+[component_container_isolated-1] [INFO] [1797303150.252178658] [controller_server]: /backward_mode 已发布: false (前进)
+[component_container_isolated-1] [INFO] [1797303150.252217322] [controller_server]: TEB 已发布 /backward_mode（仅几何倒车检测），lookahead=6.00 arc_length_ratio=0.30 backward_check_duration=1.00 backward_check_num=2
+[component_container_isolated-1] [INFO] [1797303150.252822985] [controller_server]: TEB 订阅前向 LaserScan 贴边 protrusion 检测，话题：/front_scan
+[component_container_isolated-1] [INFO] [1797303150.253094236] [controller_server]: TEB 创建 /teb_vehicle_scan_grid 话题
+[component_container_isolated-1] [INFO] [1797303150.258435586] [controller_server]: TEB 创建发布话题 /teb_selected_wall_line、/teb_monitor_corridor_markers、/teb_protruding_obstacle_markers、/teb_corner_approach_footprint_markers、/teb_collision_footprint_markers、/teb_near_horizon_debug、/teb_path_wait_debug、/edge_distance、/teb_transformed_path、/teb_global_plan、/teb_transformed_plan_safe_terminal、/teb_last_occupied_goal_stop
+[component_container_isolated-1] [INFO] [1797303150.258830349] [controller_server]: 已创建 static_layer 参数客户端
+[component_container_isolated-1] [INFO] [1797303150.259466582] [controller_server]: 已创建局部/全局代价地图 footprint 参数客户端
+[component_container_isolated-1] [INFO] [1797303150.265941959] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-1] [INFO] [1797303150.278975909] [controller_server]: Subscribed velocity gate topics: /is_pipes_and_wires_in_path, /backward_mode, /cleaning_tool_fully_retracted
+[component_container_isolated-1] [INFO] [1797303150.279161851] [controller_server]: /backward_mode: false (forward)
+[component_container_isolated-1] [INFO] [1797303150.279233168] [controller_server]: 已保存局部代价地图 footprint: [[1.15, 0.65], [1.15, -0.65], [-0.68, -0.65], [-0.68, 0.65]]
+[component_container_isolated-1] [INFO] [1797303150.282449752] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303150.283022516] [smoother_server]: Configuring smoother server
+[component_container_isolated-1] [INFO] [1797303150.293126142] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-1] [INFO] [1797303150.295183735] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[component_container_isolated-1] [INFO] [1797303150.303846476] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303150.305270414] [planner_server]: 配置中
+[component_container_isolated-1] [INFO] [1797303150.324612530] [ignore_polygon_manager]: ignore_width=20, ignore_range=5.20, debug_mode=1, ignore_height_above=0.20
+[component_container_isolated-1] [INFO] [1797303150.327089359] [ignore_polygon_manager]: Subscribed to edge_reference_paths_no_collision_check
+[component_container_isolated-1] [INFO] [1797303150.329269018] [ignore_polygon_manager]: Debug mode enabled: publishing collision points to 'global_costmap/rgbd_obstacle_layer/collision_points' topic
+[component_container_isolated-1] [INFO] [1797303150.379254561] [controller_server]: 已保存全局代价地图 footprint: [[1.15, 0.7], [1.15, -0.7], [-0.68, -0.7], [-0.68, 0.7]]
+[component_container_isolated-1] [INFO] [1797303150.395210545] [planner_server]: 已创建全局规划器插件 GridBased of type nav2_smac_planner/SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303150.395380428] [planner_server]: 配置中 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303150.401604749] [planner_server]: 启发式查找表尺寸为偶数（当前=200.000000），将增加 1 调整为奇数
+[component_container_isolated-1] [INFO] [1797303155.375131103] [planner_server]: 狭窄通道: 已预计算 DUBIN / REEDS_SHEPP 两套距离启发式缓存 (lookup_dim=201, angle_bins=72)
+[component_container_isolated-1] [INFO] [1797303155.381349196] [planner_server]: 狭窄通道: 已订阅 /narrow_passages，默认非窄通道模式(DUBIN)
+[component_container_isolated-1] [INFO] [1797303155.382017097] [planner_server]: 已订阅 /enable_backward，true 时强制 REEDS_SHEPP 倒车规划
+[component_container_isolated-1] [INFO] [1797303155.382073666] [planner_server]: 插件配置完成：GridBased，类型为 SmacPlannerHybrid；最大迭代=10000000，接近阶段最大迭代=1000，允许穿越未知区域；容差=0.50；运动模型=Dubin。
+[component_container_isolated-1] [INFO] [1797303155.383617109] [planner_server]: [FastPath] 已配置：目标占用容差=1.00 goal_search_resolution=0.20 straight_check_length_ratio=1.00 straight_path_resolution=0.20 拉伸=true 旋转=true 走廊侵入容差=0.300 角点扫描比例=1.20 角点吸附容差=1.50 角点吸附=true 规划器数量=1
+[component_container_isolated-1] [INFO] [1797303155.384754155] [planner_server]: [PlanDbg] configured publish_planning_debug=true keep_mode=session footprint_stride=0
+[component_container_isolated-1] [INFO] [1797303155.384829010] [planner_server]: 规划器服务端可用规划器数量= GridBased  个规划器可用。 启用直线扩展=true near_dist=5.00 near_yaw=1.57 via_heading_tol=0.79 via_trim_len=1.00 via_span=2 colinear_deg=135.0 corner_deg=135.0 short_edge=2.00 sweep_k=1.20 角点吸附容差=1.50 角点吸附=true 拉伸=true 旋转=true 调试=true
+[component_container_isolated-1] [INFO] [1797303155.390455363] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303155.390782211] [behavior_server]: Configuring
+[component_container_isolated-1] [INFO] [1797303155.395305051] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[component_container_isolated-1] [INFO] [1797303155.406901362] [behavior_server]: Configuring spin
+[component_container_isolated-1] [INFO] [1797303155.412957134] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[component_container_isolated-1] [INFO] [1797303155.421078936] [behavior_server]: Configuring backup
+[component_container_isolated-1] [INFO] [1797303155.442646526] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[component_container_isolated-1] [INFO] [1797303155.458443818] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-1] [INFO] [1797303155.487602399] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[component_container_isolated-1] [INFO] [1797303155.523434460] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-1] [INFO] [1797303155.541504198] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[component_container_isolated-1] [INFO] [1797303155.555226461] [behavior_server]: Configuring wait
+[component_container_isolated-1] [INFO] [1797303155.593193082] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303155.625289807] [bt_navigator]: Configuring
+[component_container_isolated-1] [INFO] [1797303155.920799688] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303155.921835651] [waypoint_follower]: Configuring
+[component_container_isolated-1] [INFO] [1797303155.929077787] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-1] [INFO] [1797303155.933835612] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303155.934534885] [collision_monitor]: Configuring
+[component_container_isolated-1] [INFO] [1797303155.957525438] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container_isolated-1] [INFO] [1797303155.969400770] [ignore_polygon_manager]: ignore_width=0, ignore_range=5.00, debug_mode=0, ignore_height_above=0.00
+[component_container_isolated-1] [INFO] [1797303155.970311717] [ignore_polygon_manager]: Subscribed to edge_reference_paths_no_collision_check
+[component_container_isolated-1] [INFO] [1797303155.970463331] [collision_monitor]: [scan]: Creating Scan
+[component_container_isolated-1] [INFO] [1797303155.970925013] [collision_monitor]: [pointcloud]: Creating PointCloud
+[component_container_isolated-1] [INFO] [1797303155.984600327] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303155.987203440] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-1] [INFO] [1797303156.006255400] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303156.007749606] [controller_server]: Activating
+[component_container_isolated-1] [INFO] [1797303156.007872457] [local_costmap.local_costmap]: Activating
+[component_container_isolated-1] [INFO] [1797303156.007911987] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-1] [INFO] [1797303156.008076871] [local_costmap.local_costmap]: start
+[component_container_isolated-1] [INFO] [1797303156.008124699] [local_costmap.local_costmap]: rgbd_obstacle_layer was activated.
+[component_container_isolated-1] [INFO] [1797303156.011425627] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/nav/keepout1/info" topic for filter info...
+[component_container_isolated-1] [INFO] [1797303156.012641180] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/nav/keepout2/info" topic for filter info...
+[component_container_isolated-1] [INFO] [1797303156.013898981] [local_costmap.local_costmap]: KeepoutFilter: Subscribing to "/nav/keepout3/info" topic for filter info...
+[component_container_isolated-1] [WARN] [1797303156.218613714] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [INFO] [1797303156.265447318] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303156.370428168] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303156.370606080] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303156.371624838] [smoother_server]: Activating
+[component_container_isolated-1] [INFO] [1797303156.371700305] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303156.486359259] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303156.486478691] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303156.488036124] [planner_server]: 激活中
+[component_container_isolated-1] [WARN] [1797303156.610142236] [local_costmap.local_costmap]: /scan buffer updated in 0.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303156.610286035] [local_costmap.local_costmap]: /scan buffer updated in 0.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303156.742172865] [planner_server]: 激活插件 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303156.743746468] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303156.810819726] [local_costmap.local_costmap]: /scan buffer updated in 0.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303156.811019305] [local_costmap.local_costmap]: /scan buffer updated in 0.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303156.848232547] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303156.848335197] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303156.848683916] [behavior_server]: Activating
+[component_container_isolated-1] [INFO] [1797303156.848802259] [behavior_server]: Activating spin
+[component_container_isolated-1] [INFO] [1797303156.848855536] [behavior_server]: Activating backup
+[component_container_isolated-1] [INFO] [1797303156.848885080] [behavior_server]: Activating drive_on_heading
+[component_container_isolated-1] [INFO] [1797303156.848926006] [behavior_server]: Activating assisted_teleop
+[component_container_isolated-1] [INFO] [1797303156.848949789] [behavior_server]: Activating wait
+[component_container_isolated-1] [INFO] [1797303156.849055818] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303156.951087837] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[component_container_isolated-1] [INFO] [1797303156.952142112] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303156.953073520] [bt_navigator]: Activating
+[component_container_isolated-1] [WARN] [1797303157.011564822] [local_costmap.local_costmap]: /scan buffer updated in 1.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.011704504] [local_costmap.local_costmap]: /scan buffer updated in 1.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.210360654] [local_costmap.local_costmap]: /scan buffer updated in 1.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.210838412] [local_costmap.local_costmap]: /scan buffer updated in 1.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.410153846] [local_costmap.local_costmap]: /scan buffer updated in 1.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.410299050] [local_costmap.local_costmap]: /scan buffer updated in 1.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.610161124] [local_costmap.local_costmap]: /scan buffer updated in 1.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.611840959] [local_costmap.local_costmap]: /scan buffer updated in 1.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.810158500] [local_costmap.local_costmap]: /scan buffer updated in 1.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303157.810795710] [local_costmap.local_costmap]: /scan buffer updated in 1.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [ERROR] [1797303157.961909485] [bt_navigator_navigate_through_poses_rclcpp_node]: "path_check" action server not available after waiting for 1 s
+[component_container_isolated-1] [ERROR] [1797303157.988292285] [bt_navigator]: Exception when loading BT: Action server path_check not available
+[component_container_isolated-1] [ERROR] [1797303157.988504493] [bt_navigator]: Error loading XML file: /workspaces/capella_coverage_server/install/share/teb_local_planner/behavior_trees/navigate_through_poses_compatible.xml
+[component_container_isolated-1] [ERROR] [1797303157.994293706] [lifecycle_manager_navigation]: Failed to change state for node: bt_navigator
+[component_container_isolated-1] [ERROR] [1797303157.994387299] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[component_container_isolated-1] [WARN] [1797303158.012090300] [local_costmap.local_costmap]: /scan buffer updated in 2.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.012190689] [local_costmap.local_costmap]: /scan buffer updated in 2.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.210072273] [local_costmap.local_costmap]: /scan buffer updated in 2.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.210190601] [local_costmap.local_costmap]: /scan buffer updated in 2.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.411135924] [local_costmap.local_costmap]: /scan buffer updated in 2.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.411228229] [local_costmap.local_costmap]: /scan buffer updated in 2.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.412441988] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303158.610370393] [local_costmap.local_costmap]: /scan buffer updated in 2.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.611038133] [local_costmap.local_costmap]: /scan buffer updated in 2.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.810161558] [local_costmap.local_costmap]: /scan buffer updated in 2.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303158.810899834] [local_costmap.local_costmap]: /scan buffer updated in 2.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.010216620] [local_costmap.local_costmap]: /scan buffer updated in 3.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.011426529] [local_costmap.local_costmap]: /scan buffer updated in 3.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.210169388] [local_costmap.local_costmap]: /scan buffer updated in 3.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.211605935] [local_costmap.local_costmap]: /scan buffer updated in 3.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.410439418] [local_costmap.local_costmap]: /scan buffer updated in 3.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.411882622] [local_costmap.local_costmap]: /scan buffer updated in 3.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.610260894] [local_costmap.local_costmap]: /scan buffer updated in 3.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.611419809] [local_costmap.local_costmap]: /scan buffer updated in 3.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.810614890] [local_costmap.local_costmap]: /scan buffer updated in 3.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303159.810859985] [local_costmap.local_costmap]: /scan buffer updated in 3.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.010511778] [local_costmap.local_costmap]: /scan buffer updated in 4.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.010639199] [local_costmap.local_costmap]: /scan buffer updated in 4.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.210587624] [local_costmap.local_costmap]: /scan buffer updated in 4.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.213334960] [local_costmap.local_costmap]: /scan buffer updated in 4.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.410224889] [local_costmap.local_costmap]: /scan buffer updated in 4.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.410327577] [local_costmap.local_costmap]: /scan buffer updated in 4.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.610121621] [local_costmap.local_costmap]: /scan buffer updated in 4.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.610223220] [local_costmap.local_costmap]: /scan buffer updated in 4.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.611341247] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303160.812438215] [local_costmap.local_costmap]: /scan buffer updated in 4.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303160.812533058] [local_costmap.local_costmap]: /scan buffer updated in 4.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.010162765] [local_costmap.local_costmap]: /scan buffer updated in 5.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.012117659] [local_costmap.local_costmap]: /scan buffer updated in 5.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.210191652] [local_costmap.local_costmap]: /scan buffer updated in 5.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.211569487] [local_costmap.local_costmap]: /scan buffer updated in 5.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.410193681] [local_costmap.local_costmap]: /scan buffer updated in 5.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.410413005] [local_costmap.local_costmap]: /scan buffer updated in 5.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.610377696] [local_costmap.local_costmap]: /scan buffer updated in 5.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.616219915] [local_costmap.local_costmap]: /scan buffer updated in 5.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.811056702] [local_costmap.local_costmap]: /scan buffer updated in 5.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303161.811219971] [local_costmap.local_costmap]: /scan buffer updated in 5.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.010167587] [local_costmap.local_costmap]: /scan buffer updated in 6.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.012292038] [local_costmap.local_costmap]: /scan buffer updated in 6.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.218300146] [local_costmap.local_costmap]: /scan buffer updated in 6.21s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.218366088] [local_costmap.local_costmap]: /scan buffer updated in 6.21s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.410254766] [local_costmap.local_costmap]: /scan buffer updated in 6.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.412215314] [local_costmap.local_costmap]: /scan buffer updated in 6.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.610186440] [local_costmap.local_costmap]: /scan buffer updated in 6.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.610326122] [local_costmap.local_costmap]: /scan buffer updated in 6.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.611398117] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303162.810154671] [local_costmap.local_costmap]: /scan buffer updated in 6.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303162.810290223] [local_costmap.local_costmap]: /scan buffer updated in 6.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.010383361] [local_costmap.local_costmap]: /scan buffer updated in 7.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.010485149] [local_costmap.local_costmap]: /scan buffer updated in 7.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.210232549] [local_costmap.local_costmap]: /scan buffer updated in 7.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.210397694] [local_costmap.local_costmap]: /scan buffer updated in 7.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.410212215] [local_costmap.local_costmap]: /scan buffer updated in 7.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.410375853] [local_costmap.local_costmap]: /scan buffer updated in 7.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.610376204] [local_costmap.local_costmap]: /scan buffer updated in 7.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.614193940] [local_costmap.local_costmap]: /scan buffer updated in 7.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.810201385] [local_costmap.local_costmap]: /scan buffer updated in 7.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303163.811090851] [local_costmap.local_costmap]: /scan buffer updated in 7.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.010339698] [local_costmap.local_costmap]: /scan buffer updated in 8.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.012540413] [local_costmap.local_costmap]: /scan buffer updated in 8.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.210204669] [local_costmap.local_costmap]: /scan buffer updated in 8.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.211284228] [local_costmap.local_costmap]: /scan buffer updated in 8.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.410886615] [local_costmap.local_costmap]: /scan buffer updated in 8.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.411007673] [local_costmap.local_costmap]: /scan buffer updated in 8.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.610130431] [local_costmap.local_costmap]: /scan buffer updated in 8.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.610210897] [local_costmap.local_costmap]: /scan buffer updated in 8.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.611584224] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303164.810148986] [local_costmap.local_costmap]: /scan buffer updated in 8.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303164.810259463] [local_costmap.local_costmap]: /scan buffer updated in 8.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.010207104] [local_costmap.local_costmap]: /scan buffer updated in 9.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.010420411] [local_costmap.local_costmap]: /scan buffer updated in 9.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.210169145] [local_costmap.local_costmap]: /scan buffer updated in 9.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.211176499] [local_costmap.local_costmap]: /scan buffer updated in 9.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.410167468] [local_costmap.local_costmap]: /scan buffer updated in 9.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.410384068] [local_costmap.local_costmap]: /scan buffer updated in 9.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.611246159] [local_costmap.local_costmap]: /scan buffer updated in 9.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.611354801] [local_costmap.local_costmap]: /scan buffer updated in 9.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.810167790] [local_costmap.local_costmap]: /scan buffer updated in 9.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303165.810345354] [local_costmap.local_costmap]: /scan buffer updated in 9.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.012010275] [local_costmap.local_costmap]: /scan buffer updated in 10.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.012179442] [local_costmap.local_costmap]: /scan buffer updated in 10.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.212758296] [local_costmap.local_costmap]: /scan buffer updated in 10.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.213272652] [local_costmap.local_costmap]: /scan buffer updated in 10.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.410348517] [local_costmap.local_costmap]: /scan buffer updated in 10.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.410468054] [local_costmap.local_costmap]: /scan buffer updated in 10.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.610273003] [local_costmap.local_costmap]: /scan buffer updated in 10.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.612407522] [local_costmap.local_costmap]: /scan buffer updated in 10.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.614949809] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303166.814261396] [local_costmap.local_costmap]: /scan buffer updated in 10.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303166.817151257] [local_costmap.local_costmap]: /scan buffer updated in 10.81s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.010203839] [local_costmap.local_costmap]: /scan buffer updated in 11.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.010427083] [local_costmap.local_costmap]: /scan buffer updated in 11.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.210383706] [local_costmap.local_costmap]: /scan buffer updated in 11.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.210652296] [local_costmap.local_costmap]: /scan buffer updated in 11.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.422286968] [local_costmap.local_costmap]: /scan buffer updated in 11.41s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.422426048] [local_costmap.local_costmap]: /scan buffer updated in 11.41s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.610163170] [local_costmap.local_costmap]: /scan buffer updated in 11.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.610262582] [local_costmap.local_costmap]: /scan buffer updated in 11.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.813287259] [local_costmap.local_costmap]: /scan buffer updated in 11.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303167.813401878] [local_costmap.local_costmap]: /scan buffer updated in 11.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.022210166] [local_costmap.local_costmap]: /scan buffer updated in 12.01s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.022333531] [local_costmap.local_costmap]: /scan buffer updated in 12.01s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.210204205] [local_costmap.local_costmap]: /scan buffer updated in 12.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.213435806] [local_costmap.local_costmap]: /scan buffer updated in 12.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.410205511] [local_costmap.local_costmap]: /scan buffer updated in 12.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.410394593] [local_costmap.local_costmap]: /scan buffer updated in 12.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.610228528] [local_costmap.local_costmap]: /scan buffer updated in 12.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.613246915] [local_costmap.local_costmap]: /scan buffer updated in 12.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.810237626] [local_costmap.local_costmap]: /scan buffer updated in 12.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.810394004] [local_costmap.local_costmap]: /scan buffer updated in 12.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303168.814719181] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303169.010173355] [local_costmap.local_costmap]: /scan buffer updated in 13.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.010286956] [local_costmap.local_costmap]: /scan buffer updated in 13.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.210648715] [local_costmap.local_costmap]: /scan buffer updated in 13.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.212123010] [local_costmap.local_costmap]: /scan buffer updated in 13.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.410145868] [local_costmap.local_costmap]: /scan buffer updated in 13.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.410280355] [local_costmap.local_costmap]: /scan buffer updated in 13.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.610301488] [local_costmap.local_costmap]: /scan buffer updated in 13.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.612981715] [local_costmap.local_costmap]: /scan buffer updated in 13.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.813731837] [local_costmap.local_costmap]: /scan buffer updated in 13.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303169.813851449] [local_costmap.local_costmap]: /scan buffer updated in 13.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.014209227] [local_costmap.local_costmap]: /scan buffer updated in 14.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.014379317] [local_costmap.local_costmap]: /scan buffer updated in 14.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.210153294] [local_costmap.local_costmap]: /scan buffer updated in 14.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.210269520] [local_costmap.local_costmap]: /scan buffer updated in 14.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.413752473] [local_costmap.local_costmap]: /scan buffer updated in 14.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.413848921] [local_costmap.local_costmap]: /scan buffer updated in 14.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.610145409] [local_costmap.local_costmap]: /scan buffer updated in 14.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.610275867] [local_costmap.local_costmap]: /scan buffer updated in 14.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.818243061] [local_costmap.local_costmap]: /scan buffer updated in 14.81s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.818580682] [local_costmap.local_costmap]: /scan buffer updated in 14.81s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303170.819686380] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303171.010357135] [local_costmap.local_costmap]: /scan buffer updated in 15.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.010635454] [local_costmap.local_costmap]: /scan buffer updated in 15.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.210297280] [local_costmap.local_costmap]: /scan buffer updated in 15.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.210440465] [local_costmap.local_costmap]: /scan buffer updated in 15.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.410254114] [local_costmap.local_costmap]: /scan buffer updated in 15.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.410420938] [local_costmap.local_costmap]: /scan buffer updated in 15.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.611381847] [local_costmap.local_costmap]: /scan buffer updated in 15.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.611595660] [local_costmap.local_costmap]: /scan buffer updated in 15.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.815782114] [local_costmap.local_costmap]: /scan buffer updated in 15.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303171.815950969] [local_costmap.local_costmap]: /scan buffer updated in 15.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.010173156] [local_costmap.local_costmap]: /scan buffer updated in 16.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.010309850] [local_costmap.local_costmap]: /scan buffer updated in 16.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.210209021] [local_costmap.local_costmap]: /scan buffer updated in 16.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.210369569] [local_costmap.local_costmap]: /scan buffer updated in 16.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.425608673] [local_costmap.local_costmap]: /scan buffer updated in 16.41s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.425711496] [local_costmap.local_costmap]: /scan buffer updated in 16.41s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.611305217] [local_costmap.local_costmap]: /scan buffer updated in 16.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.611438394] [local_costmap.local_costmap]: /scan buffer updated in 16.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.811049676] [local_costmap.local_costmap]: /scan buffer updated in 16.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303172.811397698] [local_costmap.local_costmap]: /scan buffer updated in 16.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.010291564] [local_costmap.local_costmap]: /scan buffer updated in 17.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.010574654] [local_costmap.local_costmap]: /scan buffer updated in 17.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.011859797] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303173.210257912] [local_costmap.local_costmap]: /scan buffer updated in 17.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.211575715] [local_costmap.local_costmap]: /scan buffer updated in 17.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.410265866] [local_costmap.local_costmap]: /scan buffer updated in 17.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.410455322] [local_costmap.local_costmap]: /scan buffer updated in 17.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.617677316] [local_costmap.local_costmap]: /scan buffer updated in 17.61s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.617775104] [local_costmap.local_costmap]: /scan buffer updated in 17.61s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.810325253] [local_costmap.local_costmap]: /scan buffer updated in 17.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303173.810426358] [local_costmap.local_costmap]: /scan buffer updated in 17.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.013929618] [local_costmap.local_costmap]: /scan buffer updated in 18.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.014185651] [local_costmap.local_costmap]: /scan buffer updated in 18.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.210560325] [local_costmap.local_costmap]: /scan buffer updated in 18.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.211572031] [local_costmap.local_costmap]: /scan buffer updated in 18.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.410247269] [local_costmap.local_costmap]: /scan buffer updated in 18.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.413922074] [local_costmap.local_costmap]: /scan buffer updated in 18.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.614292635] [local_costmap.local_costmap]: /scan buffer updated in 18.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.614399671] [local_costmap.local_costmap]: /scan buffer updated in 18.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.813306110] [local_costmap.local_costmap]: /scan buffer updated in 18.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303174.813383183] [local_costmap.local_costmap]: /scan buffer updated in 18.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.016836687] [local_costmap.local_costmap]: /scan buffer updated in 19.01s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.016949871] [local_costmap.local_costmap]: /scan buffer updated in 19.01s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.018141366] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303175.211846349] [local_costmap.local_costmap]: /scan buffer updated in 19.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.213722999] [local_costmap.local_costmap]: /scan buffer updated in 19.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.410231308] [local_costmap.local_costmap]: /scan buffer updated in 19.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.411904396] [local_costmap.local_costmap]: /scan buffer updated in 19.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.610572409] [local_costmap.local_costmap]: /scan buffer updated in 19.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.610754470] [local_costmap.local_costmap]: /scan buffer updated in 19.60s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.810197763] [local_costmap.local_costmap]: /scan buffer updated in 19.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303175.811479107] [local_costmap.local_costmap]: /scan buffer updated in 19.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.010251813] [local_costmap.local_costmap]: /scan buffer updated in 20.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.010426325] [local_costmap.local_costmap]: /scan buffer updated in 20.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.213661260] [local_costmap.local_costmap]: /scan buffer updated in 20.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.213789726] [local_costmap.local_costmap]: /scan buffer updated in 20.20s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.410188345] [local_costmap.local_costmap]: /scan buffer updated in 20.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.410387628] [local_costmap.local_costmap]: /scan buffer updated in 20.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.626319785] [local_costmap.local_costmap]: /scan buffer updated in 20.61s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.626566627] [local_costmap.local_costmap]: /scan buffer updated in 20.62s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.810065471] [local_costmap.local_costmap]: /scan buffer updated in 20.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303176.812692171] [local_costmap.local_costmap]: /scan buffer updated in 20.80s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303177.010281003] [local_costmap.local_costmap]: /scan buffer updated in 21.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303177.010555786] [local_costmap.local_costmap]: /scan buffer updated in 21.00s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303177.216530098] [local_costmap.local_costmap]: /scan buffer updated in 21.21s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303177.216649836] [local_costmap.local_costmap]: /scan buffer updated in 21.21s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303177.217298934] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303177.410213930] [local_costmap.local_costmap]: /scan buffer updated in 21.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303177.410339555] [local_costmap.local_costmap]: /scan buffer updated in 21.40s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303178.200239418] [local_costmap.local_costmap]: /scan buffer updated in 22.19s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303178.200367610] [local_costmap.local_costmap]: /scan buffer updated in 22.19s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303178.399976349] [local_costmap.local_costmap]: /scan buffer updated in 22.39s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303178.400122287] [local_costmap.local_costmap]: /scan buffer updated in 22.39s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303178.600142583] [local_costmap.local_costmap]: /scan buffer updated in 22.59s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303178.600470889] [local_costmap.local_costmap]: /scan buffer updated in 22.59s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303179.509116553] [local_costmap.local_costmap]: /scan buffer updated in 23.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303179.509268146] [local_costmap.local_costmap]: /scan buffer updated in 23.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303179.509976341] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303179.711327346] [local_costmap.local_costmap]: /scan buffer updated in 23.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303179.711424386] [local_costmap.local_costmap]: /scan buffer updated in 23.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303179.909030801] [local_costmap.local_costmap]: /scan buffer updated in 23.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303179.909149609] [local_costmap.local_costmap]: /scan buffer updated in 23.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.109245713] [local_costmap.local_costmap]: /scan buffer updated in 24.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.109442762] [local_costmap.local_costmap]: /scan buffer updated in 24.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.309089138] [local_costmap.local_costmap]: /scan buffer updated in 24.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.310586419] [local_costmap.local_costmap]: /scan buffer updated in 24.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.511203245] [local_costmap.local_costmap]: /scan buffer updated in 24.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.511298757] [local_costmap.local_costmap]: /scan buffer updated in 24.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.709057272] [local_costmap.local_costmap]: /scan buffer updated in 24.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.709513131] [local_costmap.local_costmap]: /scan buffer updated in 24.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.910511198] [local_costmap.local_costmap]: /scan buffer updated in 24.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303180.910693195] [local_costmap.local_costmap]: /scan buffer updated in 24.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.117104099] [local_costmap.local_costmap]: /scan buffer updated in 25.11s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.117283536] [local_costmap.local_costmap]: /scan buffer updated in 25.11s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.309528630] [local_costmap.local_costmap]: /scan buffer updated in 25.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.309705533] [local_costmap.local_costmap]: /scan buffer updated in 25.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.511425266] [local_costmap.local_costmap]: /scan buffer updated in 25.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.511616848] [local_costmap.local_costmap]: /scan buffer updated in 25.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.512794675] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303181.709095805] [local_costmap.local_costmap]: /scan buffer updated in 25.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.709221814] [local_costmap.local_costmap]: /scan buffer updated in 25.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.909020149] [local_costmap.local_costmap]: /scan buffer updated in 25.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303181.909112336] [local_costmap.local_costmap]: /scan buffer updated in 25.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.114702554] [local_costmap.local_costmap]: /scan buffer updated in 26.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.114790937] [local_costmap.local_costmap]: /scan buffer updated in 26.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.309038056] [local_costmap.local_costmap]: /scan buffer updated in 26.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.309197453] [local_costmap.local_costmap]: /scan buffer updated in 26.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.509051982] [local_costmap.local_costmap]: /scan buffer updated in 26.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.509997043] [local_costmap.local_costmap]: /scan buffer updated in 26.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.709508154] [local_costmap.local_costmap]: /scan buffer updated in 26.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.709849655] [local_costmap.local_costmap]: /scan buffer updated in 26.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.908992644] [local_costmap.local_costmap]: /scan buffer updated in 26.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303182.909877884] [local_costmap.local_costmap]: /scan buffer updated in 26.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.109294485] [local_costmap.local_costmap]: /scan buffer updated in 27.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.109459265] [local_costmap.local_costmap]: /scan buffer updated in 27.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.309330575] [local_costmap.local_costmap]: /scan buffer updated in 27.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.311632294] [local_costmap.local_costmap]: /scan buffer updated in 27.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.513053636] [local_costmap.local_costmap]: /scan buffer updated in 27.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.513208901] [local_costmap.local_costmap]: /scan buffer updated in 27.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.514351230] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303183.709473309] [local_costmap.local_costmap]: /scan buffer updated in 27.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.714076512] [local_costmap.local_costmap]: /scan buffer updated in 27.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.909331357] [local_costmap.local_costmap]: /scan buffer updated in 27.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303183.910459202] [local_costmap.local_costmap]: /scan buffer updated in 27.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.109104002] [local_costmap.local_costmap]: /scan buffer updated in 28.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.109176767] [local_costmap.local_costmap]: /scan buffer updated in 28.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.317107750] [local_costmap.local_costmap]: /scan buffer updated in 28.31s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.317255023] [local_costmap.local_costmap]: /scan buffer updated in 28.31s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.509032065] [local_costmap.local_costmap]: /scan buffer updated in 28.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.509107339] [local_costmap.local_costmap]: /scan buffer updated in 28.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.709049725] [local_costmap.local_costmap]: /scan buffer updated in 28.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.709249688] [local_costmap.local_costmap]: /scan buffer updated in 28.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.909298769] [local_costmap.local_costmap]: /scan buffer updated in 28.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303184.909935709] [local_costmap.local_costmap]: /scan buffer updated in 28.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.110335668] [local_costmap.local_costmap]: /scan buffer updated in 29.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.110756768] [local_costmap.local_costmap]: /scan buffer updated in 29.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.309034516] [local_costmap.local_costmap]: /scan buffer updated in 29.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.309104854] [local_costmap.local_costmap]: /scan buffer updated in 29.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.513117704] [local_costmap.local_costmap]: /scan buffer updated in 29.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.513294459] [local_costmap.local_costmap]: /scan buffer updated in 29.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.514520568] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303185.709280531] [local_costmap.local_costmap]: /scan buffer updated in 29.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.709383602] [local_costmap.local_costmap]: /scan buffer updated in 29.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.913116363] [local_costmap.local_costmap]: /scan buffer updated in 29.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303185.913283160] [local_costmap.local_costmap]: /scan buffer updated in 29.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.109016494] [local_costmap.local_costmap]: /scan buffer updated in 30.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.109151440] [local_costmap.local_costmap]: /scan buffer updated in 30.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.311758859] [local_costmap.local_costmap]: /scan buffer updated in 30.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.311859782] [local_costmap.local_costmap]: /scan buffer updated in 30.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.509150519] [local_costmap.local_costmap]: /scan buffer updated in 30.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.509777381] [local_costmap.local_costmap]: /scan buffer updated in 30.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.711828636] [local_costmap.local_costmap]: /scan buffer updated in 30.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.711936987] [local_costmap.local_costmap]: /scan buffer updated in 30.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.908971399] [local_costmap.local_costmap]: /scan buffer updated in 30.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303186.909794994] [local_costmap.local_costmap]: /scan buffer updated in 30.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.109044284] [local_costmap.local_costmap]: /scan buffer updated in 31.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.110839859] [local_costmap.local_costmap]: /scan buffer updated in 31.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.309049601] [local_costmap.local_costmap]: /scan buffer updated in 31.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.309223250] [local_costmap.local_costmap]: /scan buffer updated in 31.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.509105409] [local_costmap.local_costmap]: /scan buffer updated in 31.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.515799685] [local_costmap.local_costmap]: /scan buffer updated in 31.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.516956085] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303187.719288473] [local_costmap.local_costmap]: /scan buffer updated in 31.71s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.719377092] [local_costmap.local_costmap]: /scan buffer updated in 31.71s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.913081113] [local_costmap.local_costmap]: /scan buffer updated in 31.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303187.913200952] [local_costmap.local_costmap]: /scan buffer updated in 31.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.109064666] [local_costmap.local_costmap]: /scan buffer updated in 32.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.109784293] [local_costmap.local_costmap]: /scan buffer updated in 32.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.311654127] [local_costmap.local_costmap]: /scan buffer updated in 32.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.311788585] [local_costmap.local_costmap]: /scan buffer updated in 32.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.513219253] [local_costmap.local_costmap]: /scan buffer updated in 32.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.513402936] [local_costmap.local_costmap]: /scan buffer updated in 32.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.710049374] [local_costmap.local_costmap]: /scan buffer updated in 32.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.712229254] [local_costmap.local_costmap]: /scan buffer updated in 32.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.913108089] [local_costmap.local_costmap]: /scan buffer updated in 32.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303188.913248211] [local_costmap.local_costmap]: /scan buffer updated in 32.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.113908734] [local_costmap.local_costmap]: /scan buffer updated in 33.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.114037932] [local_costmap.local_costmap]: /scan buffer updated in 33.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.309143285] [local_costmap.local_costmap]: /scan buffer updated in 33.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.309253022] [local_costmap.local_costmap]: /scan buffer updated in 33.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.509095626] [local_costmap.local_costmap]: /scan buffer updated in 33.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.509218427] [local_costmap.local_costmap]: /scan buffer updated in 33.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.712733300] [local_costmap.local_costmap]: /scan buffer updated in 33.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.712937130] [local_costmap.local_costmap]: /scan buffer updated in 33.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.714403956] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303189.909180112] [local_costmap.local_costmap]: /scan buffer updated in 33.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303189.909424723] [local_costmap.local_costmap]: /scan buffer updated in 33.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.109246000] [local_costmap.local_costmap]: /scan buffer updated in 34.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.111407280] [local_costmap.local_costmap]: /scan buffer updated in 34.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.325072877] [local_costmap.local_costmap]: /scan buffer updated in 34.31s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.325185367] [local_costmap.local_costmap]: /scan buffer updated in 34.31s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.509087805] [local_costmap.local_costmap]: /scan buffer updated in 34.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.509221697] [local_costmap.local_costmap]: /scan buffer updated in 34.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.711134189] [local_costmap.local_costmap]: /scan buffer updated in 34.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.711240557] [local_costmap.local_costmap]: /scan buffer updated in 34.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.909136603] [local_costmap.local_costmap]: /scan buffer updated in 34.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303190.909256975] [local_costmap.local_costmap]: /scan buffer updated in 34.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.109309481] [local_costmap.local_costmap]: /scan buffer updated in 35.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.109517480] [local_costmap.local_costmap]: /scan buffer updated in 35.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.310558010] [local_costmap.local_costmap]: /scan buffer updated in 35.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.310643151] [local_costmap.local_costmap]: /scan buffer updated in 35.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.509124545] [local_costmap.local_costmap]: /scan buffer updated in 35.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.509260217] [local_costmap.local_costmap]: /scan buffer updated in 35.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.709176868] [local_costmap.local_costmap]: /scan buffer updated in 35.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.709471271] [local_costmap.local_costmap]: /scan buffer updated in 35.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.919395756] [local_costmap.local_costmap]: /scan buffer updated in 35.91s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.919537602] [local_costmap.local_costmap]: /scan buffer updated in 35.91s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303191.920268415] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303192.111330956] [local_costmap.local_costmap]: /scan buffer updated in 36.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.114938802] [local_costmap.local_costmap]: /scan buffer updated in 36.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.309170708] [local_costmap.local_costmap]: /scan buffer updated in 36.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.310654116] [local_costmap.local_costmap]: /scan buffer updated in 36.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.509047370] [local_costmap.local_costmap]: /scan buffer updated in 36.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.510048690] [local_costmap.local_costmap]: /scan buffer updated in 36.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.709872538] [local_costmap.local_costmap]: /scan buffer updated in 36.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.710677766] [local_costmap.local_costmap]: /scan buffer updated in 36.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.912267178] [local_costmap.local_costmap]: /scan buffer updated in 36.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303192.914430564] [local_costmap.local_costmap]: /scan buffer updated in 36.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.114968322] [local_costmap.local_costmap]: /scan buffer updated in 37.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.115079740] [local_costmap.local_costmap]: /scan buffer updated in 37.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.309033950] [local_costmap.local_costmap]: /scan buffer updated in 37.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.309215746] [local_costmap.local_costmap]: /scan buffer updated in 37.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.509421759] [local_costmap.local_costmap]: /scan buffer updated in 37.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.513354855] [local_costmap.local_costmap]: /scan buffer updated in 37.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.720620336] [local_costmap.local_costmap]: /scan buffer updated in 37.71s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.720806852] [local_costmap.local_costmap]: /scan buffer updated in 37.71s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.909084729] [local_costmap.local_costmap]: /scan buffer updated in 37.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303193.909326736] [local_costmap.local_costmap]: /scan buffer updated in 37.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.109129199] [local_costmap.local_costmap]: /scan buffer updated in 38.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.109305416] [local_costmap.local_costmap]: /scan buffer updated in 38.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.110114811] [local_costmap.local_costmap]: KeepoutFilter: Filter mask was not received
+[component_container_isolated-1] [WARN] [1797303194.309376493] [local_costmap.local_costmap]: /scan buffer updated in 38.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.310682458] [local_costmap.local_costmap]: /scan buffer updated in 38.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.509144401] [local_costmap.local_costmap]: /scan buffer updated in 38.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.509500906] [local_costmap.local_costmap]: /scan buffer updated in 38.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.711934101] [local_costmap.local_costmap]: /scan buffer updated in 38.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.712076249] [local_costmap.local_costmap]: /scan buffer updated in 38.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.909026762] [local_costmap.local_costmap]: /scan buffer updated in 38.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303194.909151704] [local_costmap.local_costmap]: /scan buffer updated in 38.90s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303195.113289593] [local_costmap.local_costmap]: /scan buffer updated in 39.10s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303195.113586854] [local_costmap.local_costmap]: /scan buffer updated in 39.10s, it should be updated every 0.50s.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container_isolated-1]: sending signal 'SIGINT' to process[component_container_isolated-1]
+[component_container_isolated-1] [INFO] [1797303195.176261464] [nav2_container]: Stop requested; shutting down with ROS context still valid
+[component_container_isolated-1] [INFO] [1797303195.198335648] [lifecycle_manager_navigation]: [34m[1mShutting down managed nodes...[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.198621927] [lifecycle_manager_navigation]: [34m[1mDeactivate, cleanup, and shutdown nodes[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.198687909] [lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.199092283] [lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.199540186] [lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.200375867] [lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.200786234] [lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.201383733] [behavior_server]: Deactivating
+[component_container_isolated-1] [INFO] [1797303195.201569077] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303195.309066665] [local_costmap.local_costmap]: /scan buffer updated in 39.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303195.309262709] [local_costmap.local_costmap]: /scan buffer updated in 39.30s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303195.346883593] [lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.348690670] [planner_server]: 停用中
+[component_container_isolated-1] [INFO] [1797303195.387855711] [planner_server]: 停用插件 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303195.388014835] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303195.509092172] [local_costmap.local_costmap]: /scan buffer updated in 39.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303195.509290102] [local_costmap.local_costmap]: /scan buffer updated in 39.50s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303195.533516374] [lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.534326980] [smoother_server]: Deactivating
+[component_container_isolated-1] [INFO] [1797303195.534445318] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container_isolated-1] [WARN] [1797303195.709073027] [local_costmap.local_costmap]: /scan buffer updated in 39.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [WARN] [1797303195.709188205] [local_costmap.local_costmap]: /scan buffer updated in 39.70s, it should be updated every 0.50s.
+[component_container_isolated-1] [INFO] [1797303195.721116702] [lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303195.721997783] [controller_server]: Deactivating
+[component_container_isolated-1] [INFO] [1797303195.722548295] [local_costmap.local_costmap]: Deactivating
+[component_container_isolated-1] [INFO] [1797303195.722617831] [local_costmap.local_costmap]: rgbd_obstacle_layer was deactivated.
+[component_container_isolated-1] [INFO] [1797303195.909700175] [controller_server]: [ControllerServer] publishing velocity: (linear.x:0.000000, angular.z:0.000000)
+[component_container_isolated-1] [INFO] [1797303195.910111163] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303196.021286202] [lifecycle_manager_navigation]: [34m[1mCleaning up velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.026179717] [velocity_smoother]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.027385644] [lifecycle_manager_navigation]: [34m[1mCleaning up collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.027612305] [collision_monitor]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.036483242] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[component_container_isolated-1] [INFO] [1797303196.037029033] [collision_monitor]: [scan]: Destroying Scan
+[component_container_isolated-1] [INFO] [1797303196.041343699] [collision_monitor]: [pointcloud]: Destroying PointCloud
+[component_container_isolated-1] [INFO] [1797303196.053421708] [lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.053692103] [waypoint_follower]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.069975242] [lifecycle_manager_navigation]: [34m[1mCleaning up bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.071815388] [bt_navigator]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.116775485] [bt_navigator]: Completed Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.121955493] [lifecycle_manager_navigation]: [34m[1mCleaning up behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.122554532] [behavior_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.160548087] [lifecycle_manager_navigation]: [34m[1mCleaning up planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.161391031] [planner_server]: 清理中
+[component_container_isolated-1] [INFO] [1797303196.188702316] [planner_server]: 清理插件 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303196.192703253] [planner_server]: 销毁插件 GridBased ，类型为 SmacPlannerHybrid
+[component_container_isolated-1] [INFO] [1797303196.233407963] [lifecycle_manager_navigation]: [34m[1mCleaning up smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.233868102] [smoother_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.244913863] [lifecycle_manager_navigation]: [34m[1mCleaning up controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.245461426] [controller_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.321751701] [local_costmap.local_costmap]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.385103977] [lifecycle_manager_navigation]: [34m[1mShutting down velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.386872065] [velocity_smoother]: Shutting down
+[component_container_isolated-1] [INFO] [1797303196.387227989] [lifecycle_manager_navigation]: [34m[1mShutting down collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.388053476] [collision_monitor]: Shutting down
+[component_container_isolated-1] [INFO] [1797303196.392847083] [lifecycle_manager_navigation]: [34m[1mShutting down waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.393390861] [waypoint_follower]: Shutting down
+[component_container_isolated-1] [INFO] [1797303196.394969115] [lifecycle_manager_navigation]: [34m[1mShutting down bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.396433861] [bt_navigator]: Shutting down
+[component_container_isolated-1] [INFO] [1797303196.396726015] [lifecycle_manager_navigation]: [34m[1mShutting down behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.397879843] [behavior_server]: Shutting down
+[component_container_isolated-1] [INFO] [1797303196.398136358] [lifecycle_manager_navigation]: [34m[1mShutting down planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.399003490] [planner_server]: 关闭中
+[component_container_isolated-1] [INFO] [1797303196.402840671] [lifecycle_manager_navigation]: [34m[1mShutting down smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.403205659] [smoother_server]: Shutting down
+[component_container_isolated-1] [INFO] [1797303196.403394367] [lifecycle_manager_navigation]: [34m[1mShutting down controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.406387119] [controller_server]: Shutting down
+[component_container_isolated-1] [INFO] [1797303196.407517428] [lifecycle_manager_navigation]: [34m[1mDestroying lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.417619273] [lifecycle_manager_navigation]: [34m[1mManaged nodes have been shut down[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.417937651] [nav2_container]: Lifecycle shutdown complete: lifecycle_manager_navigation
+[component_container_isolated-1] [INFO] [1797303196.425781373] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.425913459] [lifecycle_manager_localization]: [34m[1mShutting down managed nodes...[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.425932213] [lifecycle_manager_localization]: [34m[1mDeactivate, cleanup, and shutdown nodes[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.425946947] [lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.426185489] [map_server]: Deactivating
+[component_container_isolated-1] [INFO] [1797303196.426426539] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303196.609821782] [lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.611762875] [map_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1797303196.616909664] [lifecycle_manager_localization]: [34m[1mShutting down map_server[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.617606398] [map_server]: Shutting down
+[component_container_isolated-1] [INFO] [1797303196.618054259] [lifecycle_manager_localization]: [34m[1mDestroying lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.620956223] [lifecycle_manager_localization]: [34m[1mManaged nodes have been shut down[0m[0m
+[component_container_isolated-1] [INFO] [1797303196.623980007] [nav2_container]: Lifecycle shutdown complete: lifecycle_manager_localization
+[component_container_isolated-1] [INFO] [1797303196.641527940] [nav2_container]: Stopping component executors before component destruction
+[component_container_isolated-1] [INFO] [1797303196.646855044] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[component_container_isolated-1] [INFO] [1797303196.651011696] [collision_monitor]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.662775920] [velocity_smoother]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.680464024] [local_costmap.local_costmap]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.700542958] [controller_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.730357812] [waypoint_follower]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.758266997] [bt_navigator]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.768608068] [behavior_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.774638074] [planner_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.794241302] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[component_container_isolated-1] [INFO] [1797303196.796001093] [smoother_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.799670012] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1797303196.801281587] [map_server]: Destroying
+[component_container_isolated-1] [INFO] [1797303196.933636398] [nav2_container]: All components destroyed with context still valid
+[INFO] [component_container_isolated-1]: process has finished cleanly [pid 21517]

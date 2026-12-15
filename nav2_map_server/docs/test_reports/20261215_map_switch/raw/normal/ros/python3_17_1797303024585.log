@@ -1,0 +1,2 @@
+[ERROR] [1797303025.275899946] [rmw_cyclonedds_cpp]: rmw_create_node: failed to create domain, error Error
+[ERROR] [1797303025.276382480] [rcl]: Failed to fini publisher for node: 1

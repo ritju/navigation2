@@ -1,0 +1,51 @@
+[INFO] [1797303046.911233247] [map_switch_18719.map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797303046.911359001] [map_switch_18719.map_server]: Creating
+[INFO] [1797303047.546893712] [map_switch_18719.map_server]: Configuring
+[INFO] [1797303047.547008371] [map_switch_18719.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797303047.553727064] [map_switch_18719.map_server]: Activating
+[INFO] [1797303047.555232822] [map_switch_18719.map_server]: Created bond on independent executor (/map_switch_18719/bond)
+[INFO] [1797303047.851661352] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303049.095451508] [map_switch_18719.map_server]: LoadMap prepared in 1.235 s, publish took 0.009 s, callback total 1.244 s (4111 x 2815); service response transport follows callback
+[INFO] [1797303050.021444275] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303052.985240699] [map_switch_18719.map_server]: LoadMap prepared in 2.330 s, publish took 0.046 s, callback total 2.377 s (6000 x 4000); service response transport follows callback
+[INFO] [1797303054.584314867] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303055.647181006] [map_switch_18719.map_server]: LoadMap prepared in 1.040 s, publish took 0.023 s, callback total 1.063 s (4111 x 2815); service response transport follows callback
+[INFO] [1797303056.303306935] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303058.673166841] [map_switch_18719.map_server]: LoadMap prepared in 2.340 s, publish took 0.029 s, callback total 2.370 s (6000 x 4000); service response transport follows callback
+[INFO] [1797303059.373923478] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303060.440154714] [map_switch_18719.map_server]: LoadMap prepared in 1.053 s, publish took 0.013 s, callback total 1.066 s (4111 x 2815); service response transport follows callback
+[INFO] [1797303061.199542052] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303063.435745333] [map_switch_18719.map_server]: LoadMap prepared in 2.212 s, publish took 0.024 s, callback total 2.236 s (6000 x 4000); service response transport follows callback
+[INFO] [1797303064.275274525] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303065.310037694] [map_switch_18719.map_server]: LoadMap prepared in 1.019 s, publish took 0.016 s, callback total 1.035 s (4111 x 2815); service response transport follows callback
+[INFO] [1797303065.863759118] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303068.204686397] [map_switch_18719.map_server]: LoadMap prepared in 2.298 s, publish took 0.043 s, callback total 2.341 s (6000 x 4000); service response transport follows callback
+[INFO] [1797303069.051569855] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303070.157684673] [map_switch_18719.map_server]: LoadMap prepared in 1.088 s, publish took 0.018 s, callback total 1.106 s (4111 x 2815); service response transport follows callback
+[INFO] [1797303070.842267434] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303073.117536194] [map_switch_18719.map_server]: LoadMap prepared in 2.248 s, publish took 0.027 s, callback total 2.275 s (6000 x 4000); service response transport follows callback
+[INFO] [1797303073.841469732] [map_switch_18719.map_server]: Handling LoadMap request
+[INFO] [1797303073.842906355] [map_switch_18719.map_server]: Handling GetMap request
+[INFO] [1797303073.954805532] [map_switch_18719.map_server]: Deactivating
+[INFO] [1797303073.961924088] [map_switch_18719.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303074.066410641] [map_switch_18719.map_server]: Cleaning up
+[INFO] [1797303074.090024654] [map_switch_18719.map_server]: Configuring
+[INFO] [1797303074.090093301] [map_switch_18719.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797303074.091909645] [map_switch_18719.map_server]: Activating
+[INFO] [1797303074.092605728] [map_switch_18719.map_server]: Created bond on independent executor (/map_switch_18719/bond)
+[INFO] [1797303074.481321145] [map_switch_18719.map_server]: Deactivating
+[INFO] [1797303074.481630407] [map_switch_18719.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303074.591673696] [map_switch_18719.map_server]: Cleaning up
+[INFO] [1797303074.599955503] [map_switch_18719.map_server]: Configuring
+[INFO] [1797303074.600162492] [map_switch_18719.map_server]: yaml-filename parameter is empty, set map through 'load_map'-service
+[INFO] [1797303074.611582080] [map_switch_18719.map_server]: Activating
+[INFO] [1797303074.622566854] [map_switch_18719.map_server]: Created bond on independent executor (/map_switch_18719/bond)
+[INFO] [1797303075.239196947] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797303075.240139859] [map_switch_18719.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1797303075.240431032] [map_switch_18719.map_server]: Deactivating
+[INFO] [1797303075.240781541] [map_switch_18719.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1797303076.346716014] [map_switch_18719.map_server]: Cleaning up
+[INFO] [1797303076.346982669] [map_switch_18719.map_server]: Destroying bond (map_server) to lifecycle manager.

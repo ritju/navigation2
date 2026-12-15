@@ -1,0 +1,16 @@
+1797303025.275506 [88]    python3: failed to enumerate interfaces for "udp": -1
+[ERROR] [1797303025.275899946] [rmw_cyclonedds_cpp]: rmw_create_node: failed to create domain, error Error
+
+>>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+This error state is being overwritten:
+
+  'error not set, at ./src/rcl/node.c:263'
+
+with this new error message:
+
+  'rcl node's rmw handle is invalid, at ./src/rcl/node.c:415'
+
+rcutils_reset_error() should be called after error handling to avoid this.
+<<<
+[ERROR] [1797303025.276382480] [rcl]: Failed to fini publisher for node: 1
+RCLError: error creating node: rcl node's rmw handle is invalid, at ./src/rcl/node.c:415

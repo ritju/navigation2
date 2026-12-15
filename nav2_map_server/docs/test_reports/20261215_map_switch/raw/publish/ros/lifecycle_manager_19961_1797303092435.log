@@ -1,0 +1,20 @@
+[INFO] [1797303092.456903772] [map_switch_19955.lifecycle_manager_localization]: Creating
+[INFO] [1797303092.465068198] [map_switch_19955.lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1797303092.923062841] [map_switch_19955.lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1797303092.923161486] [map_switch_19955.lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1797303092.930984589] [map_switch_19955.lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1797303093.036279288] [map_switch_19955.lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1797303093.036368455] [map_switch_19955.lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1797303093.036383012] [map_switch_19955.lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1797303103.115893044] [map_switch_19955.lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1797303103.116028932] [map_switch_19955.lifecycle_manager_localization]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1797303103.116045163] [map_switch_19955.lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[INFO] [1797303103.299309733] [map_switch_19955.lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[INFO] [1797303103.308245756] [map_switch_19955.lifecycle_manager_localization]: [34m[1mManaged nodes have been reset[0m[0m
+[INFO] [1797303103.309237493] [map_switch_19955.lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1797303103.309300353] [map_switch_19955.lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1797303103.312537344] [map_switch_19955.lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1797303103.420775004] [map_switch_19955.lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1797303103.420847998] [map_switch_19955.lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1797303103.420860319] [map_switch_19955.lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1797303103.921677447] [rclcpp]: signal_handler(signum=2)

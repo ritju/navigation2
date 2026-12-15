@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="10" failures="0" disabled="0" errors="0" time="7.021" timestamp="2026-12-14T10:35:02" name="AllTests">
+  <testsuite name="TestNode" tests="10" failures="0" disabled="0" errors="0" time="7.021" timestamp="2026-12-14T10:35:02">
+    <testcase name="testBinaryState" status="run" result="completed" time="0.35" timestamp="2026-12-14T10:35:02" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testBinaryStateScaled" status="run" result="completed" time="2.565" timestamp="2026-12-14T10:35:02" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testInvertedBinaryState" status="run" result="completed" time="0.345" timestamp="2026-12-14T10:35:05" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testOutOfBounds" status="run" result="completed" time="0.246" timestamp="2026-12-14T10:35:05" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testInfoRePublish" status="run" result="completed" time="0.945" timestamp="2026-12-14T10:35:05" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testMaskRePublish" status="run" result="completed" time="0.449" timestamp="2026-12-14T10:35:06" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testIncorrectFilterType" status="run" result="completed" time="0.523" timestamp="2026-12-14T10:35:07" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testDifferentFrame" status="run" result="completed" time="0.484" timestamp="2026-12-14T10:35:07" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testIncorrectFrame" status="run" result="completed" time="1.055" timestamp="2026-12-14T10:35:08" classname="nav2_costmap_2d.TestNode" />
+    <testcase name="testResetState" status="run" result="completed" time="0.058" timestamp="2026-12-14T10:35:09" classname="nav2_costmap_2d.TestNode" />
+  </testsuite>
+</testsuites>

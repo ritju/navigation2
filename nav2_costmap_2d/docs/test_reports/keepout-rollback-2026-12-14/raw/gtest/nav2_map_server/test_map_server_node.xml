@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nav2_map_server" tests="1" failures="0" time="0.001" errors="1" skipped="0">
+  <testcase classname="nav2_map_server" name="test_map_server_node.missing_result" time="0.001">
+    <error message="The test did not generate a result file:&#10;&#10;[Errno 13] Permission denied: '/workspaces/capella_coverage_server/src/navigation2/nav2_map_server/test/component/test_map_server_launch.py'"/>
+  </testcase>
+</testsuite>
