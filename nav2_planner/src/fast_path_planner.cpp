@@ -8,13 +8,14 @@
 
 #include <algorithm>
 #include <cmath>
+#include <deque>
 #include <limits>
+#include <stdexcept>
 #include <string>
 #include <utility>
 
 #include "nav2_costmap_2d/cost_values.hpp"
 #include "nav2_costmap_2d/exceptions.hpp"
-#include "nav2_costmap_2d/layered_costmap.hpp"
 #include "nav2_util/geometry_utils.hpp"
 #include "tf2/utils.h"
 #include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
@@ -104,6 +105,33 @@ int getIntParam(
   return fallback;
 }
 
+struct CorridorSection
+{
+  double s, left, right;
+  double dy;  // signed hit offset, zero for an outer-only constraint
+};
+
+// Each pair of slices within one vehicle length can occupy the same window.
+// An outer-only slice may veto an earlier hit but never blocks on its own.
+const CorridorSection * updateClearanceWindow(
+  std::deque<CorridorSection> & window, double from, const CorridorSection & current,
+  double & left, double & right)
+{
+  while (!window.empty() && window.front().s < from - 1e-9) {
+    window.pop_front();
+  }
+  window.push_back(current);
+  const CorridorSection * obstacle = nullptr;
+  for (const auto & slice : window) {
+    left = std::min(left, slice.left);
+    right = std::min(right, slice.right);
+    if (slice.dy != 0.0 && (!obstacle || std::fabs(slice.dy) < std::fabs(obstacle->dy))) {
+      obstacle = &slice;
+    }
+  }
+  return obstacle;
+}
+
 }  // namespace
 
 FastPathPlanner::FastPathPlanner()
@@ -134,8 +162,16 @@ void FastPathPlanner::configure(
   enable_line_rotate_ = getBoolParam(node, "enable_line_rotate", true);
   line_rotate_max_iters_ = getIntParam(node, "line_rotate_max_iters", 5);
   line_rotate_goal_shift_tol_ = getDoubleParam(node, "line_rotate_goal_shift_tol", 0.5);
-  corridor_intrusion_tol_ = std::max(
-    0.0, getDoubleParam(node, "corridor_intrusion_tol", 0.08));
+  corridor_intrusion_tol_ = getDoubleParam(node, "corridor_intrusion_tol", 0.08);
+  corridor_lateral_extension_ = getDoubleParam(node, "corridor_lateral_extension", 0.30);
+  corridor_window_extension_ = getDoubleParam(node, "corridor_window_extension", 0.0);
+  for (double value : {corridor_intrusion_tol_, corridor_lateral_extension_,
+    corridor_window_extension_})
+  {
+    if (!std::isfinite(value) || value < 0.0) {
+      throw std::invalid_argument("FastPath corridor distances must be finite and nonnegative");
+    }
+  }
   corner_sweep_scale_ = std::max(0.05, getDoubleParam(node, "corner_sweep_scale", 1.2));
   corner_snap_tolerance_ = std::max(0.0, getDoubleParam(node, "corner_snap_tolerance", 1.5));
   corner_snap_enable_ = getBoolParam(node, "corner_snap_enable", true);
@@ -155,13 +191,13 @@ void FastPathPlanner::configure(
     "[FastPath] 已配置：目标占用容差=%.2f "
     "goal_search_resolution=%.2f "
     "straight_check_length_ratio=%.2f straight_path_resolution=%.2f "
-    "拉伸=%s 旋转=%s 走廊侵入容差=%.3f "
+    "拉伸=%s 旋转=%s 走廊侵入容差=%.3f 每侧扩展=%.3f 前后各延长=%.3f "
     "角点扫描比例=%.2f 角点吸附容差=%.2f 角点吸附=%s 规划器数量=%zu",
     _goal_occupied_tolerance, _goal_search_resolution,
     _straight_check_length_ratio, _straight_path_resolution,
     enable_line_stretch_ ? "true" : "false",
     enable_line_rotate_ ? "true" : "false",
-    corridor_intrusion_tol_,
+    corridor_intrusion_tol_, corridor_lateral_extension_, corridor_window_extension_,
     corner_sweep_scale_, corner_snap_tolerance_,
     corner_snap_enable_ ? "true" : "false",
     planner_ids.size());
@@ -273,6 +309,9 @@ FastPlanResult FastPathPlanner::compute(
   }
 
   const geometry_msgs::msg::PoseStamped original_goal = result.snapped_goal;
+  const bool use_fp = options.strict_goal_footprint;
+  const bool allow_exempt = options.allow_intrusion_exempt && !use_fp;
+  CorridorHit hit = checkCorridor(start, result.snapped_goal, use_fp, allow_exempt);
   auto finish_straight = [&](const char * kind) {
     const double line_yaw = std::atan2(
       result.snapped_goal.pose.position.y - start.pose.position.y,
@@ -292,6 +331,7 @@ FastPlanResult FastPathPlanner::compute(
       kind, prefer_reverse ? "true" : "false", result.path.poses.size(),
       result.snapped_goal.pose.position.x, result.snapped_goal.pose.position.y);
     if (debug_viz_) {
+      debug_viz_->publishIntrusions(start, line_yaw, halfWidth(), hit.samples);
       debug_viz_->publishStraightPath(result.path);
       if (std::string(kind) == "rotate") {
         debug_viz_->publishRotatedPath(result.path);
@@ -299,9 +339,6 @@ FastPlanResult FastPathPlanner::compute(
     }
   };
 
-  const bool use_fp = options.strict_goal_footprint;
-  const bool allow_exempt = options.allow_intrusion_exempt;
-  CorridorHit hit = checkCorridor(start, result.snapped_goal, use_fp, allow_exempt);
   if (debug_viz_) {
     debug_viz_->publishCorridor(
       start, result.snapped_goal, halfWidth(), hit.blocked, hit.pose);
@@ -352,6 +389,10 @@ FastPlanResult FastPathPlanner::compute(
     return result;
   }
 
+  if (debug_viz_) {
+    debug_viz_->publishIntrusions(
+      start, tf2::getYaw(hit.pose.pose.orientation), halfWidth(), hit.samples);
+  }
   result.reason = FastPlanReason::NeedAstar;
   result.snapped_goal = original_goal;
   if (options.rewrite_goal_yaw_to_approach) {
@@ -593,23 +634,6 @@ double FastPathPlanner::robotWidth() const
   return std::max(footprint_y_max_ - footprint_y_min_, res);
 }
 
-double FastPathPlanner::inscribedRadius() const
-{
-  if (!costmap_ros_) {
-    return 0.0;
-  }
-  nav2_costmap_2d::LayeredCostmap * layered = costmap_ros_->getLayeredCostmap();
-  if (!layered) {
-    return 0.0;
-  }
-  return layered->getInscribedRadius();
-}
-
-bool FastPathPlanner::centerlinePrecheckReliable() const
-{
-  return inscribedRadius() + 1e-6 >= halfWidth();
-}
-
 bool FastPathPlanner::isLethalWorld(double wx, double wy) const
 {
   unsigned int mx = 0;
@@ -808,321 +832,153 @@ bool FastPathPlanner::footprintHitsLethal(
   return false;
 }
 
-bool FastPathPlanner::findCenterlineTrigger(
-  double ax, double ay, double ux, double uy,
-  double s_begin, double L,
-  double & s_out, unsigned char & cost_out) const
-{
-  if (s_begin > L + 1e-9) {
-    return false;
-  }
-  const double res = costmap_->getResolution();
-  for (double s = s_begin; ; s += res) {
-    const double sample_s = std::min(s, L);
-    const double wx = ax + ux * sample_s;
-    const double wy = ay + uy * sample_s;
-    unsigned int mx = 0;
-    unsigned int my = 0;
-    if (!costmap_->worldToMap(wx, wy, mx, my)) {
-      s_out = sample_s;
-      cost_out = nav2_costmap_2d::LETHAL_OBSTACLE;
-      return true;
-    }
-    const unsigned char cost = costmap_->getCost(mx, my);
-    if (cost == nav2_costmap_2d::LETHAL_OBSTACLE ||
-      cost == nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE)
-    {
-      s_out = sample_s;
-      cost_out = cost;
-      return true;
-    }
-    if (sample_s >= L - 1e-9) {
-      break;
-    }
-  }
-  return false;
-}
-
-FastPathPlanner::CorridorHit FastPathPlanner::scanHalfWidthBand(
-  const geometry_msgs::msg::PoseStamped & start,
-  double ax, double ay, double ux, double uy, double yaw, double L,
-  double s_begin, double s_end,
-  bool allow_exempt,
-  bool log_accept) const
-{
-  CorridorHit hit;
-  hit.L = L;
-  if (s_end < s_begin - 1e-9) {
-    return hit;
-  }
-  const double hw = halfWidth();
-  const double width = robotWidth();
-  const double res = costmap_->getResolution();
-  const double nx = -std::sin(yaw);
-  const double ny = std::cos(yaw);
-  // s=0 是当前位姿截面：边线贴 254 不否决（机器人已在 S），否则转线永远清不掉起点。
-  const double s0 = (s_begin <= 1e-9) ? res : s_begin;
-  if (s_end < s0 - 1e-9) {
-    return hit;
-  }
-
-  CorridorHit rotate_hit;
-  bool have_rotate = false;
-  int n_exempt = 0;
-
-  auto fill_pose = [&](CorridorHit & out, double sample_s, double px, double py) {
-    out.L = L;
-    out.s = sample_s;
-    out.pose.header = start.header;
-    out.pose.pose.position.x = px;
-    out.pose.pose.position.y = py;
-    out.pose.pose.position.z = 0.0;
-    out.pose.pose.orientation = yawToQuaternion(yaw);
-  };
-
-  for (double s = s0; ; s += res) {
-    const double sample_s = std::min(s, s_end);
-    const double px = ax + ux * sample_s;
-    const double py = ay + uy * sample_s;
-    bool slice_hit = false;
-    bool left = false;
-    bool right = false;
-    double best_abs_dy = std::numeric_limits<double>::max();
-    double best_dy = 0.0;
-
-    for (double t = -hw; ; t += res) {
-      const double sample_t = std::min(t, hw);
-      const double wx = px + sample_t * nx;
-      const double wy = py + sample_t * ny;
-      if (isLethalWorld(wx, wy)) {
-        slice_hit = true;
-        if (sample_t > 0.5 * res) {
-          left = true;
-        } else if (sample_t < -0.5 * res) {
-          right = true;
-        }
-        const double abs_dy = std::fabs(sample_t);
-        if (abs_dy < best_abs_dy) {
-          best_abs_dy = abs_dy;
-          best_dy = sample_t;
-        }
-      }
-      if (sample_t >= hw - 1e-9) {
-        break;
-      }
-    }
-
-    if (slice_hit) {
-      const bool centerline = std::fabs(best_dy) <= 0.5 * res;
-      const bool both = left && right;
-      CorridorHit cur;
-      cur.blocked = true;
-      cur.both_sides = both;
-      cur.dy = best_dy;
-      cur.intrusion = std::max(0.0, hw - std::fabs(best_dy));
-      fill_pose(cur, sample_s, px, py);
-
-      if (both || centerline) {
-        cur.n_exempt = n_exempt;
-        RCLCPP_DEBUG(
-          logger_,
-          "[FastPath] 走廊硬阻塞 s=%.3f dy=%.3f 两侧=%s 中心线=%s",
-          sample_s, best_dy, both ? "true" : "false",
-          centerline ? "true" : "false");
-        return cur;
-      }
-
-      if (!allow_exempt) {
-        cur.n_exempt = n_exempt;
-        RCLCPP_DEBUG(
-          logger_,
-          "[FastPath] 走廊存在 254（不允许豁免） s=%.3f dy=%.3f",
-          sample_s, best_dy);
-        return cur;
-      }
-
-      cur.clearance_len = measureOppositeFreeLength(px, py, nx, ny, best_dy);
-      cur.clearance_ok = cur.clearance_len + 1e-9 >= width;
-      if (!cur.clearance_ok) {
-        cur.n_exempt = n_exempt;
-        RCLCPP_DEBUG(
-          logger_,
-          "[FastPath] 走廊净空不足 s=%.3f dy=%.3f 侵入量=%.3f "
-          "可通行长度=%.3f 宽度=%.3f（无法旋转）",
-          sample_s, best_dy, cur.intrusion, cur.clearance_len, width);
-        return cur;
-      }
-
-      if (cur.intrusion <= corridor_intrusion_tol_ + 1e-9) {
-        ++n_exempt;
-        RCLCPP_DEBUG(
-          logger_,
-          "[FastPath] 走廊障碍豁免 s=%.3f dy=%.3f 侵入量=%.3f<=%.3f "
-          "可通行长度=%.3f",
-          sample_s, best_dy, cur.intrusion, corridor_intrusion_tol_,
-          cur.clearance_len);
-      } else if (!have_rotate || cur.intrusion > rotate_hit.intrusion) {
-        rotate_hit = cur;
-        have_rotate = true;
-      }
-    }
-    if (sample_s >= s_end - 1e-9) {
-      break;
-    }
-  }
-
-  if (have_rotate) {
-    rotate_hit.n_exempt = n_exempt;
-    RCLCPP_DEBUG(
-      logger_,
-      "[FastPath] 走廊旋转候选 s=%.3f dy=%.3f 侵入量=%.3f "
-      "可通行长度=%.3f exempted=%d",
-      rotate_hit.s, rotate_hit.dy, rotate_hit.intrusion,
-      rotate_hit.clearance_len, n_exempt);
-    return rotate_hit;
-  }
-
-  hit.n_exempt = n_exempt;
-  if (log_accept && n_exempt > 0) {
-    RCLCPP_DEBUG(
-      logger_,
-      "[FastPath] 走廊检查通过，豁免同侧 254 切片数= %d 个同侧 254 切片被豁免 "
-      "intrusion_tol=%.3f",
-      n_exempt, corridor_intrusion_tol_);
-  }
-  return hit;
-}
-
-FastPathPlanner::CorridorHit FastPathPlanner::checkBandCorridor(
-  const geometry_msgs::msg::PoseStamped & start,
-  const geometry_msgs::msg::PoseStamped & goal,
-  double front_overhang,
-  bool allow_exempt) const
-{
-  CorridorHit hit;
-  const double ax = start.pose.position.x;
-  const double ay = start.pose.position.y;
-  const double bx = goal.pose.position.x;
-  const double by = goal.pose.position.y;
-  hit.L = std::hypot(bx - ax, by - ay);
-  const double yaw = std::atan2(by - ay, bx - ax);
-  const double ux = (hit.L > 1e-6) ? (bx - ax) / hit.L : 1.0;
-  const double uy = (hit.L > 1e-6) ? (by - ay) / hit.L : 0.0;
-  const double front = std::max(0.0, front_overhang);
-  const double s_limit = hit.L + front;
-  const double res = costmap_->getResolution();
-
-  if (centerlinePrecheckReliable()) {
-    const double W = std::max(
-      inscribedRadius() + res,
-      straightCheckStep());
-    double s_cursor = 0.0;
-    double scanned_until = -1.0;
-    int n_exempt_all = 0;
-    double s_trig = 0.0;
-    unsigned char trig_cost = 0;
-
-    while (findCenterlineTrigger(
-        ax, ay, ux, uy, s_cursor, hit.L, s_trig, trig_cost))
-    {
-      if (trig_cost == nav2_costmap_2d::LETHAL_OBSTACLE) {
-        hit.blocked = true;
-        hit.s = s_trig;
-        hit.dy = 0.0;
-        hit.intrusion = halfWidth();
-        hit.n_exempt = n_exempt_all;
-        hit.pose.header = start.header;
-        hit.pose.pose.position.x = ax + ux * s_trig;
-        hit.pose.pose.position.y = ay + uy * s_trig;
-        hit.pose.pose.position.z = 0.0;
-        hit.pose.pose.orientation = yawToQuaternion(yaw);
-        RCLCPP_DEBUG(
-          logger_,
-          "[FastPath] 走廊硬阻塞 中心线 254 s=%.3f / %.3f",
-          s_trig, hit.L);
-        return hit;
-      }
-
-      // 253：已在先前窗口内扫过半宽则不再重复开窗，但中线 254 上面已先判过。
-      if (s_trig <= scanned_until + 1e-9) {
-        s_cursor = s_trig + res;
-        continue;
-      }
-
-      const double s0 = std::max(0.0, s_trig - W);
-      double s1 = std::min(s_limit, s_trig + W);
-      if (front > 1e-6 && s_trig + W >= hit.L) {
-        s1 = s_limit;
-      }
-      RCLCPP_DEBUG(
-        logger_,
-        "[FastPath] 中心线 253 s=%.3f / %.3f 窗口=[%.3f, %.3f] 前伸=%.3f",
-        s_trig, hit.L, s0, s1, front);
-      CorridorHit deep = scanHalfWidthBand(
-        start, ax, ay, ux, uy, yaw, hit.L, s0, s1, allow_exempt, false);
-      if (deep.blocked) {
-        deep.n_exempt += n_exempt_all;
-        return deep;
-      }
-      n_exempt_all += deep.n_exempt;
-      scanned_until = s1;
-      s_cursor = s_trig + res;
-    }
-
-    if (front > 1e-6 && scanned_until + 1e-9 < s_limit) {
-      const double nose0 = std::max(hit.L, scanned_until);
-      CorridorHit nose = scanHalfWidthBand(
-        start, ax, ay, ux, uy, yaw, hit.L, nose0, s_limit, allow_exempt, false);
-      if (nose.blocked) {
-        nose.n_exempt += n_exempt_all;
-        return nose;
-      }
-      n_exempt_all += nose.n_exempt;
-    }
-
-    if (n_exempt_all > 0) {
-      RCLCPP_DEBUG(
-        logger_,
-        "[FastPath] 走廊检查通过，豁免同侧 254 切片数= %d 个同侧 254 切片被豁免 "
-        "intrusion_tol=%.3f",
-        n_exempt_all, corridor_intrusion_tol_);
-    }
-    hit.n_exempt = n_exempt_all;
-    return hit;
-  }
-
-  RCLCPP_DEBUG(
-    logger_,
-    "[FastPath] 内切半径=%.3f < 半宽=%.3f，完整扫描带 [0, %.3f]",
-    inscribedRadius(), halfWidth(), s_limit);
-  return scanHalfWidthBand(
-    start, ax, ay, ux, uy, yaw, hit.L, 0.0, s_limit, allow_exempt);
-}
-
 FastPathPlanner::CorridorHit FastPathPlanner::checkCorridor(
   const geometry_msgs::msg::PoseStamped & start,
   const geometry_msgs::msg::PoseStamped & goal,
   bool use_footprint_corridor,
   bool allow_exempt) const
 {
-  if (use_footprint_corridor) {
-    return checkBandCorridor(start, goal, footprint_front_x_, allow_exempt);
+  const auto & a = start.pose.position;
+  const auto & b = goal.pose.position;
+  const double length = std::hypot(b.x - a.x, b.y - a.y);
+  const double yaw = std::atan2(b.y - a.y, b.x - a.x);
+  const double ux = std::cos(yaw), uy = std::sin(yaw);
+  const double end = length + (use_footprint_corridor ? footprint_front_x_ : 0.0);
+  const double res = costmap_->getResolution();
+  const double hw = halfWidth();
+  const double width = robotWidth();
+  const double span = footprint_front_x_ - footprint_back_x_ + 2.0 * corridor_window_extension_;
+  const double limit = hw + corridor_lateral_extension_;
+  const bool exempt = allow_exempt && !use_footprint_corridor && corridor_intrusion_tol_ > 0.0;
+  const bool trace = debug_viz_ && debug_viz_->enabled();
+  constexpr double eps = 1e-9;
+
+  std::deque<CorridorSection> window;
+  CorridorHit result;
+  result.L = length;
+
+  auto block = [&](const char * reason, double s, double dy, bool both, double clearance,
+      double from, double to, double low, double high) {
+      result.blocked = true;
+      result.both_sides = both;
+      result.s = s;
+      result.dy = dy;
+      result.intrusion = std::max(0.0, hw - std::fabs(dy));
+      result.clearance_len = clearance;
+      result.clearance_ok = clearance + eps >= width;
+      result.pose.header = start.header;
+      result.pose.pose.position.x = a.x + ux * s;
+      result.pose.pose.position.y = a.y + uy * s;
+      result.pose.pose.orientation = yawToQuaternion(yaw);
+      result.n_exempt = 0;
+      if (trace) {
+        result.samples.clear();
+        result.samples.push_back({
+            result.s, result.dy, result.intrusion, from, to, low, high, reason});
+      }
+      RCLCPP_DEBUG(
+        logger_, "[FastPath] %s s=%.3f dy=%.3f depth=%.3f window=[%.3f,%.3f] free=%.3f",
+        reason, result.s, result.dy, result.intrusion, from, to, result.clearance_len);
+    };
+
+  // Keep the original transverse sampling phase. Never skip a side obstacle
+  // just because there is no inflated cell on the centre line (e.g. keepout).
+  // Limit the combined x/y advance to one cell on oblique segments.
+  const double step = res / (std::fabs(ux) + std::fabs(uy));
+  for (double s = std::min(step, end); end > eps; s = std::min(s + step, end)) {
+    const double px = a.x + ux * s;
+    const double py = a.y + uy * s;
+    auto lethal = [&](double d) {return isLethalWorld(px - uy * d, py + ux * d);};
+    double left = limit, right = limit;
+    bool left_hit = false, right_hit = false;
+    bool center = lethal(0.0);
+    for (double d = -hw; !center; d = std::min(d + res, hw)) {
+      if (lethal(d)) {
+        if (std::fabs(d) <= 0.5 * res) {
+          center = true;
+        } else if (d > 0.0) {
+          left_hit = true;
+          left = std::min(left, d);
+        } else {
+          right_hit = true;
+          right = std::min(right, -d);
+        }
+      }
+      if (d >= hw - eps) {break;}
+    }
+
+    const bool both = left_hit && right_hit;
+    const bool hit = left_hit || right_hit;
+    const double dy = left_hit && (!right_hit || left <= right) ? left : -right;
+    const double depth = hw - std::fabs(dy);
+    if (center || both) {
+      block(center ? "CENTER" : "BOTH_SIDES", s, center ? 0.0 : dy, both, 0.0, s, s, 0.0, 0.0);
+      return result;
+    }
+
+    if (hit && (!exempt || depth > corridor_intrusion_tol_ + eps)) {
+      // A strict or deep collision can still be a rotation candidate. Keep
+      // its longer clearance probe separate from the shallow shift budget.
+      const double free = measureOppositeFreeLength(px, py, -uy, ux, dy);
+      if (!result.blocked || depth > result.intrusion || free + eps < width) {
+        block(!exempt ? "STRICT" : "DEPTH", s, dy, false, free, s, s, 0.0, 0.0);
+      }
+      if (!result.clearance_ok) {return result;}
+    } else if (exempt) {
+      // The extension is probed from each original edge, so tuning it cannot
+      // shift the inner samples. Bound clearance by the last free probe.
+      auto outside = [&](double sign) {
+          double free = hw;
+          while (free < limit - eps) {
+            const double next = std::min(free + res, limit);
+            if (lethal(sign * next)) {break;}
+            free = next;
+          }
+          return free;
+        };
+      if (!left_hit) {left = outside(1.0);}
+      if (!right_hit) {right = outside(-1.0);}
+
+      if (hit || left < limit || right < limit) {
+        const double from = std::max(0.0, s - span);
+        const auto * obstacle = updateClearanceWindow(
+          window, from, {s, left, right, hit ? dy : 0.0}, left, right);
+        const double low = hw - right;
+        const double high = left - hw;
+        if (obstacle && (left + right + eps < width || low > high + eps)) {
+          block("WINDOW", obstacle->s, obstacle->dy, false, left + right, from, s, low, high);
+          result.clearance_ok = false;
+          return result;
+        }
+        if (hit && !result.blocked) {
+          ++result.n_exempt;
+          if (trace) {
+            result.samples.push_back({s, dy, depth, from, s, low, high, ""});
+          }
+        }
+        if (obstacle && trace && !result.blocked) {
+          // Only keep the tightest observed window per hit for RViz.
+          for (auto it = result.samples.rbegin(); it != result.samples.rend(); ++it) {
+            if (it->s < from - eps) {break;}
+            if (high - low < it->shift_max - it->shift_min) {
+              it->window_start = from;
+              it->window_end = s;
+              it->shift_min = low;
+              it->shift_max = high;
+            }
+          }
+        }
+      }
+    }
+    if (s >= end - eps) {break;}
   }
-  return checkBandCorridor(start, goal, 0.0, allow_exempt);
-}
 
-FastPathPlanner::CorridorHit FastPathPlanner::checkFootprintCorridor(
-  const geometry_msgs::msg::PoseStamped & start,
-  const geometry_msgs::msg::PoseStamped & goal) const
-{
-  return checkBandCorridor(start, goal, footprint_front_x_, true);
-}
-
-FastPathPlanner::CorridorHit FastPathPlanner::checkHalfWidthCorridor(
-  const geometry_msgs::msg::PoseStamped & start,
-  const geometry_msgs::msg::PoseStamped & goal) const
-{
-  return checkBandCorridor(start, goal, 0.0, true);
+  if (!result.blocked && result.n_exempt > 0) {
+    RCLCPP_DEBUG(
+      logger_, "[FastPath] 走廊检查通过，豁免切片=%d tol=%.3f extension=%.3f window=%.3f",
+      result.n_exempt, corridor_intrusion_tol_, corridor_lateral_extension_, span);
+  }
+  return result;
 }
 
 nav_msgs::msg::Path FastPathPlanner::buildStraightPath(
@@ -1304,7 +1160,7 @@ bool FastPathPlanner::tryRotateGoal(
         debug_viz_->publishAdjustedGoal(rotated, "rotate");
       }
       goal = rotated;
-      hit = again;
+      hit = std::move(again);
       (void)L0;
       return true;
     }
@@ -1318,7 +1174,7 @@ bool FastPathPlanner::tryRotateGoal(
       goal = goal_on_entry;
       return false;
     }
-    hit = again;
+    hit = std::move(again);
     if (debug_viz_) {
       debug_viz_->publishCorridor(start, rotated, halfWidth(), true, again.pose);
       debug_viz_->publishCollision(again.pose, 0.0, again.dy, again.s, again.L);

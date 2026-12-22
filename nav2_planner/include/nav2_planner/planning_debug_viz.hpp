@@ -25,6 +25,16 @@
 namespace nav2_planner
 {
 
+// Path coordinates in metres. Positive dy and shifts point left of S -> G.
+struct IntrusionSample
+{
+  double s, dy, depth;
+  double window_start, window_end;
+  double shift_min, shift_max;
+  std::string rejection;  // empty for an accepted sample
+};
+
+
 /**
  * @brief through-poses / FastPath / Hybrid 裁剪的 RViz 调试可视化。
  *
@@ -92,6 +102,10 @@ public:
     double sample_d,
     double segment_length);
 
+  void publishIntrusions(
+    const geometry_msgs::msg::PoseStamped & start, double yaw, double half_width,
+    const std::vector<IntrusionSample> & samples);
+
   /** 半宽走廊矩形（S→G，不加前后悬）。blocked 时用红框，通时用绿框。 */
   void publishCorridor(
     const geometry_msgs::msg::PoseStamped & start,
@@ -135,6 +149,10 @@ private:
   using PathPub = rclcpp_lifecycle::LifecyclePublisher<nav_msgs::msg::Path>;
   using MarkerPub = rclcpp_lifecycle::LifecyclePublisher<MarkerArray>;
 
+  friend class FastPathTest;
+  MarkerArray intrusionMarkers(
+    const geometry_msgs::msg::PoseStamped & start, double yaw, double half_width,
+    const std::vector<IntrusionSample> & samples) const;
   bool canPublish() const;
   int markerId(int local = 0) const;
   int markerId(int local, int extra) const;
