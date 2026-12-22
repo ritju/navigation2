@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="11" failures="0" disabled="0" errors="0" time="0.002" timestamp="2026-12-21T11:01:26" name="AllTests">
+  <testsuite name="FastPathTest" tests="11" failures="0" disabled="0" errors="0" time="0.002" timestamp="2026-12-21T11:01:26">
+    <testcase name="StraightAndOuterOnlyStayFree" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="ShallowAndStrict" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="ScanDistanceDoesNotMoveInnerSamples" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="HardBlocksAndDeepRotationCandidate" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="DelayedOppositeConstraintsInBothOrders" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="RotationRechecksExemptionPolicy" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="LaterObstacleNarrowsReportedShift" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="LengthSweep" status="run" result="completed" time="0.002" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="FrontOverhangAndSegmentEnd" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="DiagonalAndDebugOff" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+    <testcase name="AcceptedAndRejectedMarkers" status="run" result="completed" time="0" timestamp="2026-12-21T11:01:26" classname="nav2_planner.FastPathTest" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,76 @@
+2026-12-21T10:59:09Z
+[ 20%] Built target gtest_main
+[ 40%] Built target gtest
+[ 80%] Built target planner_server_core
+Consolidate compiler generated dependencies of target test_dynamic_parameters
+[ 90%] Building CXX object test/CMakeFiles/test_dynamic_parameters.dir/test_dynamic_parameters.cpp.o
+[100%] Linking CXX executable test_dynamic_parameters
+[100%] Built target test_dynamic_parameters
+	libplanner_server_core.so => /tmp/capella-fp-20261221/libplanner_server_core.so (0x0000787352521000)
+Internal ctest changing into directory: /tmp/capella-fp-20261221
+UpdateCTestConfiguration  from :/tmp/capella-fp-20261221/CTestConfiguration.ini
+Parse Config file:/tmp/capella-fp-20261221/CTestConfiguration.ini
+ Add coverage exclude regular expressions.
+UpdateCTestConfiguration  from :/tmp/capella-fp-20261221/CTestConfiguration.ini
+Parse Config file:/tmp/capella-fp-20261221/CTestConfiguration.ini
+Test project /tmp/capella-fp-20261221
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 9
+    Start 9: test_dynamic_parameters
+
+9: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/tmp/capella-fp-20261221/test_results/nav2_planner/test_dynamic_parameters.gtest.xml" "--package-name" "nav2_planner" "--output-file" "/tmp/capella-fp-20261221/ament_cmake_gtest/test_dynamic_parameters.txt" "--command" "/tmp/capella-fp-20261221/test/test_dynamic_parameters" "--gtest_output=xml:/tmp/capella-fp-20261221/test_results/nav2_planner/test_dynamic_parameters.gtest.xml"
+9: Test timeout computed to be: 60
+9: -- run_test.py: invoking following command in '/tmp/capella-fp-20261221/test':
+9:  - /tmp/capella-fp-20261221/test/test_dynamic_parameters --gtest_output=xml:/tmp/capella-fp-20261221/test_results/nav2_planner/test_dynamic_parameters.gtest.xml
+9: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+9: [==========] Running 2 tests from 1 test suite.
+9: [----------] Global test environment set-up.
+9: [----------] 2 tests from WPTest
+9: [ RUN      ] WPTest.test_dynamic_parameters
+9: getifaddrs: Operation not permitted
+9: getifaddrs: Operation not permitted
+9: getifaddrs: Operation not permitted
+9: [37;1m2026-12-21 10:59:15.490 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+9: unknown file: Failure
+9: C++ exception with description "open: Operation not permitted" thrown in the test body.
+9: [  FAILED  ] WPTest.test_dynamic_parameters (5 ms)
+9: [ RUN      ] WPTest.terminalPolicyAndCorridorUpdates
+9: getifaddrs: Operation not permitted
+9: [37;1m2026-12-21 10:59:15.493 [31;1m[[37;1mTRANSPORT[31;1m Error] [37mAll whitelist interfaces were filtered out[34;1m -> Function [36mUDPv4Transport[m
+9: unknown file: Failure
+9: C++ exception with description "open: Operation not permitted" thrown in the test body.
+9: [  FAILED  ] WPTest.terminalPolicyAndCorridorUpdates (0 ms)
+9: [----------] 2 tests from WPTest (5 ms total)
+9: 
+9: [----------] Global test environment tear-down
+9: [==========] 2 tests from 1 test suite ran. (5 ms total)
+9: [  PASSED  ] 0 tests.
+9: [  FAILED  ] 2 tests, listed below:
+9: [  FAILED  ] WPTest.test_dynamic_parameters
+9: [  FAILED  ] WPTest.terminalPolicyAndCorridorUpdates
+9: 
+9:  2 FAILED TESTS
+9: -- run_test.py: return code 1
+9: -- run_test.py: inject classname prefix into gtest result file '/tmp/capella-fp-20261221/test_results/nav2_planner/test_dynamic_parameters.gtest.xml'
+9: -- run_test.py: verify result file '/tmp/capella-fp-20261221/test_results/nav2_planner/test_dynamic_parameters.gtest.xml'
+1/1 Test #9: test_dynamic_parameters ..........***Failed    0.17 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+gtest    =   0.17 sec*proc (1 test)
+
+Total Test time (real) =   0.17 sec
+
+The following tests FAILED:
+	  9 - test_dynamic_parameters (Failed)
+Errors while running CTest
+Output from these tests are in: /tmp/capella-fp-20261221/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+exit_code=8
+2026-12-21T10:59:15Z

@@ -1,0 +1,39 @@
+2026-12-21T11:04:08Z
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+cmake version 3.22.1
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+Python 3.10.12
+e984f4260c6554c22de7212bd8321605f75bcaf0
+?? src/nav2_bringup/params/nav2_params.yaml
+?? src/nav2_bringup/params/nav2_params_planner.yaml
+1d7749c287d069647fbefebf0b50ffbf0fa2bdfc
+ M nav2_planner/doc/planner_server_params.example.yaml
+ M nav2_planner/doc/through_poses_guidance_path_scheme.md
+ M nav2_planner/doc/via_role_corner_snap_scheme.md
+ M nav2_planner/include/nav2_planner/fast_path_planner.hpp
+ M nav2_planner/include/nav2_planner/planning_debug_viz.hpp
+ M nav2_planner/src/fast_path_planner.cpp
+ M nav2_planner/src/planner_server.cpp
+ M nav2_planner/src/planning_debug_viz.cpp
+ M nav2_planner/test/CMakeLists.txt
+ M nav2_planner/test/test_dynamic_parameters.cpp
+?? nav2_planner/docs/test_reports/20261221_fastpath_corridor/
+?? nav2_planner/test/test_fast_path_corridor.cpp
+1087fddb71db1f3cfa82ed5d06b02bc9318d50262567a7940225166065b6d904  src/nav2_bringup/params/nav2_params.yaml
+f86ba7f70c066c8ce78c592895b4f9f54eee4dcbcfc3ba729d9fa9decbdcbbc8  src/nav2_bringup/params/nav2_params_planner.yaml
+dcda23b73dc6ae70cadfd4d1a14fb4350dc6a725d14ac8164da6d753cf37c5cc  src/navigation2/nav2_planner/src/fast_path_planner.cpp
+da075fd196cd1c73504f016225a608500d5f8c66f41984d891cb9c8c48ac87d6  src/navigation2/nav2_planner/src/main.cpp
+ba6dfe519589ec4cc77a0ec480abc2d15cf19d0a0b561957fd7787f949d84d2f  src/navigation2/nav2_planner/src/planner_server.cpp
+a3f77b9d42f10426948ffb69c4f31b84417d5256007e49b87fd7a18f2ae17904  src/navigation2/nav2_planner/src/planning_debug_viz.cpp
+f2e88140b117774113ec5dce99aa020953d6b79356eb57ecdec7ef345eb75359  src/navigation2/nav2_planner/include/nav2_planner/fast_path_planner.hpp
+f1200edb12dd937033f53fb720d52131946939cc5031fd1ff5138b2b8f1a108d  src/navigation2/nav2_planner/include/nav2_planner/planner_server.hpp
+fe743678700b9334d834c2a86430a67befcff07c8e9d689bd44485339177d2b9  src/navigation2/nav2_planner/include/nav2_planner/planning_debug_viz.hpp
+ea5bd843c7c8877cb1ab61f2c3a14d2a3293aded75389d1d5a7ca22a6bfeb397  src/navigation2/nav2_planner/test/test_dynamic_parameters.cpp
+defb3d54a698e1021c6903ee3897dd4d0d09b43b2e6e20de0d9137ef501ea6b8  src/navigation2/nav2_planner/test/test_fast_path_corridor.cpp
+src/nav2_bringup/params/nav2_params.yaml {'corridor_intrusion_tol': 0.3, 'corridor_lateral_extension': 0.3, 'corridor_window_extension': 0.0}
+src/nav2_bringup/params/nav2_params_planner.yaml {'corridor_intrusion_tol': 0.3, 'corridor_lateral_extension': 0.3, 'corridor_window_extension': 0.0}
+src/navigation2/nav2_planner/doc/planner_server_params.example.yaml {'corridor_intrusion_tol': 0.4, 'corridor_lateral_extension': 0.4, 'corridor_window_extension': 0.0}
+test_dynamic_parameters {'tests': '2', 'failures': '0', 'disabled': '0', 'errors': '0', 'time': '0.082', 'timestamp': '2026-12-21T11:01:25', 'name': 'AllTests'}
+test_fast_path_corridor {'tests': '11', 'failures': '0', 'disabled': '0', 'errors': '0', 'time': '0.002', 'timestamp': '2026-12-21T11:01:26', 'name': 'AllTests'}
+2026-12-21T11:04:08Z
+exit_code=0

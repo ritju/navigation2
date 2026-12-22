@@ -223,10 +223,10 @@ Corner / Short 本轮 **不做** `tryStretchGoal`（snap 已是占用调整，�
 
 | 角色 | 中心线 | 边线 / 车体 | 浅侵入豁免 |
 |---|---|---|---|
-| `LongInterior` | 现状 | 半宽加深，只认 254 | 开（现状 $\delta$） |
-| `Short` | 现状粗检 | $G$ 侧窗口按**扫掠矩形** | **关** |
-| `Corner` | 现状粗检 | $G$ 侧窗口按**扫掠矩形**（$\psi_{\mathrm{in}}$ 或弦向）抽点 | **关** |
-| `Last` | 现状 + 前悬 | 静止 footprint snap；前悬半宽截面（现状） | 近段规则不变 |
+| `LongInterior` | 逐截面检查 | 扩展截面与车长窗口 | 允许单侧浅侵入 |
+| `Short` | 逐截面检查 | $G$ 侧窗口按**扫掠矩形** | **关** |
+| `Corner` | 逐截面检查 | $G$ 侧窗口按**扫掠矩形**（$\psi_{\mathrm{in}}$ 或弦向）抽点 | **关** |
+| `Last` | 现状 + 前悬 | 静止 footprint snap；前悬半宽截面（现状） | **整段关闭** |
 
 $s=0$ 仍不否决。长边内部禁止扫掠矩形。
 
@@ -260,9 +260,9 @@ computePlanThroughPoses(start, goals[0..N-1]):
 fillOptions(role, S, G, is_last):
   opt.strict_goal_footprint = role in {Last, Corner, Short}
   opt.use_corner_sweep     = (role == Corner or role == Short)
-  opt.short_no_exempt      = (role == Short or role == Corner)
+  opt.allow_intrusion_exempt = not is_last and not opt.use_corner_sweep
   opt.allow_stretch = (near or is_last) and enable_line_stretch and (role != Corner) and (role != Short)
-  opt.allow_rotate  = near and enable_line_rotate
+  opt.allow_rotate  = near and enable_line_rotate and not opt.use_corner_sweep
   opt.rewrite_goal_yaw_to_approach = 现规则
   opt.heading_gate = (role == LongInterior) and near_dist and not is_last
   opt.out_yaw = roles[i].out_yaw
@@ -349,7 +349,7 @@ RViz：原始折线；角点 Marker；扫掠矩形（入/出 yaw 可各一）；
 - 贴边长行不被 $R_f$ 半宽从墙边吸走。
 - 短连接边：目标静止 footprint 可占据，局部能跟完。
 - snap 半径内失败：中间缺 via，concat 不断；最后一点失败。
-- 单点 NavigateToPose：无分类，与现在一致。
+- 单点 NavigateToPose 全程禁用浅侵入豁免，详见[走廊检查](through_poses_guidance_path_scheme.md)。
 - 不出现短距锁作业 yaw 导致的 Hybrid 绕圈。
 
 ---

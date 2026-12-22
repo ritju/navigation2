@@ -8,7 +8,7 @@ planner_server:
     enable_straight_expand: false       # FastPath 直线走廊总开关；false 则只 snap 后交给 Hybrid
     goal_occupied_tolerance: 1.0       # 目标 254 占用时环搜半径 (m)
     goal_search_resolution: 0.2        # 环搜步长 (m)
-    straight_check_length_ratio: 0.5   # 中心线加深窗口下限相对车长
+    straight_check_length_ratio: 0.5   # 转线最小力臂相对车长的比例
     straight_path_resolution: 0.1      # 直线路径点间距 (m)
 
     # ---------- through-poses 弱引导 ----------
@@ -31,7 +31,9 @@ planner_server:
     enable_line_rotate: true           # 近段单侧转线；远段关闭；最后一段仍仅近段转线
     line_rotate_max_iters: 5
     line_rotate_goal_shift_tol: 0.5
-    corridor_intrusion_tol: 0.4       # 单侧 254 最大侵入；小于该值且对侧净空>=车宽则接受原直线
+    corridor_intrusion_tol: 0.4       # 普通中间段单侧最大侵入 (m)，含等号，0 关闭；单点和最后一段始终关闭
+    corridor_lateral_extension: 0.4   # 每侧额外净空扫描距离 (m)，不改变碰撞半宽
+    corridor_window_extension: 0.0    # 车长窗口前后各延长 (m)，总长 = 车长 + 2 倍此值
 
     # ---------- RViz：planning_debug/* ----------
     publish_planning_debug: false       # 发布调试 Path/Marker；false 则只打日志

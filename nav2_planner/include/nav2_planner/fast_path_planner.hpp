@@ -72,8 +72,8 @@ struct FastPlanOptions
   bool rewrite_goal_yaw_to_approach{true};
   /** Corner / Short：占用/snap 用扫掠矩形，入/出 yaw 都要自由。 */
   bool use_corner_sweep{false};
-  /** false：半宽走廊碰到 254 立即否决（短边/角点关闭浅侵入豁免）。 */
-  bool allow_intrusion_exempt{true};
+  /** 仅普通中间段可显式开启浅侵入豁免。 */
+  bool allow_intrusion_exempt{false};
   /** 原始折线出边 yaw；非有限则角点只查入边。 */
   double out_yaw{std::numeric_limits<double>::quiet_NaN()};
   /** 环搜半径；<0 则用 goal_occupied_tolerance。Corner/Short 用 corner_snap_tolerance。 */
@@ -114,8 +114,8 @@ public:
 
   /**
    * @brief 先 snap，再走廊直线；近段可缩短/转线。
-   * 中间 via：中心线整段粗检（254 立即失败，每一处 253 开窗口半宽加深）。
-   * 最后一段 / NavigateToPose：中心线通过后补前悬（放过 S 后悬）。
+   * 中间 via：连续扫描半宽带，浅侵入按车长窗口检查对侧净空。
+   * 最后一段 / NavigateToPose：整段禁止豁免并检查前悬。
    * 不修改 start 的 yaw。路径点 yaw 为来向（倒车时 +π）。
    */
   FastPlanResult compute(
@@ -159,6 +159,8 @@ public:
   {
     corridor_intrusion_tol_ = std::max(0.0, value);
   }
+  void setCorridorLateralExtension(double value) {corridor_lateral_extension_ = value;}
+  void setCorridorWindowExtension(double value) {corridor_window_extension_ = value;}
   void setCornerSweepScale(double value) {corner_sweep_scale_ = std::max(0.05, value);}
   void setCornerSnapTolerance(double value) {corner_snap_tolerance_ = std::max(0.0, value);}
   void setCornerSnapEnable(bool value) {corner_snap_enable_ = value;}
@@ -167,6 +169,7 @@ public:
   void setDebugViz(const std::shared_ptr<PlanningDebugViz> & viz) {debug_viz_ = viz;}
 
 private:
+  friend class FastPathTest;
   /** /enable_backward 回调。 */
   void enableBackwardCallback(const std_msgs::msg::Bool::SharedPtr msg);
   /** /narrow_passages 回调：更新多边形列表；空列表则清除 latch。 */
@@ -202,14 +205,12 @@ private:
     double clearance_len{0.0};
     /** 发生碰撞时的 base_footprint 位姿（沿 S→G 的 s），不是 254 格子中心。 */
     geometry_msgs::msg::PoseStamped pose;
-    /** 本段/本窗口豁免的同侧 254 切片数。 */
+    std::vector<IntrusionSample> samples;  // 仅调试开启时记录
     int n_exempt{0};
   };
 
   double halfWidth() const;
   double robotWidth() const;
-  double inscribedRadius() const;
-  bool centerlinePrecheckReliable() const;
   bool isLethalWorld(double wx, double wy) const;
   /** 从 254 格沿法向反方向量连续非 254 长度；先跨过致死再计。255/253 可过。 */
   double measureOppositeFreeLength(
@@ -236,32 +237,11 @@ private:
     const geometry_msgs::msg::PoseStamped & start,
     const geometry_msgs::msg::PoseStamped & goal,
     const FastPlanOptions & options) const;
-  bool findCenterlineTrigger(
-    double ax, double ay, double ux, double uy,
-    double s_begin, double L,
-    double & s_out, unsigned char & cost_out) const;
-  CorridorHit scanHalfWidthBand(
-    const geometry_msgs::msg::PoseStamped & start,
-    double ax, double ay, double ux, double uy, double yaw, double L,
-    double s_begin, double s_end,
-    bool allow_exempt,
-    bool log_accept = true) const;
-  CorridorHit checkBandCorridor(
-    const geometry_msgs::msg::PoseStamped & start,
-    const geometry_msgs::msg::PoseStamped & goal,
-    double front_overhang,
-    bool allow_exempt) const;
   CorridorHit checkCorridor(
     const geometry_msgs::msg::PoseStamped & start,
     const geometry_msgs::msg::PoseStamped & goal,
     bool use_footprint_corridor,
-    bool allow_exempt = true) const;
-  CorridorHit checkHalfWidthCorridor(
-    const geometry_msgs::msg::PoseStamped & start,
-    const geometry_msgs::msg::PoseStamped & goal) const;
-  CorridorHit checkFootprintCorridor(
-    const geometry_msgs::msg::PoseStamped & start,
-    const geometry_msgs::msg::PoseStamped & goal) const;
+    bool allow_exempt) const;
   bool snapOccupiedGoal(
     const geometry_msgs::msg::PoseStamped & start,
     geometry_msgs::msg::PoseStamped & goal,
@@ -315,6 +295,8 @@ private:
   int line_rotate_max_iters_{5};
   double line_rotate_goal_shift_tol_{0.5};
   double corridor_intrusion_tol_{0.08};
+  double corridor_lateral_extension_{0.30};
+  double corridor_window_extension_{0.0};
   double corner_sweep_scale_{1.2};
   double corner_snap_tolerance_{1.5};
   bool corner_snap_enable_{true};

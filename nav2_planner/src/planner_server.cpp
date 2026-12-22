@@ -416,6 +416,8 @@ PlannerServer::PlannerServer(const rclcpp::NodeOptions & options)
   declare_parameter("line_rotate_max_iters", 5);
   declare_parameter("line_rotate_goal_shift_tol", 0.5);
   declare_parameter("corridor_intrusion_tol", 0.08);
+  declare_parameter("corridor_lateral_extension", 0.30);
+  declare_parameter("corridor_window_extension", 0.0);
   declare_parameter("enable_line_stretch", true);
   declare_parameter("line_stretch_max", 0.4);
   declare_parameter("line_stretch_goal_window", 0.8);
@@ -969,6 +971,7 @@ PlannerServer::computePlanThroughPoses()
           plan_opt.strict_goal_footprint = true;
           plan_opt.use_corner_sweep = true;
           plan_opt.allow_intrusion_exempt = false;
+          plan_opt.allow_rotate = false;
           plan_opt.allow_stretch = false;
           plan_opt.out_yaw = via_cls.out_yaw;
           plan_opt.snap_tolerance = corner_snap_tolerance_;
@@ -976,6 +979,7 @@ PlannerServer::computePlanThroughPoses()
           plan_opt.strict_goal_footprint = true;
           plan_opt.use_corner_sweep = true;
           plan_opt.allow_intrusion_exempt = false;
+          plan_opt.allow_rotate = false;
           plan_opt.allow_stretch = false;
           plan_opt.out_yaw = via_cls.out_yaw;
           plan_opt.snap_tolerance = corner_snap_tolerance_;
@@ -1385,6 +1389,7 @@ PlannerServer::makeBaseFastOptions(
   options.allow_stretch = allow_stretch && enable_line_stretch_;
   options.allow_rotate = allow_rotate && enable_line_rotate_;
   options.strict_goal_footprint = is_terminal;
+  options.allow_intrusion_exempt = !is_terminal;
   options.rewrite_goal_yaw_to_approach = shouldRewriteGoalYawToApproach(
     start, goal, is_terminal);
   return options;
@@ -1645,6 +1650,21 @@ PlannerServer::dynamicParametersCallback(std::vector<rclcpp::Parameter> paramete
   std::lock_guard<std::mutex> lock(dynamic_params_lock_);
   rcl_interfaces::msg::SetParametersResult result;
 
+  for (const auto & parameter : parameters) {
+    const auto & name = parameter.get_name();
+    if (name == "corridor_lateral_extension" || name == "corridor_window_extension" ||
+      name == "corridor_intrusion_tol")
+    {
+      if (parameter.get_type() != rclcpp::ParameterType::PARAMETER_DOUBLE ||
+        !std::isfinite(parameter.as_double()) || parameter.as_double() < 0.0)
+      {
+        result.successful = false;
+        result.reason = name + " must be a finite nonnegative distance in metres";
+        return result;
+      }
+    }
+  }
+
   for (auto parameter : parameters) {
     const auto & type = parameter.get_type();
     const auto & name = parameter.get_name();
@@ -1710,6 +1730,14 @@ PlannerServer::dynamicParametersCallback(std::vector<rclcpp::Parameter> paramete
       } else if (name == "corridor_intrusion_tol") {
         if (fast_path_planner_) {
           fast_path_planner_->setCorridorIntrusionTol(parameter.as_double());
+        }
+      } else if (name == "corridor_lateral_extension") {
+        if (fast_path_planner_) {
+          fast_path_planner_->setCorridorLateralExtension(parameter.as_double());
+        }
+      } else if (name == "corridor_window_extension") {
+        if (fast_path_planner_) {
+          fast_path_planner_->setCorridorWindowExtension(parameter.as_double());
         }
       } else if (name == "line_stretch_max") {
         line_stretch_max_ = parameter.as_double();

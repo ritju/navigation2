@@ -1,0 +1,247 @@
+2026-12-21T10:58:35Z
+-- Found ament_cmake: 1.3.10 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found nav2_common: 1.1.16 (/opt/ros/humble/share/nav2_common/cmake)
+-- Found rclcpp: 16.0.10 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.5 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.5 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.5 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.7 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found rclcpp_action: 16.0.10 (/opt/ros/humble/share/rclcpp_action/cmake)
+-- Found rclcpp_lifecycle: 16.0.10 (/opt/ros/humble/share/rclcpp_lifecycle/cmake)
+-- Found rclcpp_components: 16.0.10 (/opt/ros/humble/share/rclcpp_components/cmake)
+-- Found visualization_msgs: 4.2.4 (/opt/ros/humble/share/visualization_msgs/cmake)
+-- Found nav2_util: 1.1.20 (/workspaces/capella_coverage_server/install/share/nav2_util/cmake)
+-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found nav2_costmap_2d: 1.1.17 (/workspaces/capella_coverage_server/install/share/nav2_costmap_2d/cmake)
+-- Found nav2_core: 1.1.6 (/workspaces/capella_coverage_server/install/share/nav2_core/cmake)
+-- Found garage_utils_msgs: 0.0.0 (/workspaces/capella_coverage_server/install/share/garage_utils_msgs/cmake)
+-- Found ament_lint_auto: 0.12.11 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Found ament_cmake_gtest: 1.3.10 (/opt/ros/humble/share/ament_cmake_gtest/cmake)
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+-- Added test 'copyright' to check source files copyright and LICENSE
+-- Added test 'cppcheck' to perform static code analysis on C / C++ code
+-- Configured cppcheck include dirs: /workspaces/capella_coverage_server/src/navigation2/nav2_planner/include;/workspaces/capella_coverage_server/src/navigation2/nav2_planner/../nav2_smac_planner/include
+-- Configured cppcheck exclude dirs and/or files: 
+-- Added test 'cpplint' to check C / C++ code against the Google style
+-- Configured cpplint exclude dirs and/or files: 
+-- Added test 'flake8' to check Python code syntax and style conventions
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+-- Added test 'uncrustify' to check C / C++ code style
+-- Configured uncrustify additional arguments: 
+-- Added test 'xmllint' to check XML markup files
+-- Configuring done
+CMake Warning at CMakeLists.txt:53 (add_library):
+  Cannot generate a safe runtime search path for target planner_server_core
+  because there is a cycle in the constraint graph:
+
+    dir 0 is [/opt/ros/humble/lib]
+      dir 1 must precede it due to runtime library [liblayers.so]
+    dir 1 is [/workspaces/capella_coverage_server/install/lib]
+      dir 0 must precede it due to runtime library [libnav2_util_core.so]
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at CMakeLists.txt:73 (add_executable):
+  Cannot generate a safe runtime search path for target planner_server
+  because there is a cycle in the constraint graph:
+
+    dir 0 is [/tmp/capella-fp-20261221]
+    dir 1 is [/opt/ros/humble/lib]
+      dir 0 must precede it due to runtime library [libplanner_server_core.so]
+      dir 2 must precede it due to runtime library [liblayers.so]
+    dir 2 is [/workspaces/capella_coverage_server/install/lib]
+      dir 0 must precede it due to runtime library [libplanner_server_core.so]
+      dir 1 must precede it due to runtime library [libnav2_util_core.so]
+
+  Some of these libraries may not be found correctly.
+
+
+CMake Warning at /opt/ros/humble/share/ament_cmake_gtest/cmake/ament_add_gtest_executable.cmake:50 (add_executable):
+  Cannot generate a safe runtime search path for target
+  test_dynamic_parameters because there is a cycle in the constraint graph:
+
+    dir 0 is [/workspaces/capella_coverage_server/install/lib]
+      dir 1 must precede it due to runtime library [libnav2_util_core.so]
+      dir 2 must precede it due to runtime library [libplanner_server_core.so]
+    dir 1 is [/opt/ros/humble/lib]
+      dir 0 must precede it due to runtime library [libnav2_util_core.so]
+      dir 2 must precede it due to runtime library [libplanner_server_core.so]
+    dir 2 is [/tmp/capella-fp-20261221]
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  /opt/ros/humble/share/ament_cmake_gtest/cmake/ament_add_gtest_executable.cmake:37 (_ament_add_gtest_executable)
+  /opt/ros/humble/share/ament_cmake_gtest/cmake/ament_add_gtest.cmake:68 (ament_add_gtest_executable)
+  test/CMakeLists.txt:2 (ament_add_gtest)
+
+
+CMake Warning at /opt/ros/humble/share/ament_cmake_gtest/cmake/ament_add_gtest_executable.cmake:50 (add_executable):
+  Cannot generate a safe runtime search path for target
+  test_fast_path_corridor because there is a cycle in the constraint graph:
+
+    dir 0 is [/workspaces/capella_coverage_server/install/lib]
+      dir 1 must precede it due to runtime library [libnav2_util_core.so]
+      dir 2 must precede it due to runtime library [libplanner_server_core.so]
+    dir 1 is [/opt/ros/humble/lib]
+      dir 0 must precede it due to runtime library [libnav2_util_core.so]
+      dir 2 must precede it due to runtime library [libplanner_server_core.so]
+    dir 2 is [/tmp/capella-fp-20261221]
+
+  Some of these libraries may not be found correctly.
+Call Stack (most recent call first):
+  /opt/ros/humble/share/ament_cmake_gtest/cmake/ament_add_gtest_executable.cmake:37 (_ament_add_gtest_executable)
+  /opt/ros/humble/share/ament_cmake_gtest/cmake/ament_add_gtest.cmake:68 (ament_add_gtest_executable)
+  test/CMakeLists.txt:12 (ament_add_gtest)
+
+
+-- Generating done
+-- Build files have been written to: /tmp/capella-fp-20261221
+Consolidate compiler generated dependencies of target gtest_main
+Consolidate compiler generated dependencies of target gtest
+Consolidate compiler generated dependencies of target planner_server_core
+[ 20%] Built target gtest_main
+[ 40%] Built target gtest
+[ 80%] Built target planner_server_core
+[ 90%] Building CXX object test/CMakeFiles/test_fast_path_corridor.dir/test_fast_path_corridor.cpp.o
+[100%] Linking CXX executable test_fast_path_corridor
+[100%] Built target test_fast_path_corridor
+	libplanner_server_core.so => /tmp/capella-fp-20261221/libplanner_server_core.so (0x00007ebfb35cc000)
+Internal ctest changing into directory: /tmp/capella-fp-20261221
+UpdateCTestConfiguration  from :/tmp/capella-fp-20261221/CTestConfiguration.ini
+Parse Config file:/tmp/capella-fp-20261221/CTestConfiguration.ini
+ Add coverage exclude regular expressions.
+UpdateCTestConfiguration  from :/tmp/capella-fp-20261221/CTestConfiguration.ini
+Parse Config file:/tmp/capella-fp-20261221/CTestConfiguration.ini
+Test project /tmp/capella-fp-20261221
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 10
+    Start 10: test_fast_path_corridor
+
+10: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/tmp/capella-fp-20261221/test_results/nav2_planner/test_fast_path_corridor.gtest.xml" "--package-name" "nav2_planner" "--output-file" "/tmp/capella-fp-20261221/ament_cmake_gtest/test_fast_path_corridor.txt" "--command" "/tmp/capella-fp-20261221/test/test_fast_path_corridor" "--gtest_output=xml:/tmp/capella-fp-20261221/test_results/nav2_planner/test_fast_path_corridor.gtest.xml"
+10: Test timeout computed to be: 60
+10: -- run_test.py: invoking following command in '/tmp/capella-fp-20261221/test':
+10:  - /tmp/capella-fp-20261221/test/test_fast_path_corridor --gtest_output=xml:/tmp/capella-fp-20261221/test_results/nav2_planner/test_fast_path_corridor.gtest.xml
+10: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+10: [==========] Running 9 tests from 1 test suite.
+10: [----------] Global test environment set-up.
+10: [----------] 9 tests from FastPathTest
+10: [ RUN      ] FastPathTest.StraightAndOuterOnlyStayFree
+10: [       OK ] FastPathTest.StraightAndOuterOnlyStayFree (0 ms)
+10: [ RUN      ] FastPathTest.ShallowAndStrict
+10: [       OK ] FastPathTest.ShallowAndStrict (1 ms)
+10: [ RUN      ] FastPathTest.ScanDistanceDoesNotMoveInnerSamples
+10: [       OK ] FastPathTest.ScanDistanceDoesNotMoveInnerSamples (0 ms)
+10: [ RUN      ] FastPathTest.HardBlocksAndDeepRotationCandidate
+10: [       OK ] FastPathTest.HardBlocksAndDeepRotationCandidate (0 ms)
+10: [ RUN      ] FastPathTest.DelayedOppositeConstraintsInBothOrders
+10: [       OK ] FastPathTest.DelayedOppositeConstraintsInBothOrders (0 ms)
+10: [ RUN      ] FastPathTest.LengthSweep
+10: WINDOW_DATA,0,0.1,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,0.2,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,0.3,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,0.4,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,0.5,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,0.6,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,0.7,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,0.8,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,0.9,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.1,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.2,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.3,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.4,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.5,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.6,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.7,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.8,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0,1.9,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.1,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.2,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.3,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.4,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.5,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.6,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.7,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.8,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,2.9,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0,3,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0.2,0.1,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,0.2,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,0.3,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,0.4,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,0.5,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,0.6,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,0.7,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,0.8,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,0.9,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.1,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.2,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.3,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.4,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.5,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.6,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.7,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.8,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,1.9,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,2,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,2.1,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,2.2,1,0.24,-0.1,-0.24
+10: WINDOW_DATA,0.2,2.3,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0.2,2.4,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0.2,2.5,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0.2,2.6,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0.2,2.7,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0.2,2.8,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0.2,2.9,0,0.24,-0.3,-0.24
+10: WINDOW_DATA,0.2,3,0,0.24,-0.3,-0.24
+10: [       OK ] FastPathTest.LengthSweep (1 ms)
+10: [ RUN      ] FastPathTest.FrontOverhangAndSegmentEnd
+10: [       OK ] FastPathTest.FrontOverhangAndSegmentEnd (0 ms)
+10: [ RUN      ] FastPathTest.DiagonalAndDebugOff
+10: /workspaces/capella_coverage_server/src/navigation2/nav2_planner/test/test_fast_path_corridor.cpp:179: Failure
+10: Expected: (hit.n_exempt) > (0), actual: 0 vs 0
+10: [  FAILED  ] FastPathTest.DiagonalAndDebugOff (0 ms)
+10: [ RUN      ] FastPathTest.AcceptedAndRejectedMarkers
+10: [       OK ] FastPathTest.AcceptedAndRejectedMarkers (2 ms)
+10: [----------] 9 tests from FastPathTest (4 ms total)
+10: 
+10: [----------] Global test environment tear-down
+10: [==========] 9 tests from 1 test suite ran. (4 ms total)
+10: [  PASSED  ] 8 tests.
+10: [  FAILED  ] 1 test, listed below:
+10: [  FAILED  ] FastPathTest.DiagonalAndDebugOff
+10: 
+10:  1 FAILED TEST
+10: -- run_test.py: return code 1
+10: -- run_test.py: inject classname prefix into gtest result file '/tmp/capella-fp-20261221/test_results/nav2_planner/test_fast_path_corridor.gtest.xml'
+10: -- run_test.py: verify result file '/tmp/capella-fp-20261221/test_results/nav2_planner/test_fast_path_corridor.gtest.xml'
+1/1 Test #10: test_fast_path_corridor ..........***Failed    0.09 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+gtest    =   0.09 sec*proc (1 test)
+
+Total Test time (real) =   0.09 sec
+
+The following tests FAILED:
+	 10 - test_fast_path_corridor (Failed)
+Errors while running CTest
+Output from these tests are in: /tmp/capella-fp-20261221/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+exit_code=8
+2026-12-21T10:58:42Z

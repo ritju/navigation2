@@ -667,6 +667,92 @@ void PlanningDebugViz::publishCorridor(
   publishMarkers(arr);
 }
 
+void PlanningDebugViz::publishIntrusions(
+  const geometry_msgs::msg::PoseStamped & start, double yaw, double half_width,
+  const std::vector<IntrusionSample> & samples)
+{
+  if (!canPublish() || samples.empty()) {
+    return;
+  }
+  publishMarkers(intrusionMarkers(start, yaw, half_width, samples));
+}
+
+PlanningDebugViz::MarkerArray PlanningDebugViz::intrusionMarkers(
+  const geometry_msgs::msg::PoseStamped & start, double yaw, double half_width,
+  const std::vector<IntrusionSample> & samples) const
+{
+  MarkerArray arr;
+  const double c = std::cos(yaw), s = std::sin(yaw);
+  auto point = [&](double along, double dy) {
+      geometry_msgs::msg::Point p;
+      p.x = start.pose.position.x + c * along - s * dy;
+      p.y = start.pose.position.y + s * along + c * dy;
+      p.z = kZ + 0.05;
+      return p;
+    };
+  const bool accepted = samples.front().rejection.empty();
+  const auto color = accepted ? rgba(1.0, 0.85, 0.0) : rgba(1.0, 0.1, 0.1);
+  Marker dots;
+  dots.header.frame_id = frame();
+  dots.header.stamp = now();
+  dots.ns = accepted ? "intrusion_hit" : "intrusion_rejected";
+  dots.id = markerId();
+  dots.type = Marker::SPHERE_LIST;
+  dots.pose.orientation.w = 1.0;
+  dots.scale.x = dots.scale.y = dots.scale.z = 0.09;
+  dots.color = color;
+  Marker depth = dots;
+  depth.type = Marker::LINE_LIST;
+  depth.ns = "intrusion_depth";
+  depth.scale.x = 0.025;
+  depth.color = rgba(1.0, 0.45, 0.0);
+  Marker shifts = depth;
+  shifts.ns = "intrusion_feasible";
+  shifts.color = rgba(0.1, 1.0, 0.3);
+  shifts.scale.x = 0.045;
+
+  // Batch the geometry. Label only the tightest window of each via.
+  const IntrusionSample * worst = &samples.front();
+  for (const auto & sample : samples) {
+    const auto hit = point(sample.s, sample.dy);
+    dots.points.push_back(hit);
+    depth.points.push_back(point(sample.s, std::copysign(half_width, sample.dy)));
+    depth.points.push_back(hit);
+    if (accepted) {
+      shifts.points.push_back(point(sample.s, sample.shift_min));
+      shifts.points.push_back(point(sample.s, sample.shift_max));
+      if (sample.shift_max - sample.shift_min < worst->shift_max - worst->shift_min) {
+        worst = &sample;
+      }
+    }
+  }
+  arr.markers.push_back(std::move(dots));
+  arr.markers.push_back(std::move(depth));
+  if (accepted) {
+    arr.markers.push_back(std::move(shifts));
+  }
+  auto pose = start;
+  tf2::Quaternion q;
+  q.setRPY(0.0, 0.0, yaw);
+  pose.pose.orientation = tf2::toMsg(q);
+  if (worst->window_end > worst->window_start) {
+    arr.markers.push_back(orientedRectStrip(
+        "intrusion_window", markerId(), pose, worst->window_start, worst->window_end,
+        half_width, half_width, accepted ? rgba(0.1, 0.6, 1.0) : color, 0.025));
+  }
+  std::ostringstream label;
+  label << "v" << via_index_ << (accepted ? " EXEMPT" : " REJECT " + worst->rejection)
+        << std::fixed << std::setprecision(2) << " s=" << worst->s
+        << " depth=" << worst->depth << " m";
+  if (accepted || worst->rejection == "WINDOW") {
+    label << "\nshift " << (accepted ? "" : "empty ") << "[" << worst->shift_min
+          << ", " << worst->shift_max << "] m";
+  }
+  pose.pose.position = point(worst->s, std::copysign(half_width + 0.35, worst->dy));
+  arr.markers.push_back(poseText("intrusion_text", markerId(), pose, label.str(), color));
+  return arr;
+}
+
 void PlanningDebugViz::publishCornerSweep(
   const geometry_msgs::msg::PoseStamped & pose,
   double x_rear,
