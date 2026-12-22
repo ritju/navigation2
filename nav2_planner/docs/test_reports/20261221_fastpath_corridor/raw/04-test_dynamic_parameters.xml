@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuites tests="2" failures="0" disabled="0" errors="0" time="0.095" timestamp="2026-12-21T10:59:28" name="AllTests">
-  <testsuite name="WPTest" tests="2" failures="0" disabled="0" errors="0" time="0.095" timestamp="2026-12-21T10:59:28">
-    <testcase name="test_dynamic_parameters" status="run" result="completed" time="0.051" timestamp="2026-12-21T10:59:28" classname="nav2_planner.WPTest" />
-    <testcase name="terminalPolicyAndCorridorUpdates" status="run" result="completed" time="0.044" timestamp="2026-12-21T10:59:28" classname="nav2_planner.WPTest" />
-  </testsuite>
-</testsuites>
