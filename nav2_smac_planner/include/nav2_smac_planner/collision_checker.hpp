@@ -11,6 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License. Reserved.
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <vector>
 #include "nav2_costmap_2d/footprint_collision_checker.hpp"
 #include "nav2_smac_planner/constants.hpp"
@@ -21,6 +24,35 @@
 
 namespace nav2_smac_planner
 {
+
+struct EndpointSweepOptions
+{
+  bool enabled{true};
+  double start_length{1.0}, goal_length{1.5};  // meters
+  double threshold{M_PI / 12.0}, step{M_PI / 60.0};  // radians
+
+  bool valid() const
+  {
+    return std::isfinite(start_length) && start_length > 0 &&
+           std::isfinite(goal_length) && goal_length > 0 &&
+           threshold >= 0 && threshold <= M_PI && step >= 1e-3 && step <= M_PI;
+  }
+};
+
+// One entry per Dubins / Reeds-Shepp primitive, captured only for the root.
+struct StartAttempt
+{
+  const char * reason{nullptr};
+  int center{-1}, footprint{-1};
+};
+using StartAttempts = std::array<StartAttempt, 6>;
+
+struct MotionSample {double x, y, yaw;};
+
+struct SweepStats
+{
+  size_t primitives{0}, analytic{0}, samples{0}, rejected{0}, analytic_rejected{0};
+};
 
 /**
  * @class nav2_smac_planner::GridCollisionChecker
@@ -88,6 +120,43 @@ public:
     const unsigned int & i,
     const bool & traverse_unknown);
 
+  // Enabled only by Hybrid, reset for each new search. Coordinates are continuous cells.
+  void beginSweep(
+    const EndpointSweepOptions & options, const geometry_msgs::msg::Point & start,
+    const geometry_msgs::msg::Point & goal);
+  StartAttempts & startAttempts() {return start_attempts_;}
+  const SweepStats & sweepStats() const {return stats_;}
+
+  // Interpolator supplies continuous (x, y, yaw in radians) along the actual motion.
+  // A path-length bound includes arcs crossing a window even if both ends are outside.
+  template<typename Interpolate>
+  bool validTurn(
+    double x, double y, double delta, double length, bool unknown, bool analytic,
+    Interpolate interpolate)
+  {
+    if (!sweep_enabled_ || std::abs(delta) <= options_.threshold + 1e-7) {return true;}
+    auto near = [&](const geometry_msgs::msg::Point & point, double range) {
+        const double dx = x - point.x, dy = y - point.y;
+        const double r = range / costmap_->getResolution() + length;
+        return dx * dx + dy * dy <= r * r;
+      };
+    if (!near(start_, options_.start_length) && !near(goal_, options_.goal_length)) {
+      return true;
+    }
+    ++(analytic ? stats_.analytic : stats_.primitives);
+    const int n = std::max(2, static_cast<int>(std::ceil(std::abs(delta) / options_.step)));
+    for (int i = 1; i < n; ++i) {
+      const auto p = interpolate(static_cast<double>(i) / n);
+      ++stats_.samples;
+      if (sampleBlocked(p.x, p.y, p.yaw, unknown)) {
+        ++stats_.rejected;
+        if (analytic) {++stats_.analytic_rejected;}
+        return false;
+      }
+    }
+    return true;
+  }
+
   /**
    * @brief Get cost at footprint pose in costmap
    * @return the cost at the pose in costmap
@@ -104,14 +173,12 @@ public:
   }
 
 private:
-  /**
-   * @brief Check if value outside the range
-   * @param min Minimum value of the range
-   * @param max Maximum value of the range
-   * @param value the value to check if it is within the range
-   * @return boolean if in range or not
-   */
-  bool outsideRange(const unsigned int & max, const float & value);
+  bool sampleBlocked(double x, double y, double yaw, bool unknown);
+  bool sweep_enabled_{false};
+  EndpointSweepOptions options_;
+  geometry_msgs::msg::Point start_, goal_;
+  SweepStats stats_;
+  StartAttempts start_attempts_{};
 
 protected:
   std::vector<nav2_costmap_2d::Footprint> oriented_footprints_;

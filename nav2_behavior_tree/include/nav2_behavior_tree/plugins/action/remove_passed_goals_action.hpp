@@ -18,6 +18,7 @@
 #include <cstdint>
 #include <vector>
 #include <memory>
+#include <optional>
 #include <string>
 #include <mutex>
 #include <unordered_map>
@@ -39,9 +40,9 @@ namespace nav2_behavior_tree
 /**
  * @brief Strip passed mission goals, then emit a z-index GPP window.
  *
- * Mission identity is the tail goal stamp. TEB polyline length drives window
- * advance. output_gpp_goals is gated by that window plus pose match vs the
- * current internal queue.
+ * The navigator generation owns cumulative progress. A changed tail stamp refreshes
+ * the planning window and serves as the mission boundary for legacy trees without an ID.
+ * TEB path length drives window advance. GPP targets must match the internal queue.
  */
 class RemovePassedGoals : public BT::ActionNodeBase
 {
@@ -122,7 +123,7 @@ private:
   void resetGppState();
   /** Empty input_goals: clear queue, outputs, and GPP state. */
   void resetOnEmptyInput();
-  /** Reload internal queue when blackboard mission identity (tail stamp) changes. */
+  /** Reload on preemption or a stamped queue rewrite (e.g. garbage insertion). */
   bool reloadMissionIfChanged(const Goals & input_goals);
 
   /** Strip passed goals from the queue (tail-relax or radius/behind/yaw). */
@@ -198,7 +199,8 @@ private:
   std::vector<uint32_t> passed_indexes_;
 
   Goals mission_goals_;
-  std::uint64_t board_tail_fp_{0};
+  std::uint64_t mission_id_{0};
+  std::optional<std::uint64_t> board_tail_fp_;
   std::uint64_t queue_tail_fp_{0};
   bool window_inited_{false};
   uint32_t z_begin_{0};

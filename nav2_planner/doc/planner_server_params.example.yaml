@@ -4,7 +4,7 @@ planner_server:
     use_sim_time: true                 # 仿真时钟
     planner_plugins: ["GridBased"]     # 加载的全局规划插件名
 
-    # ---------- FastPath 走廊（只认 254）----------
+    # ---------- FastPath 中间段走廊。终点直线禁止 253/254 ----------
     enable_straight_expand: false       # FastPath 直线走廊总开关；false 则只 snap 后交给 Hybrid
     goal_occupied_tolerance: 1.0       # 目标 254 占用时环搜半径 (m)
     goal_search_resolution: 0.2        # 环搜步长 (m)
@@ -24,11 +24,11 @@ planner_server:
     corner_sweep_scale: 1.2            # 角点/短边扫掠矩形缩放 k
     corner_snap_tolerance: 1.5         # 角点/短边占用环搜半径 (m)
     corner_snap_enable: true           # 角点/短边扫掠 snap + 关浅侵入豁免；false 则只打角色日志
-    enable_line_stretch: true          # 终点邻域 254 时沿射线缩短 G；最后一段远距离也允许
+    enable_line_stretch: true          # 普通中间段按原条件缩短 G。单点和指定最后一段禁用
     line_stretch_max: 0.4
     line_stretch_goal_window: 0.8
     line_stretch_allow_extend: false
-    enable_line_rotate: true           # 近段单侧转线；远段关闭；最后一段仍仅近段转线
+    enable_line_rotate: true           # 仅中间近段按条件转线。单点和指定最后一段禁用
     line_rotate_max_iters: 5
     line_rotate_goal_shift_tol: 0.5
     corridor_intrusion_tol: 0.4       # 单侧 254 最大侵入；小于该值且对侧净空>=车宽则接受原直线

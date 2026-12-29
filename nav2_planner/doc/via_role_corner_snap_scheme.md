@@ -1,5 +1,7 @@
 # 覆盖 via 角色、角点扫掠 snap 与短边加严
 
+> 2026-12-29 更新　下文保留原设计背景。单点、指定末段与实际返回末段的检查、伸缩和回退规则以[终点直线准入与末段复查](../docs/terminal_straight_and_final_segment_validation.md)为准。中间段策略保持原样。
+
 本文是 `through_poses_guidance_path_scheme.md` 的增量方案：**只改 through-poses 分类 + FastPath 占用/走廊策略**，不改 Hybrid 插件，不改 `nav2_core`。碰撞仍只认 LETHAL(254)；253 / 原地转 / 动态障仍归局部。
 
 公式用 `$...$` / `$$...$$`。分类 + 角点扫掠 snap + 短边加严已按第 11 节接入代码。

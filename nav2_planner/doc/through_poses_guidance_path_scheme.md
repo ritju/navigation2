@@ -1,5 +1,7 @@
 # 覆盖多点导航：弱运动学 Hybrid 引导路径方案
 
+> 2026-12-29 更新　下文保留原设计背景。单点、指定末段与实际返回末段的检查、伸缩和回退规则以[终点直线准入与末段复查](../docs/terminal_straight_and_final_segment_validation.md)为准。中间段策略保持原样。
+
 本文固化 through-poses（`ComputePathThroughPoses`）全局规划的讨论结论与落地技术方案。  
 **本期已落地：** 254 半宽走廊（中心线粗检 + 窗口加深）、单侧浅侵入净空豁免、近段仅在净空够且侵入较大时转线、最后一段 / NavigateToPose 中心线通过后补前悬、近段缩短、远段不转线、倒车直线、走廊 RViz（session Marker 延后 flush）。裁剪 / 远段推 G / 丢点比例仍待做。
 

@@ -68,6 +68,8 @@ struct FastPlanOptions
   bool allow_rotate{false};
   /** NavigateToPose / through-poses 最后一段：snap 用完整 footprint；走廊中心线通过后补前悬。 */
   bool strict_goal_footprint{false};
+  size_t via_index{0};
+  bool strict_terminal_straight{false};  // Single target or requested final via only
   /** true：snap / NeedAstar 的 G 写成 S→G 来向；false：保留传入的 goal yaw。由 server 按段决定。 */
   bool rewrite_goal_yaw_to_approach{true};
   /** Corner / Short：占用/snap 用扫掠矩形，入/出 yaw 都要自由。 */

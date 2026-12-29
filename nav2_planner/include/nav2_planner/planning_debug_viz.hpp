@@ -17,6 +17,7 @@
 #include "nav_msgs/msg/path.hpp"
 #include "nav2_costmap_2d/costmap_2d_ros.hpp"
 #include "nav2_util/lifecycle_node.hpp"
+#include "nav2_planner/terminal_segment.hpp"
 #include "rclcpp_lifecycle/lifecycle_publisher.hpp"
 #include "std_msgs/msg/color_rgba.hpp"
 #include "visualization_msgs/msg/marker.hpp"
@@ -118,6 +119,9 @@ public:
     const geometry_msgs::msg::PoseStamped & goal,
     int iter,
     const std::string & kind);
+  void publishTerminal(
+    size_t index, const TerminalPose & start, const nav_msgs::msg::Path & path,
+    const TerminalCheck & check, const std::string & phase);
   void publishStraightPath(const nav_msgs::msg::Path & path);
   void publishRotatedPath(const nav_msgs::msg::Path & path);
   void publishFootprintsAlongPath(

@@ -53,6 +53,7 @@ set(dependencies
 add_library(${library_name} SHARED
   src/planner_server.cpp
   src/fast_path_planner.cpp
+  src/terminal_segment.cpp
   src/planning_debug_viz.cpp
 )
 
@@ -65,7 +66,7 @@ ament_target_dependencies(${library_name}
 # Linking the plugin .so into this composable node makes class_loader treat it as a
 # non-pure plugin library, so pluginlib factories (StaticLayer, SmacPlannerHybrid)
 # are not registered in component_container_isolated.
-target_include_directories(${library_name} PRIVATE
+target_include_directories(${library_name} PUBLIC
   "${CMAKE_CURRENT_SOURCE_DIR}/../nav2_smac_planner/include")
 target_link_libraries(${library_name}
   "${CMAKE_INSTALL_PREFIX}/lib/libnav2_smac_planner_hints.so")
@@ -91,6 +92,8 @@ install(TARGETS ${library_name}
 install(TARGETS ${executable_name}
   RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
+
+install(DIRECTORY rviz DESTINATION share/${PROJECT_NAME})
 
 install(DIRECTORY include/
   DESTINATION include/

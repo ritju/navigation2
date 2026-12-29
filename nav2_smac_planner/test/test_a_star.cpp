@@ -124,7 +124,7 @@ TEST(AStarTest, test_a_star_2d)
 TEST(AStarTest, test_a_star_se2)
 {
   auto lnode = std::make_shared<rclcpp_lifecycle::LifecycleNode>("test");
-  nav2_smac_planner::SearchInfo info;
+  nav2_smac_planner::SearchInfo info{};
   info.change_penalty = 0.1;
   info.non_straight_penalty = 1.1;
   info.reverse_penalty = 2.0;
@@ -165,10 +165,20 @@ TEST(AStarTest, test_a_star_se2)
   EXPECT_TRUE(a_star.createPath(path, num_it, tolerance));
 
   // check path is the right size and collision free
-  EXPECT_EQ(num_it, 3222);
-  EXPECT_EQ(path.size(), 63u);
+  // Half-cell indexing changes duplicate suppression and the route around the island.
+  EXPECT_EQ(num_it, 2147);
+  ASSERT_EQ(path.size(), 63u);
+  EXPECT_FLOAT_EQ(path.back().x, 10.0f);
+  EXPECT_FLOAT_EQ(path.back().y, 10.0f);
+  EXPECT_LT(std::hypot(path.front().x - 80, path.front().y - 80), tolerance);
   for (unsigned int i = 0; i != path.size(); i++) {
-    EXPECT_EQ(costmapA->getCost(path[i].x, path[i].y), 0);
+    // Integer node coordinates denote cell centers. The emitted pose is
+    // (x + 0.5, y + 0.5) cells from the origin, including fractional offsets.
+    const auto mx = static_cast<unsigned int>(std::floor(path[i].x + 0.5));
+    const auto my = static_cast<unsigned int>(std::floor(path[i].y + 0.5));
+    ASSERT_LT(mx, costmapA->getSizeInCellsX());
+    ASSERT_LT(my, costmapA->getSizeInCellsY());
+    EXPECT_EQ(costmapA->getCost(mx, my), 0) << i;
   }
   // no skipped nodes
   for (unsigned int i = 1; i != path.size(); i++) {
@@ -181,7 +191,7 @@ TEST(AStarTest, test_a_star_se2)
 TEST(AStarTest, test_a_star_lattice)
 {
   auto lnode = std::make_shared<rclcpp_lifecycle::LifecycleNode>("test");
-  nav2_smac_planner::SearchInfo info;
+  nav2_smac_planner::SearchInfo info{};
   info.change_penalty = 0.05;
   info.non_straight_penalty = 1.05;
   info.reverse_penalty = 2.0;
@@ -227,10 +237,16 @@ TEST(AStarTest, test_a_star_lattice)
   EXPECT_TRUE(a_star.createPath(path, num_it, tolerance));
 
   // check path is the right size and collision free
-  EXPECT_EQ(num_it, 21);
-  EXPECT_GT(path.size(), 47u);
+  EXPECT_EQ(num_it, 15);
+  EXPECT_EQ(path.size(), 47u);
   for (unsigned int i = 0; i != path.size(); i++) {
-    EXPECT_EQ(costmapA->getCost(path[i].x, path[i].y), 0);
+    // Integer node coordinates denote cell centers. The emitted pose is
+    // (x + 0.5, y + 0.5) cells from the origin, including fractional offsets.
+    const auto mx = static_cast<unsigned int>(std::floor(path[i].x + 0.5));
+    const auto my = static_cast<unsigned int>(std::floor(path[i].y + 0.5));
+    ASSERT_LT(mx, costmapA->getSizeInCellsX());
+    ASSERT_LT(my, costmapA->getSizeInCellsY());
+    EXPECT_EQ(costmapA->getCost(mx, my), 0) << i;
   }
   // no skipped nodes
   for (unsigned int i = 1; i != path.size(); i++) {

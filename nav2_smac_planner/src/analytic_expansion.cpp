@@ -17,10 +17,12 @@
 #include <ompl/base/spaces/ReedsSheppStateSpace.h>
 
 #include <algorithm>
+#include <type_traits>
 #include <vector>
 #include <memory>
 
 #include "nav2_smac_planner/analytic_expansion.hpp"
+#include "nav2_smac_planner/continuous_grid.hpp"
 
 namespace nav2_smac_planner
 {
@@ -160,7 +162,25 @@ typename AnalyticExpansion<NodeT>::AnalyticExpansionNodes AnalyticExpansion<Node
   Coordinates proposed_coordinates;
   bool failure = false;
 
-  // Check intermediary poses (non-goal, non-start)
+  // Include both the first connection and the final connection to the goal.
+  double prev_x = from[0], prev_y = from[1], prev_yaw = from[2];
+  auto valid_motion = [&](double i) {
+      if constexpr (std::is_same_v<NodeT, NodeHybrid>) {
+        const double delta = std::remainder(theta - prev_yaw, 2.0 * M_PI);
+        const bool ok = _collision_checker->validTurn(
+          prev_x, prev_y, delta, d / num_intervals, _traverse_unknown, true,
+          [&](double t) {
+            node->motion_table.state_space->interpolate(
+              from(), to(), (i - 1.0 + t) / num_intervals, s());
+            return MotionSample{s[0], s[1], s[2]};
+          });
+        prev_x = reals[0];
+        prev_y = reals[1];
+        prev_yaw = theta;
+        return ok;
+      }
+      return true;
+    };
   for (float i = 1; i <= num_intervals; i++) {
     node->motion_table.state_space->interpolate(from(), to(), i / num_intervals, s());
     reals = s.reals();
@@ -170,16 +190,25 @@ typename AnalyticExpansion<NodeT>::AnalyticExpansionNodes AnalyticExpansion<Node
     angle = node->motion_table.getClosestAngularBin(theta);
 
     // Turn the pose into a node, and check if it is valid
-    index = NodeT::getIndex(
-      static_cast<unsigned int>(reals[0]),
-      static_cast<unsigned int>(reals[1]),
-      static_cast<unsigned int>(angle));
+    proposed_coordinates = {static_cast<float>(reals[0]), static_cast<float>(reals[1]), angle};
+    unsigned int mx, my;
+    if constexpr (std::is_same_v<NodeT, NodeHybrid>) {
+      if (!gridCell(
+          proposed_coordinates.x, proposed_coordinates.y, _collision_checker->getCostmap(), mx, my))
+      {
+        failure = true;
+        break;
+      }
+    } else {
+      mx = static_cast<unsigned int>(reals[0]);
+      my = static_cast<unsigned int>(reals[1]);
+    }
+    index = NodeT::getIndex(mx, my, static_cast<unsigned int>(angle));
     // Get the node from the graph
     if (node_getter(index, next)) {
       Coordinates initial_node_coords = next->pose;
-      proposed_coordinates = {static_cast<float>(reals[0]), static_cast<float>(reals[1]), angle};
       next->setPose(proposed_coordinates);
-      if (next->isNodeValid(_traverse_unknown, _collision_checker) && next != prev) {
+      if (next->isNodeValid(_traverse_unknown, _collision_checker) && next != prev && valid_motion(i)) {
         // Save the node, and its previous coordinates in case we need to 终止
         possible_nodes.emplace_back(next, initial_node_coords, proposed_coordinates);
         prev = next;
@@ -197,9 +226,8 @@ typename AnalyticExpansion<NodeT>::AnalyticExpansionNodes AnalyticExpansion<Node
   }
 
   // Reset to initial poses to not impact future searches
-  for (const auto & node_pose : possible_nodes) {
-    const auto & n = node_pose.node;
-    n->setPose(node_pose.initial_coords);
+  for (auto it = possible_nodes.rbegin(); it != possible_nodes.rend(); ++it) {
+    it->node->setPose(it->initial_coords);
   }
 
   if (failure) {

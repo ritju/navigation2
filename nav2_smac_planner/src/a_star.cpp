@@ -240,11 +240,15 @@ void AStarAlgorithm<NodeT>::setGoal(
       throw std::runtime_error("必须先设置起点，再设置目标。");
     }
 
-    NodeT::resetObstacleHeuristic(_costmap, _start->pose.x, _start->pose.y, mx, my);
+    const auto cell = NodeT::getCoords(_start->getIndex(), getSizeX(), getSizeDim3());
+    NodeT::resetObstacleHeuristic(_costmap, cell.x, cell.y, mx, my);
   }
 
   _goal_coordinates = goal_coords;
-  _goal->setPose(_goal_coordinates);
+  // Start and goal can share the same graph entry. Keep the sub-cell start.
+  if (_goal != _start) {
+    _goal->setPose(_goal_coordinates);
+  }
 }
 
 template<typename NodeT>

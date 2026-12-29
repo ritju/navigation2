@@ -425,6 +425,8 @@ Costmap2DROS::getParameters()
 void
 Costmap2DROS::setRobotFootprint(const std::vector<geometry_msgs::msg::Point> & points)
 {
+  // Serialize footprint replacement with planners reading the map and its padded footprint.
+  std::lock_guard<Costmap2D::mutex_t> lock(*getCostmap()->getMutex());
   unpadded_footprint_ = points;
   padded_footprint_ = points;
   padFootprint(padded_footprint_, footprint_padding_);
@@ -677,6 +679,7 @@ Costmap2DROS::dynamicParametersCallback(std::vector<rclcpp::Parameter> parameter
           setRobotFootprint(makeFootprintFromRadius(robot_radius_));
         }
       } else if (name == "footprint_padding") {
+        std::lock_guard<Costmap2D::mutex_t> lock(*getCostmap()->getMutex());
         footprint_padding_ = parameter.as_double();
         padded_footprint_ = unpadded_footprint_;
         padFootprint(padded_footprint_, footprint_padding_);

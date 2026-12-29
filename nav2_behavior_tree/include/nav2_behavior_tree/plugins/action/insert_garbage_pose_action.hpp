@@ -321,8 +321,8 @@ private:
   bool findUnindexedSentinelIndex(
     const Goals & goals, double x, double y, std::size_t * index_out) const;
 
-  /** 每次 setOutput("output_goals") 时打日志，便于观察时机与频率 */
-  void emitOutputGoals(const Goals & goals, const char * reason);
+  /** 统一刷新输出时间戳，保留原任务索引及插入点的负值标记 */
+  void emitOutputGoals(Goals & goals, const char * reason);
 
   /** 获取插入所需的全部信息并返回 */
   InsertInfo gatherInsertInfo(

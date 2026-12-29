@@ -74,7 +74,7 @@ TEST(SmootherTest, test_full_smoother)
   }
 
   // Setup A* search to get path to smooth
-  nav2_smac_planner::SearchInfo info;
+  nav2_smac_planner::SearchInfo info{};
   info.change_penalty = 0.05;
   info.non_straight_penalty = 1.05;
   info.reverse_penalty = 2.0;
@@ -103,7 +103,8 @@ TEST(SmootherTest, test_full_smoother)
   a_star.setStart(5u, 5u, 0u);
   a_star.setGoal(45u, 45u, 36u);
   nav2_smac_planner::NodeHybrid::CoordinateVector path;
-  EXPECT_TRUE(a_star.createPath(path, num_it, tolerance));
+  ASSERT_TRUE(a_star.createPath(path, num_it, tolerance));
+  ASSERT_FALSE(path.empty());
 
   // Convert to world coordinates and get length to compare to smoothed length
   nav_msgs::msg::Path plan;
@@ -123,13 +124,19 @@ TEST(SmootherTest, test_full_smoother)
     pose.pose = nav2_smac_planner::getWorldCoords(path[i].x, path[i].y, costmap);
     pose.pose.orientation = nav2_smac_planner::getWorldOrientation(path[i].theta);
     plan.poses.push_back(pose);
-    initial_length += hypot(path[i].x - x_m, path[i].y - y_m);
+    initial_length += hypot(path[i].x - x_m, path[i].y - y_m) * costmap->getResolution();
     x_m = path[i].x;
     y_m = path[i].y;
   }
 
-  // Check that we accurately detect that this path has a reversing segment
-  EXPECT_EQ(smoother->findDirectionalPathSegmentsWrapper(plan).size(), 2u);
+  // With the continuous cell-center convention this path has two direction changes.
+  const auto segments = smoother->findDirectionalPathSegmentsWrapper(plan);
+  ASSERT_EQ(segments.size(), 3u);
+  EXPECT_EQ(segments.front().start, 0u);
+  EXPECT_EQ(segments.back().end, plan.poses.size() - 1);
+  for (size_t i = 1; i < segments.size(); ++i) {
+    EXPECT_EQ(segments[i].start, segments[i - 1].end);
+  }
 
   // Test smoother, should succeed with same number of points
   // and shorter overall length, while still being collision free.
@@ -141,7 +148,10 @@ TEST(SmootherTest, test_full_smoother)
   y_m = plan.poses[0].pose.position.y;
   for (unsigned int i = 0; i != plan.poses.size(); i++) {
     // Should be collision free
-    EXPECT_EQ(costmap->getCost(plan.poses[i].pose.position.x, plan.poses[i].pose.position.y), 0);
+    unsigned int mx, my;
+    const auto & p = plan.poses[i].pose.position;
+    ASSERT_TRUE(costmap->worldToMap(p.x, p.y, mx, my));
+    EXPECT_EQ(costmap->getCost(mx, my), 0) << i;
     length += hypot(plan.poses[i].pose.position.x - x_m, plan.poses[i].pose.position.y - y_m);
     x_m = plan.poses[i].pose.position.x;
     y_m = plan.poses[i].pose.position.y;
@@ -162,12 +172,19 @@ TEST(SmootherTest, test_full_smoother)
   double max_no_time = 0.0;
   EXPECT_FALSE(smoother->smooth(plan, costmap, max_no_time));
 
-  // Failure mode: Path is in collision, do 2x to exercise overlapping point
-  // attempts to update orientation should also fail
-  pose.pose.position.x = 1.25;
+  // Exercise a collision inside a segment long enough to be smoothed (>10 edges).
+  // Appending just two points to the search result can introduce a short cusp
+  // segment that is skipped when the last approach direction changes.
+  plan.poses.clear();
+  pose.pose.orientation = nav2_smac_planner::getWorldOrientation(M_PI);
   pose.pose.position.y = 1.25;
-  plan.poses.push_back(pose);
-  plan.poses.push_back(pose);
+  for (int i = 20; i >= 0; --i) {
+    pose.pose.position.x = 1.25 + i * costmap->getResolution();
+    plan.poses.push_back(pose);
+  }
+  plan.poses.push_back(pose);  // Overlapping end points must keep their heading.
+  ASSERT_EQ(smoother->findDirectionalPathSegmentsWrapper(plan).size(), 1u);
+  ASSERT_EQ(costmap->getCost(25, 25), 254);
   EXPECT_FALSE(smoother->smooth(plan, costmap, maxtime));
   EXPECT_NEAR(plan.poses.end()[-2].pose.orientation.z, 1.0, 1e-3);
   EXPECT_NEAR(plan.poses.end()[-2].pose.orientation.x, 0.0, 1e-3);

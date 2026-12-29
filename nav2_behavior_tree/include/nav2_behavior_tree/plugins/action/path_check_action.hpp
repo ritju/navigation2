@@ -25,7 +25,7 @@ namespace nav2_behavior_tree
 {
 
 /**
- * @brief A nav2_behavior_tree::BtActionNode class that wraps capella_ros_msg::action::RelocalizationSpin
+ * @brief A nav2_behavior_tree::BtActionNode class that wraps capella_ros_msg::action::PathCheck
  */
 class PathCheckAction : public BtActionNode<capella_ros_msg::action::PathCheck>
 {
@@ -56,14 +56,13 @@ public:
   {
     return providedBasicPorts(
       {
-        BT::InputPort<float>("check_distance", 8.0, "Total distance for path check !"),
+        BT::InputPort<float>("check_distance", 8.0, "Check distance in meters, negative checks all goals"),
         BT::InputPort<Goals>("input_goals", "Original goals to remove viapoints from"),
         BT::OutputPort<Goals>("output_goals", "Goals with passed viapoints removed"),
       });
   }
   double check_distance_;
-  Goals input_goals_;
-  std::uint64_t input_goals_mission_fingerprint_{0};
+  std::uint64_t request_mission_id_{0};
 };
 
 }  // namespace nav2_behavior_tree

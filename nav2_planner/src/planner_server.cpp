@@ -351,7 +351,7 @@ void logPlanSessionStats(
   RCLCPP_INFO(
     logger,
     "[%s] 摘要： 目标数=%zu concat_路径点数=%zu 总耗时=%.3fs "
-    "成功数=%zu 失败数=%zu 直线数=%zu 平均耗时=%s 混合规划数=%zu 平均耗时=%s",
+    "初次成功数=%zu 初次失败数=%zu 初次直线数=%zu 平均耗时=%s 初次混合规划数=%zu 平均耗时=%s",
     tag,
     stats.n_goals,
     concat_poses,
@@ -731,16 +731,6 @@ bool PlannerServer::isCancelRequested(
 }
 
 template<typename T>
-void PlannerServer::getPreemptedGoalIfRequested(
-  std::unique_ptr<nav2_util::SimpleActionServer<T>> & action_server,
-  typename std::shared_ptr<const typename T::Goal> goal)
-{
-  if (action_server->is_preempt_requested()) {
-    goal = action_server->accept_pending_goal();
-  }
-}
-
-template<typename T>
 bool PlannerServer::getStartPose(
   std::unique_ptr<nav2_util::SimpleActionServer<T>> & action_server,
   typename std::shared_ptr<const typename T::Goal> goal,
@@ -811,6 +801,7 @@ PlannerServer::computePlanThroughPoses()
   geometry_msgs::msg::PoseStamped robot_pose;
   if (costmap_ros_->getRobotPose(robot_pose))
   {
+    std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
     double footprint_cost = footprint_collision_checker_->footprintCostAtPose(robot_pose.pose.position.x, robot_pose.pose.position.y,
                                                           tf2::getYaw(robot_pose.pose.orientation), costmap_ros_->getRobotFootprint());
     RCLCPP_INFO(get_logger(), "机器人当前位姿足迹代价 (%.2f, %.2f) 为 %f",
@@ -854,7 +845,7 @@ PlannerServer::computePlanThroughPoses()
     pose.pose.position.z = 0.0;  // Ensure z is zero for 2D planning
   }
   auto result = std::make_shared<ActionThroughPoses::Result>();
-  nav_msgs::msg::Path concat_path;
+  SegmentPlan plan;
   PlanSessionStats stats;
   stats.n_goals = goal_poses.size();
   bool summary_logged = false;
@@ -866,7 +857,7 @@ PlannerServer::computePlanThroughPoses()
     logPlanSessionStats(
       get_logger(), "ThroughPoses", stats,
       (this->now() - start_time).seconds(),
-      concat_path.poses.size());
+      plan.size());
   };
 
   try {
@@ -876,14 +867,12 @@ PlannerServer::computePlanThroughPoses()
 
     waitForCostmap();
 
-    getPreemptedGoalIfRequested(action_server_poses_, goal);
-
-    if (goal->goals.size() == 0) {
-      RCLCPP_WARN(
-        get_logger(),
-        "途经点规划请求不包含途经点，直接返回。");
-      action_server_poses_->terminate_current();
-    }
+    // The action worker will accept a pending request in a fresh callback.
+    auto stopped = [this]() {
+        return !rclcpp::ok() || isServerInactive(action_server_poses_) ||
+               isCancelRequested(action_server_poses_) || action_server_poses_->is_preempt_requested();
+      };
+    if (stopped()) {return;}
 
     // Use start pose if provided otherwise use current robot pose
     geometry_msgs::msg::PoseStamped start;
@@ -910,6 +899,7 @@ PlannerServer::computePlanThroughPoses()
 
     double L_fp = 0.5;
     if (costmap_ros_) {
+      std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
       double xmin = 0.0;
       double xmax = 0.0;
       for (const auto & pt : costmap_ros_->getRobotFootprint()) {
@@ -925,26 +915,13 @@ PlannerServer::computePlanThroughPoses()
     // Get consecutive paths through these points
     geometry_msgs::msg::PoseStamped curr_start, curr_goal;
     for (unsigned int i = 0; i != goal_poses.size(); i++) {
-      if (isServerInactive(action_server_poses_) || isCancelRequested(action_server_poses_)) {
+      if (stopped()) {
         log_summary();
         flush_dbg();
         return;
       }
-      // Get starting point
-      if (i == 0) {
-        curr_start = start;
-      } else {
-        // pick the end of the last planning task as the start for the next one
-        // to allow for tolerance deviations
-        // curr_start = concat_path.poses.back();
-        // curr_start.header = concat_path.header;
-        if (concat_path.poses.size() > 0) {
-            curr_start = concat_path.poses.back();
-            curr_start.header = concat_path.header;
-        } else {
-          curr_start = start;
-        }
-      }
+      curr_start = plan.empty() ? start : plan.last().path.poses.back();
+      if (!plan.empty()) {curr_start.header = plan.last().path.header;}
       curr_goal = goal_poses[i];
 
       // Transform them into the global frame
@@ -964,6 +941,7 @@ PlannerServer::computePlanThroughPoses()
         via_roles[i] : ViaClass{};
       FastPlanOptions plan_opt = makeBaseFastOptions(
         curr_start, curr_goal, near || is_last, near, is_last);
+      plan_opt.via_index = i;
       if (corner_snap_enable_) {
         if (via_cls.role == ViaRole::Corner) {
           plan_opt.strict_goal_footprint = true;
@@ -1003,7 +981,7 @@ PlannerServer::computePlanThroughPoses()
         plan_opt.strict_goal_footprint ? "true" : "false",
         viaRoleName(via_cls.role), via_cls.vertex_ang, via_cls.edge_len,
         plan_opt.use_corner_sweep ? "true" : "false",
-        concat_path.poses.size());
+        plan.size());
 
       if (debug_viz_) {
         debug_viz_->setSegmentContext(i, goal_poses.size(), curr_start, curr_goal);
@@ -1019,7 +997,7 @@ PlannerServer::computePlanThroughPoses()
       GetPlanMeta last_meta;
       bool plugin_threw = false;
       const auto t_via = this->now();
-      while (rclcpp::ok()) {
+      while (!stopped()) {
         if (!transformPosesToGlobalFrame(action_server_poses_, curr_start, curr_goal)) {
           log_summary();
           flush_dbg();
@@ -1038,16 +1016,16 @@ PlannerServer::computePlanThroughPoses()
             curr_goal.pose.position.y, ex.what());
 
           // Recovery: if smac throws start-occupied or lethal-start, drop the last point from
-          // concat_path (the next segment's start), update curr_start, and retry planning.
+          // the retained tail, update curr_start and retry planning.
           const std::string ex_msg(ex.what());
           if ((ex_msg == start_occupied_msg || ex_msg == start_lethal_msg) &&
             start_occupied_retries < kMaxStartOccupiedRetries &&
-            !concat_path.poses.empty())
+            !plan.empty())
           {
-            concat_path.poses.pop_back();
-            if (!concat_path.poses.empty()) {
-              curr_start = concat_path.poses.back();
-              curr_start.header = concat_path.header;
+            plan.popPose();
+            if (!plan.empty()) {
+              curr_start = plan.last().path.poses.back();
+              curr_start.header = plan.last().path.header;
             } else {
               curr_start = start;
             }
@@ -1064,6 +1042,7 @@ PlannerServer::computePlanThroughPoses()
           break;
         }
       }
+      if (stopped()) {flush_dbg(); return;}
       stats.recordKind(last_meta.kind, (this->now() - t_via).seconds());
       // check path for validity
       if (!validatePath(curr_goal, curr_path, goal->planner_id)) {
@@ -1075,7 +1054,7 @@ PlannerServer::computePlanThroughPoses()
         RCLCPP_INFO(
           get_logger(),
           "[ThroughPoses] 途经点=%u 失败 拼接路径未变化 路径点数=%zu goal=(%.2f, %.2f) last=%s",
-          i, concat_path.poses.size(),
+          i, plan.size(),
           curr_goal.pose.position.x,
           curr_goal.pose.position.y,
           is_last ? "true" : "false");
@@ -1083,7 +1062,7 @@ PlannerServer::computePlanThroughPoses()
           RCLCPP_WARN(
             get_logger(),
             "[ThroughPoses] 最后一个目标失败，丢弃该目标 并保留拼接路径 路径点数=%zu",
-            concat_path.poses.size());
+            plan.size());
         }
         continue;
       }
@@ -1120,26 +1099,21 @@ PlannerServer::computePlanThroughPoses()
           i, curr_path.poses.size(),
           curr_goal.pose.position.x,
           curr_goal.pose.position.y,
-          concat_path.poses.size() + curr_path.poses.size());
+          plan.size() + curr_path.poses.size());
 
-      // Concatenate paths together
-      concat_path.poses.insert(
-        concat_path.poses.end(), curr_path.poses.begin(), curr_path.poses.end());
-      concat_path.header = curr_path.header;
+      plan.append({i, curr_start, last_meta.planning_goal, last_meta.kind, std::move(curr_path)});
     }
 
-    if (concat_path.poses.size() == 0)
-    {
-      log_summary();
-      flush_dbg();
+    const bool valid = finalizePlan(plan, goal_poses.size(), goal->planner_id, stopped);
+    log_summary();
+    flush_dbg();
+    if (stopped()) {return;}
+    if (!valid) {
       action_server_poses_->terminate_current();
       return;
     }
-
-    log_summary();
-
-    // Publish the plan for visualization purposes
-    result->path = concat_path;
+    result->path = plan.takePath();
+    if (stopped()) {return;}
     publishPlan(result->path);
 
     auto cycle_duration = this->now() - start_time;
@@ -1152,7 +1126,6 @@ PlannerServer::computePlanThroughPoses()
         1 / max_planner_duration_, 1 / cycle_duration.seconds());
     }
     action_server_poses_->succeeded_current(result);
-    flush_dbg();
   } catch (std::runtime_error & ex) {
     RCLCPP_WARN(
       get_logger(),
@@ -1196,7 +1169,11 @@ PlannerServer::computePlan()
 
     waitForCostmap();
 
-    getPreemptedGoalIfRequested(action_server_pose_, goal);
+    auto stopped = [this]() {
+        return !rclcpp::ok() || isServerInactive(action_server_pose_) ||
+               isCancelRequested(action_server_pose_) || action_server_pose_->is_preempt_requested();
+      };
+    if (stopped()) {return;}
 
     // Use start pose if provided otherwise use current robot pose
     geometry_msgs::msg::PoseStamped start;
@@ -1226,9 +1203,18 @@ PlannerServer::computePlan()
       start, goal_pose, goal->planner_id,
       makeBaseFastOptions(start, goal_pose, true, near, true), &meta);
     stats.recordKind(meta.kind, (this->now() - t_goal).seconds());
-    if (debug_viz_) {
-      debug_viz_->endSession();
+    if (!result->path.poses.empty()) {
+      SegmentPlan plan;
+      plan.append({0, start, meta.planning_goal, meta.kind, std::move(result->path)});
+      if (!finalizePlan(plan, 1, goal->planner_id, stopped)) {
+        result->path = nav_msgs::msg::Path();
+      } else {
+        meta.kind = plan.last().kind;
+        result->path = plan.takePath();
+      }
     }
+    if (debug_viz_) {debug_viz_->endSession();}
+    if (stopped()) {return;}
 
     if (meta.kind == GetPlanKind::Hybrid && !result->path.poses.empty()) {
       const double request_yaw = tf2::getYaw(goal_pose.pose.orientation);
@@ -1265,7 +1251,7 @@ PlannerServer::computePlan()
     }
     stats.n_success = 1;
 
-    // Publish the plan for visualization purposes
+    if (stopped()) {return;}
     publishPlan(result->path);
 
     auto cycle_duration = this->now() - start_time;
@@ -1382,8 +1368,9 @@ PlannerServer::makeBaseFastOptions(
       fast_path_planner_->isBackwardActive() ||
       fast_path_planner_->isNarrowActive(start, goal);
   }
-  options.allow_stretch = allow_stretch && enable_line_stretch_;
-  options.allow_rotate = allow_rotate && enable_line_rotate_;
+  options.strict_terminal_straight = is_terminal;
+  options.allow_stretch = !is_terminal && allow_stretch && enable_line_stretch_;
+  options.allow_rotate = !is_terminal && allow_rotate && enable_line_rotate_;
   options.strict_goal_footprint = is_terminal;
   options.rewrite_goal_yaw_to_approach = shouldRewriteGoalYawToApproach(
     start, goal, is_terminal);
@@ -1399,6 +1386,7 @@ PlannerServer::getPlan(
   GetPlanMeta * meta)
 {
   if (meta) {
+    meta->planning_goal = goal;
     meta->kind = GetPlanKind::Failed;
     meta->heading_rejected = false;
   }
@@ -1412,6 +1400,7 @@ PlannerServer::getPlan(
     const FastPlanResult fast_result =
       fast_path_planner_->compute(start, goal, options);
     snapped_goal = fast_result.snapped_goal;
+    if (meta) {meta->planning_goal = snapped_goal;}
     if (fast_result.reason == FastPlanReason::StraightOk) {
       RCLCPP_DEBUG(
         get_logger(),
@@ -1449,6 +1438,13 @@ PlannerServer::getPlan(
       options.rewrite_goal_yaw_to_approach ? "true" : "false");
   }
 
+  return planWithPlugin(start, goal, snapped_goal, planner_id, options, meta);
+}
+
+nav_msgs::msg::Path PlannerServer::planWithPlugin(
+  const TerminalPose & start, const TerminalPose & goal, const TerminalPose & snapped_goal,
+  const std::string & planner_id, const FastPlanOptions & options, GetPlanMeta * meta)
+{
   if (meta) {
     meta->kind = GetPlanKind::Hybrid;
     meta->snapped_yaw = tf2::getYaw(snapped_goal.pose.orientation);
@@ -1458,24 +1454,23 @@ PlannerServer::getPlan(
   const double search_heading_tol =
     (near_by_dist && !options.strict_goal_footprint) ? via_heading_tolerance_ : -1.0;
 
-  nav2_core::GlobalPlanner::Ptr planner;
-  if (planners_.find(planner_id) != planners_.end()) {
-    planner = planners_[planner_id];
-  } else if (planners_.size() == 1 && planner_id.empty()) {
-    RCLCPP_WARN_ONCE(
-      get_logger(), "动作请求未指定规划器。 "
-      "服务端将使用唯一插件 %s。"
-      " This warning will appear once.", planner_ids_concat_.c_str());
-    planner = planners_.begin()->second;
-  } else {
-    RCLCPP_ERROR(
-      get_logger(), "规划器 %s 无效。 "
-      "可用规划器名称： %s", planner_id.c_str(),
-      planner_ids_concat_.c_str());
+  const auto id = planner_id.empty() && planners_.size() == 1 ?
+    planners_.begin()->first : planner_id;
+  auto found = planners_.find(id);
+  if (found == planners_.end()) {
+    throw std::invalid_argument("Invalid planner ID: " + id);
   }
-
+  if (options.strict_terminal_straight && enable_straight_expand_) {
+    const auto & type = planner_types_.at(
+      std::distance(planner_ids_.begin(), std::find(planner_ids_.begin(), planner_ids_.end(), id)));
+    if (type != "nav2_smac_planner/SmacPlannerHybrid" &&
+      type != "nav2_smac_planner::SmacPlannerHybrid")
+    {
+      throw std::invalid_argument("Terminal fallback requires SmacPlannerHybrid: " + id);
+    }
+  }
   nav_msgs::msg::Path plugin_path;
-  if (planner) {
+  {
     HybridHeadingHintGuard heading_guard;
     nav2_smac_planner::setHybridPendingGoalHeadingTolerance(search_heading_tol);
     RCLCPP_DEBUG(
@@ -1485,7 +1480,7 @@ PlannerServer::getPlan(
       options.strict_goal_footprint ? "true" : "false",
       near_by_dist ? "true" : "false",
       search_heading_tol);
-    plugin_path = planner->createPlan(start, snapped_goal);
+    plugin_path = found->second->createPlan(start, snapped_goal);
   }
 
   if (!plugin_path.poses.empty()) {
@@ -1559,6 +1554,100 @@ PlannerServer::getPlan(
   }
 
   return plugin_path;
+}
+
+bool PlannerServer::finalizePlan(
+  SegmentPlan & plan, size_t goals, const std::string & planner_id,
+  const std::function<bool()> & stopped)
+{
+  const auto id = planner_id.empty() && planners_.size() == 1 ?
+    planners_.begin()->first : planner_id;
+  bool allow_unknown = false;
+  if (has_parameter(id + ".allow_unknown")) {
+    get_parameter(id + ".allow_unknown", allow_unknown);
+  }
+  double start_window = 0, goal_window = 0;
+  const auto plugin = std::find(planner_ids_.begin(), planner_ids_.end(), id);
+  const auto type = plugin == planner_ids_.end() ? std::string() :
+    planner_types_.at(std::distance(planner_ids_.begin(), plugin));
+  const bool hybrid_windows =
+    (type == "nav2_smac_planner/SmacPlannerHybrid" || type == "nav2_smac_planner::SmacPlannerHybrid") &&
+    get_parameter(id + ".start_sweep_length", start_window) &&
+    get_parameter(id + ".goal_sweep_length", goal_window) && start_window > 0 && goal_window > 0;
+  const size_t initial_count = plan.segmentCount();
+  bool repairing = false;
+  size_t repair_index = 0;
+  auto check = [&](const PlannedSegment & segment) {
+      const bool repair = repairing && segment.index == repair_index;
+      const bool intact = segment.index + 1 == goals && !segment.truncated;
+      TerminalCheck report;
+      const auto begin = std::chrono::steady_clock::now();
+      {
+        std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
+        if (hybrid_windows && segment.kind == GetPlanKind::Hybrid) {
+          report = nav2_smac_planner::sweep::checkEndpoints(
+            *costmap_, costmap_ros_->getRobotFootprint(), costmap_ros_->getUseRadius(),
+            segment.start, segment.path, allow_unknown, start_window, goal_window);
+        } else {
+          report = checkTerminalSegment(
+            *costmap_, costmap_ros_->getRobotFootprint(), costmap_ros_->getUseRadius(),
+            segment.start, segment.path, segment.kind, allow_unknown,
+            intact ? &segment.planning_goal.pose.orientation : nullptr);
+        }
+      }
+      const double ms = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - begin).count();
+      RCLCPP_INFO(
+        get_logger(),
+        "[FinalSegment] via=%zu last=%zu truncated=%d source=%s repair=%d pass=%d "
+        "part=%s cost=%d cell=(%d,%d) checked=%zu unknown=%zu ms=%.3f",
+        segment.index, goals - 1, segment.truncated,
+        segment.kind == GetPlanKind::Straight ? "straight" : "plugin", repair, report.clear(),
+        report.part, report.cost, report.mx, report.my, report.checked, report.unknown, ms);
+      if (!report.clear() && hybrid_windows && segment.kind == GetPlanKind::Hybrid) {
+        RCLCPP_WARN(
+          get_logger(), "[HybridSweep] stage=final to_index=%zu s_m=[%.3f,%.3f] yaw_rad=[%.4f,%.4f]",
+          report.index, report.distance, report.end_distance, report.yaw_from, report.yaw_to);
+      }
+      if (debug_viz_) {
+        debug_viz_->publishTerminal(
+          segment.index, segment.start, segment.path, report, repair ? "repair" : "final");
+      }
+      return report;
+    };
+  auto repair = [&](const PlannedSegment & segment) {
+      repairing = true;
+      repair_index = segment.index;
+      auto target = segment.index + 1 == goals && !segment.truncated ?
+        segment.planning_goal : segment.path.poses.back();
+      target.header = segment.path.header;
+      FastPlanOptions options;
+      options.strict_goal_footprint = true;
+      options.strict_terminal_straight = true;
+      RCLCPP_WARN(
+        get_logger(), "[FinalRepair] via=%zu plugin=%s goal=(%.3f, %.3f)",
+        segment.index, id.c_str(), target.pose.position.x, target.pose.position.y);
+      try {
+        return planWithPlugin(segment.start, target, target, id, options, nullptr);
+      } catch (const std::runtime_error & ex) {
+        RCLCPP_WARN(get_logger(), "[FinalRepair] %s", ex.what());
+        return nav_msgs::msg::Path();
+      }
+    };
+  if (!plan.finalize(check, repair, stopped)) {
+    RCLCPP_WARN(get_logger(), "[FinalSegment] no verified segment or request interrupted");
+    return false;
+  }
+  RCLCPP_INFO(
+    get_logger(), "[FinalResult] retained=%zu dropped=%zu repair_attempts=%d via=%zu",
+    plan.segmentCount(), initial_count - plan.segmentCount(), repairing, plan.last().index);
+  if (plan.last().index + 1 != goals || plan.last().truncated) {
+    const auto & p = plan.last().path.poses.back().pose.position;
+    RCLCPP_WARN(
+      get_logger(), "[FinalSegment] partial path: via=%zu requested=%zu end=(%.3f,%.3f)",
+      plan.last().index, goals - 1, p.x, p.y);
+  }
+  return true;
 }
 
 void

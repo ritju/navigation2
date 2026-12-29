@@ -19,6 +19,7 @@
 #include <memory>
 
 #include "Eigen/Core"
+#include "nav2_smac_planner/continuous_grid.hpp"
 #include "geometry_msgs/msg/quaternion.hpp"
 #include "geometry_msgs/msg/pose.hpp"
 #include "tf2/utils.h"
@@ -27,24 +28,6 @@
 
 namespace nav2_smac_planner
 {
-
-/**
-* @brief Create an Eigen Vector2D of world poses from continuous map coords
-* @param mx float of map X coordinate
-* @param my float of map Y coordinate
-* @param costmap Costmap pointer
-* @return Eigen::Vector2d eigen vector of the generated path
-*/
-inline geometry_msgs::msg::Pose getWorldCoords(
-  const float & mx, const float & my, const nav2_costmap_2d::Costmap2D * costmap)
-{
-  geometry_msgs::msg::Pose msg;
-  msg.position.x =
-    static_cast<float>(costmap->getOriginX()) + (mx + 0.5) * costmap->getResolution();
-  msg.position.y =
-    static_cast<float>(costmap->getOriginY()) + (my + 0.5) * costmap->getResolution();
-  return msg;
-}
 
 /**
 * @brief Create quaternion from radians

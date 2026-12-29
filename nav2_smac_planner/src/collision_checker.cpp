@@ -13,6 +13,7 @@
 // limitations under the License. Reserved.
 
 #include "nav2_smac_planner/collision_checker.hpp"
+#include "nav2_smac_planner/continuous_grid.hpp"
 
 namespace nav2_smac_planner
 {
@@ -93,22 +94,19 @@ bool GridCollisionChecker::inCollision(
   const float & angle_bin,
   const bool & traverse_unknown)
 {
-  // Check to make sure cell is inside the map
-  if (outsideRange(costmap_->getSizeInCellsX(), x) ||
-    outsideRange(costmap_->getSizeInCellsY(), y))
+  // Use exactly the same sub-cell position as the emitted path. Costmap2D::mapToWorld
+  // accepts integer indices and would silently truncate the fractional components.
+  unsigned int mx, my;
+  if (!gridCell(x, y, costmap_, mx, my) ||
+    (!footprint_is_radius_ && !(angle_bin >= 0 && angle_bin < oriented_footprints_.size())))
   {
     return true;
   }
-
-  // Assumes setFootprint already set
-  double wx, wy;
-  costmap_->mapToWorld(static_cast<double>(x), static_cast<double>(y), wx, wy);
+  const auto pos = getWorldCoords(x, y, costmap_).position;
+  footprint_cost_ = costmap_->getCost(mx, my);
 
   if (!footprint_is_radius_) {
-    footprint_cost_ = static_cast<float>(costmap_->getCost(
-      static_cast<unsigned int>(x + 0.5f), static_cast<unsigned int>(y + 0.5f)));
-
-    if (possible_inscribed_cost_ <= 0) {
+    if (possible_inscribed_cost_ <= 0 && clock_) {
       RCLCPP_ERROR_THROTTLE(
         logger_, *clock_, 1000,
         "未找到膨胀层，或膨胀参数不足以支持 "
@@ -134,8 +132,8 @@ bool GridCollisionChecker::inCollision(
     nav2_costmap_2d::Footprint current_footprint;
     current_footprint.reserve(oriented_footprint.size());
     for (unsigned int i = 0; i < oriented_footprint.size(); ++i) {
-      new_pt.x = wx + oriented_footprint[i].x;
-      new_pt.y = wy + oriented_footprint[i].y;
+      new_pt.x = pos.x + oriented_footprint[i].x;
+      new_pt.y = pos.y + oriented_footprint[i].y;
       current_footprint.push_back(new_pt);
     }
 
@@ -149,8 +147,6 @@ bool GridCollisionChecker::inCollision(
     return footprint_cost_ >= OCCUPIED;
   } else {
     // if radius, then we can check the center of the cost assuming inflation is used
-    footprint_cost_ = costmap_->getCost(
-      static_cast<unsigned int>(x), static_cast<unsigned int>(y));
 
     if (footprint_cost_ == UNKNOWN && traverse_unknown) {
       return false;
@@ -174,15 +170,41 @@ bool GridCollisionChecker::inCollision(
   return footprint_cost_ >= INSCRIBED;
 }
 
+void GridCollisionChecker::beginSweep(
+  const EndpointSweepOptions & options, const geometry_msgs::msg::Point & start,
+  const geometry_msgs::msg::Point & goal)
+{
+  if (!options.valid()) {throw std::invalid_argument("Invalid Hybrid endpoint sweep parameters");}
+  options_ = options;
+  sweep_enabled_ = options.enabled;
+  stats_ = {};
+  start_attempts_ = {};
+  auto to_grid = [&](geometry_msgs::msg::Point p) {
+      p.x = (p.x - costmap_->getOriginX()) / costmap_->getResolution() - 0.5;
+      p.y = (p.y - costmap_->getOriginY()) / costmap_->getResolution() - 0.5;
+      return p;
+    };
+  start_ = to_grid(start);
+  goal_ = to_grid(goal);
+}
+
+bool GridCollisionChecker::sampleBlocked(double x, double y, double yaw, bool unknown)
+{
+  const auto p = getWorldCoords(x, y, costmap_).position;
+  unsigned int mx, my;
+  if (!gridCell(x, y, costmap_, mx, my)) {return true;}
+  const auto cost = costmap_->getCost(mx, my);
+  if (cost == UNKNOWN ? !unknown : cost >= INSCRIBED) {return true;}
+  if (footprint_is_radius_) {return false;}
+  // Do not overwrite the child node's traversal cost or round yaw to a search bin.
+  const auto body = footprintCostAtPose(p.x, p.y, yaw, unoriented_footprint_);
+  return body == UNKNOWN ? !unknown : body >= OCCUPIED;
+}
+
 float GridCollisionChecker::getCost()
 {
   // Assumes inCollision called prior
   return static_cast<float>(footprint_cost_);
-}
-
-bool GridCollisionChecker::outsideRange(const unsigned int & max, const float & value)
-{
-  return value < 0.0f || value > max;
 }
 
 }  // namespace nav2_smac_planner

@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include <cmath>
+#include <cinttypes>
 #include <cstdint>
 #include <cstddef>
 #include <limits>
@@ -33,6 +34,7 @@
 #include "nav2_util/robot_utils.hpp"
 
 #include "nav2_behavior_tree/plugins/action/remove_passed_goals_action.hpp"
+#include "nav2_behavior_tree/path_check_update.hpp"
 
 namespace nav2_behavior_tree
 {
@@ -522,7 +524,8 @@ void RemovePassedGoals::resetOnEmptyInput()
 {
   RCLCPP_INFO(node_->get_logger(), "RemovePassedGoals: input_goals empty, reset and return SUCCESS");
   mission_goals_.clear();
-  board_tail_fp_ = 0;
+  mission_id_ = 0;
+  board_tail_fp_.reset();
   resetGppState();
   setOutput("output_gpp_goals", Goals{});
   setOutput("output_goals", Goals{});
@@ -534,18 +537,25 @@ void RemovePassedGoals::resetOnEmptyInput()
 bool RemovePassedGoals::reloadMissionIfChanged(const Goals & input_goals)
 {
   const std::uint64_t incoming_fp = tailStampFp(input_goals);
-  if (incoming_fp == board_tail_fp_) {
+  const auto id = path_check::missionId(config().blackboard);
+  if (id == mission_id_ && incoming_fp == board_tail_fp_) {
     return false;
   }
 
+  // A new stamp within the same navigator generation refreshes the queue and GPP only.
+  // Without a generation ID, retain the legacy stamp-based mission boundary.
+  const bool same_mission = id != 0 && id == mission_id_;
+  if (!same_mission) {
+    passed_indexes_.clear();
+  }
   RCLCPP_INFO(
     node_->get_logger(),
-    "RemovePassedGoals: mission changed (tail_fp=%lx), reload queue size=%zu",
-    static_cast<unsigned long>(incoming_fp),
-    input_goals.size());
+    "RemovePassedGoals: %s (id=%" PRIu64 " tail_fp=%" PRIx64 "), reload queue size=%zu passed=%zu",
+    same_mission ? "queue refreshed" : "mission changed", id, incoming_fp,
+    input_goals.size(), passed_indexes_.size());
+  mission_id_ = id;
   board_tail_fp_ = incoming_fp;
   mission_goals_ = input_goals;
-  passed_indexes_.clear();
   prev_front_stamp_s_ = 0.0;
   resetGppState();
   return true;
@@ -779,12 +789,28 @@ BT::NodeStatus RemovePassedGoals::tick()
 
   Goals input_goals;
   getInput("input_goals", input_goals);
+  path_check::Update pending;
+  const auto & board = config().blackboard;
+  if (board->get(path_check::kUpdateKey, pending) && !pending.batches.empty()) {
+    board->set(path_check::kUpdateKey, path_check::Update{});
+  }
   if (input_goals.empty()) {
     resetOnEmptyInput();
     return BT::NodeStatus::SUCCESS;
   }
 
-  reloadMissionIfChanged(input_goals);
+  // A reload already copies the filtered blackboard queue. Otherwise replay only deletions.
+  if (!reloadMissionIfChanged(input_goals) && pending.matches(mission_id_, input_goals)) {
+    for (const auto & batch : pending.batches) {
+      if (!path_check::applyRemovals(mission_goals_, batch)) {
+        RCLCPP_WARN(node_->get_logger(), "RemovePassedGoals: stale PathCheck batch, ignored");
+        break;
+      }
+      RCLCPP_INFO(
+        node_->get_logger(), "RemovePassedGoals: PathCheck removed=%zu remaining=%zu",
+        batch.size(), mission_goals_.size());
+    }
+  }
 
   bool enable_backward = false;
   getInput("enable_backward_mode", enable_backward);
@@ -792,8 +818,8 @@ BT::NodeStatus RemovePassedGoals::tick()
 
   Goals & queue = mission_goals_;
 
-  // New front stamp (preempt / refreshed head) invalidates recorded passed indexes.
-  if (queue.size() > 1) {
+  // Only legacy trees rely on a changed front stamp to detect preemption.
+  if (mission_id_ == 0 && queue.size() > 1) {
     const double front_stamp_s =
       queue.front().header.stamp.sec +
       queue.front().header.stamp.nanosec / 1e9;
@@ -838,6 +864,7 @@ BT::NodeStatus RemovePassedGoals::tick()
 
   if (gpp_emitted_ && !odom_blocks) {
     const uint32_t n_passed_before = passed_indexes_.size();
+    const bool unindexed_tail = !queue.empty() && isUnindexedZ(queue.back());
     stripPassedGoals(queue, robot_pose);
     if (passed_indexes_.size() > n_passed_before) {
       capella_ros_msg::msg::PassedPosesIndex msg;
@@ -847,6 +874,12 @@ BT::NodeStatus RemovePassedGoals::tick()
         node_->get_logger(),
         "RemovePassedGoals: published passed_pose_indexes count=%zu",
         static_cast<size_t>(passed_indexes_.size()));
+    }
+    // Do not keep a consumed garbage/extension point as the last planning goal.
+    // Indexed terminal goals retain the existing controller completion behavior.
+    if (unindexed_tail && queue.empty()) {
+      resetOnEmptyInput();
+      return BT::NodeStatus::SUCCESS;
     }
   } else if (!gpp_emitted_) {
     RCLCPP_DEBUG(

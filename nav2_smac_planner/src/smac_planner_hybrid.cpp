@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License. Reserved.
 
+#include <sstream>
 #include <string>
 #include <memory>
 #include <vector>
@@ -25,6 +26,7 @@
 #include "Eigen/Core"
 #include "nav2_smac_planner/smac_planner_hybrid.hpp"
 #include "nav2_smac_planner/hybrid_heading_hint.hpp"
+#include "nav2_smac_planner/footprint_sweep.hpp"
 
 // #define BENCHMARK_TESTING
 
@@ -400,6 +402,25 @@ void SmacPlannerHybrid::configure(
   double analytic_expansion_max_length_m;
   bool smooth_path;
 
+  // Keep the search and final verification windows consistent over a request.
+  auto read_sweep = [&](const std::string & key, auto & value) {
+      const auto param = name + "." + key;
+      if (!node->has_parameter(param)) {
+        rcl_interfaces::msg::ParameterDescriptor descriptor;
+        descriptor.read_only = true;
+        node->declare_parameter(param, value, descriptor);
+      }
+      node->get_parameter(param, value);
+    };
+  read_sweep("enable_endpoint_sweep", _sweep.enabled);
+  read_sweep("start_sweep_length", _sweep.start_length);
+  read_sweep("goal_sweep_length", _sweep.goal_length);
+  read_sweep("sweep_angle_threshold", _sweep.threshold);
+  read_sweep("sweep_angle_step", _sweep.step);
+  if (!_sweep.valid()) {
+    throw std::invalid_argument("Invalid Hybrid endpoint lengths or sweep angles");
+  }
+
   // General planner params
   nav2_util::declare_parameter_if_not_declared(
     node, name + ".downsample_costmap", rclcpp::ParameterValue(false));
@@ -411,6 +432,9 @@ void SmacPlannerHybrid::configure(
   nav2_util::declare_parameter_if_not_declared(
     node, name + ".angle_quantization_bins", rclcpp::ParameterValue(72));
   node->get_parameter(name + ".angle_quantization_bins", angle_quantizations);
+  if (angle_quantizations <= 0) {
+    throw std::invalid_argument("angle_quantization_bins must be positive");
+  }
   _angle_bin_size = 2.0 * M_PI / angle_quantizations;
   _angle_quantizations = static_cast<unsigned int>(angle_quantizations);
 
@@ -982,15 +1006,31 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
   if (!costmap->worldToMap(start.pose.position.x, start.pose.position.y, mx_s, my_s)) {
     throw std::runtime_error("起点位姿超出代价地图范围！");
   }
-  double orientation_bin = tf2::getYaw(start.pose.orientation) / _angle_bin_size;
-  while (orientation_bin < 0.0) {
-    orientation_bin += static_cast<float>(_angle_quantizations);
+  const unsigned int orientation_bin_id = nearestStartBin(start_pose2d.theta, _angle_quantizations);
+  const float start_x = continuousStartAxis(
+    start_pose2d.x, costmap->getOriginX(), costmap->getResolution(), mx_s);
+  const float start_y = continuousStartAxis(
+    start_pose2d.y, costmap->getOriginY(), costmap->getResolution(), my_s);
+
+  // Check the actual request -> search pose on the original map before expanding.
+  // The final check still covers any changes made by smoothing or trimming.
+  const float search_yaw = NodeHybrid::motion_table.getAngleFromBin(orientation_bin_id);
+  pose.pose = getWorldCoords(start_x, start_y, costmap);
+  pose.pose.orientation = getWorldOrientation(search_yaw);
+  const auto footprint = _costmap_ros->getRobotFootprint();
+  nav_msgs::msg::Path entry;
+  entry.header = plan.header;
+  entry.poses.push_back(pose);
+  const auto link = sweep::checkEndpoints(
+    *_costmap, footprint, _costmap_ros->getUseRadius(), start, entry, _allow_unknown, 0.0, 0.0);
+  if (!link.clear()) {
+    RCLCPP_WARN(
+      _logger, "[HybridSweep] stage=start_link part=%s yaw_rad=[%.5f,%.5f] "
+      "cost=%d cell=(%d,%d) resolution=%.6f",
+      link.part, start_pose2d.theta, search_yaw, link.cost, link.mx, link.my,
+      costmap->getResolution());
+    return plan;
   }
-  // This is needed to handle precision issues
-  if (orientation_bin >= static_cast<float>(_angle_quantizations)) {
-    orientation_bin -= static_cast<float>(_angle_quantizations);
-  }
-  unsigned int orientation_bin_id = static_cast<unsigned int>(floor(orientation_bin));
 
   unsigned int mx_g, my_g;
   if (!costmap->worldToMap(
@@ -1047,7 +1087,10 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
     }
   }
 
+  _collision_checker.beginSweep(_sweep, start.pose.position, goal.pose.position);
   _a_star->setStart(mx_s, my_s, orientation_bin_id);
+  // Keep the graph key discrete. Only the pose used for projection carries sub-cell offsets.
+  _a_star->getStart()->setPose({start_x, start_y, static_cast<float>(orientation_bin_id)});
   _a_star->setGoal(mx_g, my_g, goal_orientation_bin_id);
   _a_star->setGoalHeadingTolerance(pending_heading_tol);
   if (pending_heading_tol >= 0.0) {
@@ -1081,7 +1124,30 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
     error += e.what();
   }
 
+  const auto & stats = _collision_checker.sweepStats();
+  RCLCPP_DEBUG(
+    _logger, "[HybridSweep] iterations=%d primitives=%zu analytic=%zu samples=%zu "
+    "rejected=%zu analytic_rejected=%zu",
+    num_iterations, stats.primitives, stats.analytic, stats.samples,
+    stats.rejected, stats.analytic_rejected);
   if (!error.empty()) {
+    const auto & attempts = _collision_checker.startAttempts();
+    if (num_iterations == 1 && attempts.front().reason) {
+      constexpr const char * names[] = {
+        "forward", "left", "right", "reverse", "reverse_left", "reverse_right"};
+      std::ostringstream details;
+      for (size_t i = 0; i < attempts.size(); ++i) {
+        const auto & attempt = attempts[i];
+        if (!attempt.reason) {break;}
+        details << " " << names[i] << "=" << attempt.reason <<
+          "(center=" << attempt.center << ",footprint=" << attempt.footprint << ")";
+      }
+      RCLCPP_WARN(
+        _logger, "[HybridStart] iterations=1 model=%s resolution=%.6f cell=(%u,%u) "
+        "grid=(%.5f,%.5f) yaw_rad=[%.5f,%.5f] bin=%u%s",
+        toString(_motion_model).c_str(), costmap->getResolution(), mx_s, my_s, start_x, start_y,
+        start_pose2d.theta, search_yaw, orientation_bin_id, details.str().c_str());
+    }
     static const std::string kStartLethalMsg =
       "起点位于致命障碍物区域，无法生成可行规划。";
     if (error == ("使用无效： " + kStartLethalMsg)) {
@@ -1128,9 +1194,14 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
     " 毫秒，迭代次数为 " << num_iterations << " 次。" << std::endl;
 #endif
 
-  // Smooth plan
-  if (_smoother && num_iterations > 1) {
-    _smoother->smooth(plan, costmap, time_remaining);
+  // Retain the actual search result. The smoother can overwrite both positions
+  // and headings, including the Dubins boundary expansions.
+  nav_msgs::msg::Path raw;
+  const bool smoothing = _smoother && num_iterations > 1;
+  bool smooth_ok = true;
+  if (smoothing) {
+    raw = plan;
+    smooth_ok = _smoother->smooth(plan, costmap, time_remaining);
     logHybridPathYaw(
       _logger, "smooth", start, goal, plan, toString(_motion_model).c_str(),
       true, _tolerance, goal_orientation_bin_id, goal_bin_yaw);
@@ -1143,16 +1214,40 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
     " milliseconds to smooth path." << std::endl;
 #endif
 
-  trimPathTail(plan, costmap);
+  auto verified = [&](nav_msgs::msg::Path & candidate, const char * stage) {
+      trimPathTail(candidate, costmap);
+      const auto r = sweep::checkEndpoints(
+        *_costmap, footprint, _costmap_ros->getUseRadius(), start, candidate, _allow_unknown,
+        _sweep.start_length, _sweep.goal_length);
+      if (!r.clear()) {
+        RCLCPP_WARN(
+          _logger, "[HybridSweep] stage=%s part=%s to_index=%zu s_m=[%.3f,%.3f] "
+          "yaw_rad=[%.4f,%.4f] cost=%d cell=(%d,%d)",
+          stage, r.part, r.index, r.distance, r.end_distance, r.yaw_from, r.yaw_to,
+          r.cost, r.mx, r.my);
+      }
+      return r.clear();
+    };
+  const bool use_smooth = smoothing && smooth_ok && verified(plan, "smoothed");
+  if (!use_smooth) {
+    if (smoothing) {plan = std::move(raw);}
+    if (!verified(plan, "raw")) {
+      plan.poses.clear();
+      return plan;
+    }
+    if (smoothing) {
+      RCLCPP_INFO(_logger, "[HybridSweep] fallback=raw smoother_success=%d", smooth_ok);
+    }
+  }
   logHybridPathYaw(
     _logger, "trim", start, goal, plan, toString(_motion_model).c_str(),
-    static_cast<bool>(_smoother), _tolerance, goal_orientation_bin_id, goal_bin_yaw);
+    use_smooth, _tolerance, goal_orientation_bin_id, goal_bin_yaw);
   const double total_sec = duration_cast<duration<double>>(steady_clock::now() - a).count();
   RCLCPP_INFO_THROTTLE(
     _logger, *_clock, 2000,
     "[Hybrid] 规划完成：耗时=%.3fs 迭代=%d 路径点=%zu 模型=%s 平滑=%s 起点=(%.2f, %.2f) 目标=(%.2f, %.2f)",
     total_sec, num_iterations, plan.poses.size(), toString(_motion_model).c_str(),
-    _smoother ? "是" : "否", start_pose2d.x, start_pose2d.y, goal_pose2d.x, goal_pose2d.y);
+    use_smooth ? "是" : "否", start_pose2d.x, start_pose2d.y, goal_pose2d.x, goal_pose2d.y);
   return plan;
 }
 
@@ -1261,6 +1356,16 @@ SmacPlannerHybrid::dynamicParametersCallback(std::vector<rclcpp::Parameter> para
 {
   rcl_interfaces::msg::SetParametersResult result;
   result.successful = true;
+
+  for (const auto & p : parameters) {
+    if (p.get_name() == _name + ".angle_quantization_bins" &&
+      p.get_type() == ParameterType::PARAMETER_INTEGER && p.as_int() <= 0)
+    {
+      result.successful = false;
+      result.reason = "angle_quantization_bins must be positive";
+      return result;
+    }
+  }
 
   bool needs_locked_update = false;
   for (const auto & parameter : parameters) {

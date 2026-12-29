@@ -27,6 +27,7 @@
 #include "ompl/base/spaces/ReedsSheppStateSpace.h"
 
 #include "nav2_smac_planner/node_hybrid.hpp"
+#include "nav2_smac_planner/continuous_grid.hpp"
 
 using namespace std::chrono;  // NOLINT
 
@@ -671,11 +672,21 @@ void NodeHybrid::getNeighbors(
   NodePtr neighbor = nullptr;
   Coordinates initial_node_coords;
   const MotionPoses motion_projections = motion_table.getProjections(this);
+  auto * grid = collision_checker->getCostmap();
 
   for (unsigned int i = 0; i != motion_projections.size(); i++) {
+    auto * attempt = parent ? nullptr : &collision_checker->startAttempts().at(i);
+    unsigned int mx, my;
+    if (!gridCell(motion_projections[i]._x, motion_projections[i]._y, grid, mx, my)) {
+      if (attempt) {attempt->reason = "outside";}
+      continue;
+    }
+    if (attempt) {
+      attempt->center = grid->getCost(mx, my);
+      attempt->reason = "visited";
+    }
     index = NodeHybrid::getIndex(
-      static_cast<unsigned int>(motion_projections[i]._x),
-      static_cast<unsigned int>(motion_projections[i]._y),
+      mx, my,
       static_cast<unsigned int>(motion_projections[i]._theta),
       motion_table.size_x, motion_table.num_angle_quantization);
 
@@ -688,7 +699,36 @@ void NodeHybrid::getNeighbors(
           motion_projections[i]._x,
           motion_projections[i]._y,
           motion_projections[i]._theta));
-      if (neighbor->isNodeValid(traverse_unknown, collision_checker)) {
+      // The signed radius reverses for backward primitives. Use the actual arc,
+      // not a chord or an interpolation of the wrapped bin numbers.
+      const double delta = motion_table.projections[i]._theta * motion_table.bin_size;
+      const auto valid_motion = [&]() {
+          if (delta == 0.0) {return true;}
+          const double yaw = pose.theta * motion_table.bin_size;
+          const double radius = std::copysign(
+            motion_table.min_turning_radius, delta * motion_table.projections[i]._x);
+          return collision_checker->validTurn(
+            pose.x, pose.y, delta, std::abs(radius * delta), traverse_unknown, false,
+            [&](double t) {
+              MotionSample p;
+              p.yaw = yaw + t * delta;
+              p.x = pose.x + radius * (std::sin(p.yaw) - std::sin(yaw));
+              p.y = pose.y + radius * (std::cos(yaw) - std::cos(p.yaw));
+              return p;
+            });
+        };
+      const bool valid_pose = neighbor->isNodeValid(traverse_unknown, collision_checker);
+      const bool valid = valid_pose && valid_motion();
+      if (attempt) {
+        const int cost = attempt->center;
+        if (cost == INSCRIBED || cost == OCCUPIED || (cost == UNKNOWN && !traverse_unknown)) {
+          attempt->reason = "center";
+        } else {
+          attempt->footprint = static_cast<int>(collision_checker->getCost());
+          attempt->reason = !valid_pose ? "footprint" : (valid ? "ok" : "sweep");
+        }
+      }
+      if (valid) {
         neighbor->setMotionPrimitiveIndex(i);
         neighbors.push_back(neighbor);
       } else {

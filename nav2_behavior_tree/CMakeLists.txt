@@ -256,6 +256,20 @@ if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   ament_lint_auto_find_test_dependencies()
   find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_path_check_update test/plugins/action/test_path_check_update.cpp)
+  ament_target_dependencies(test_path_check_update ${dependencies})
+
+  ament_add_gtest_executable(test_path_check_integration
+    test/plugins/action/test_path_check_integration.cpp)
+  target_link_libraries(test_path_check_integration
+    nav2_path_check_bt_node nav2_remove_passed_goals_action_bt_node
+    nav2_insert_garbage_pose_action_bt_node)
+  ament_target_dependencies(test_path_check_integration ${dependencies})
+  set(sync_xml "${AMENT_TEST_RESULTS_DIR}/${PROJECT_NAME}/test_path_check_integration.gtest.xml")
+  ament_add_test(test_path_check_integration
+    COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/test/plugins/action/run_path_check_integration.sh"
+      "$<TARGET_FILE:test_path_check_integration>" "--gtest_output=xml:${sync_xml}"
+    RESULT_FILE "${sync_xml}" TIMEOUT 60)
   # add_subdirectory(test)
 endif()
 

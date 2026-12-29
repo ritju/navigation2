@@ -45,23 +45,17 @@
 #include "nav2_costmap_2d/footprint_collision_checker.hpp"
 #include "nav2_costmap_2d/exceptions.hpp"
 #include "nav2_planner/fast_path_planner.hpp"
+#include "nav2_planner/terminal_segment.hpp"
 #include "nav2_planner/planning_debug_viz.hpp"
 namespace nav2_planner
 {
-
-/** How getPlan produced a path (or failed before returning one). */
-enum class GetPlanKind
-{
-  Failed = 0,
-  Straight,
-  Hybrid
-};
 
 struct GetPlanMeta
 {
   GetPlanKind kind{GetPlanKind::Failed};
   /** FastPath 交给 Hybrid 的 snapped_goal yaw（未走 Hybrid 则为 0）。 */
   double snapped_yaw{0.0};
+  TerminalPose planning_goal;
   /** 近段航向裁尾失败而清空路径（丢中间 via）。 */
   bool heading_rejected{false};
 };
@@ -158,16 +152,12 @@ protected:
    */
   void waitForCostmap();
 
-  /**
-   * @brief Check if an action server has a preemption request and replaces the goal
-   * with the new preemption goal.
-   * @param action_server Action server to get updated goal if required
-   * @param goal Goal to overwrite
-   */
-  template<typename T>
-  void getPreemptedGoalIfRequested(
-    std::unique_ptr<nav2_util::SimpleActionServer<T>> & action_server,
-    typename std::shared_ptr<const typename T::Goal> goal);
+  nav_msgs::msg::Path planWithPlugin(
+    const TerminalPose & start, const TerminalPose & goal, const TerminalPose & snapped_goal,
+    const std::string & planner_id, const FastPlanOptions & options, GetPlanMeta * meta);
+  bool finalizePlan(
+    SegmentPlan & plan, size_t goals, const std::string & planner_id,
+    const std::function<bool()> & stopped);
 
   /**
    * @brief Get the starting pose from costmap or message, if valid

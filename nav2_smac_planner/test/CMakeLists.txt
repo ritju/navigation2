@@ -116,3 +116,16 @@ ament_add_gtest(test_lattice_node test_nodelattice.cpp)
 ament_target_dependencies(test_lattice_node ${dependencies})
 
 target_link_libraries(test_lattice_node ${library_name})
+
+find_package(ZLIB REQUIRED)
+ament_add_gtest(test_endpoint_sweep test_endpoint_sweep.cpp TIMEOUT 90)
+target_compile_definitions(test_endpoint_sweep PRIVATE
+  ENDPOINT_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/data/endpoint.raw.gz")
+ament_target_dependencies(test_endpoint_sweep ${dependencies})
+target_link_libraries(test_endpoint_sweep ${library_name} ZLIB::ZLIB)
+
+ament_add_gtest(test_hybrid_start test_hybrid_start.cpp TIMEOUT 90)
+target_compile_definitions(test_hybrid_start PRIVATE
+  START_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/data/hybrid_start.raw.gz")
+ament_target_dependencies(test_hybrid_start ${dependencies})
+target_link_libraries(test_hybrid_start ${library_name} ZLIB::ZLIB)

@@ -580,15 +580,6 @@ BT::NodeStatus InsertGarbagePose::tick()
       std::set<std::size_t> pending_delete;
       deferOpenRayClip(clip_tail, open_ray_clip_refs, robot_pose, &pending_delete);
       applyDeferredTailDelete(&goals_now, clip_tail, pending_delete);
-      const rclcpp::Time now_stamp = node_->now();
-      for (std::size_t i = 0; i < goals_now.size(); ++i) {
-        if (!isUnindexedSentinelPoseZ(goals_now[i])) {
-          goals_now[i].pose.position.z = static_cast<double>(i);
-        }
-        goals_now[i].header.stamp = now_stamp;
-      }
-      mission_stamp_record_ = now_stamp;
-      has_mission_stamp_ = true;
       emitOutputGoals(goals_now, "open_ray_chain");
     }
     return BT::NodeStatus::SUCCESS;
@@ -638,15 +629,6 @@ BT::NodeStatus InsertGarbagePose::tick()
         goals_before_batch, goals_now.size(),
         batch.inserted_xy.str().c_str());
     }
-    const rclcpp::Time now_stamp = node_->now();
-    for (std::size_t i = 0; i < goals_now.size(); ++i) {
-      if (!isUnindexedSentinelPoseZ(goals_now[i])) {
-        goals_now[i].pose.position.z = static_cast<double>(i);
-      }
-      goals_now[i].header.stamp = now_stamp;
-    }
-    mission_stamp_record_ = now_stamp;
-    has_mission_stamp_ = true;
     emitOutputGoals(
       goals_now, batch.inserted_count > 0 ? "batch_insert" : "open_ray_chain");
   }
@@ -5486,8 +5468,16 @@ void InsertGarbagePose::publishVisualization(const InsertInfo & info)
 }
 
 // 真正写黑板前打一条日志，便于观察 output 时机和频率
-void InsertGarbagePose::emitOutputGoals(const Goals & goals, const char * reason)
+void InsertGarbagePose::emitOutputGoals(Goals & goals, const char * reason)
 {
+  // Refresh the planning window without renumbering the navigator's original indexes.
+  // This also keeps the negative sentinel on every inserted point.
+  mission_stamp_record_ = node_->now();
+  has_mission_stamp_ = true;
+  for (auto & goal : goals) {
+    goal.header.stamp = mission_stamp_record_;
+  }
+
   RCLCPP_INFO(
     node_->get_logger(),
     "InsertGarbagePose: output_goals emit reason=%s goals=%zu",

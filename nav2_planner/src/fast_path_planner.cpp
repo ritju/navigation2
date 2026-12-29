@@ -183,6 +183,9 @@ FastPlanResult FastPathPlanner::compute(
   const geometry_msgs::msg::PoseStamped & goal,
   const FastPlanOptions & options)
 {
+  if (!validTerminalPose(start) || !validTerminalPose(goal)) {
+    throw std::invalid_argument("Invalid terminal pose");
+  }
   FastPlanResult result;
   result.snapped_goal = goal;
   result.reason = FastPlanReason::NeedAstar;
@@ -282,9 +285,40 @@ FastPlanResult FastPathPlanner::compute(
     const bool prefer_reverse = options.allow_reverse &&
       std::fabs(normalizeAngle(start_yaw - rev_yaw)) <
       std::fabs(normalizeAngle(start_yaw - line_yaw));
-    const double heading = prefer_reverse ? rev_yaw : line_yaw;
+    double heading = prefer_reverse ? rev_yaw : line_yaw;
+    if (options.strict_terminal_straight &&
+      std::hypot(original_goal.pose.position.x - start.pose.position.x,
+      original_goal.pose.position.y - start.pose.position.y) < 1e-9)
+    {
+      if (std::abs(normalizeAngle(tf2::getYaw(original_goal.pose.orientation) - start_yaw)) >
+        1e-9)
+      {
+        return;  // No direction vector: leave an orientation change to the plugin.
+      }
+      heading = start_yaw;
+    }
     result.path = buildStraightPath(start, result.snapped_goal, heading);
-    result.snapped_goal.pose.orientation = yawToQuaternion(line_yaw);
+    if (options.strict_terminal_straight) {
+      auto check = checkTerminalSegment(
+        *costmap_, costmap_ros_->getRobotFootprint(), costmap_ros_->getUseRadius(),
+        start, result.path, GetPlanKind::Straight, false, &original_goal.pose.orientation);
+      if (check.status == CheckStatus::Invalid) {
+        throw std::invalid_argument("Invalid terminal straight geometry");
+      }
+      if (!check.clear()) {
+        RCLCPP_INFO(
+          logger_, "[TerminalStraight] part=%s cost=%d cell=(%d,%d) decision=plugin",
+          check.part, check.cost, check.mx, check.my);
+        if (debug_viz_) {
+          debug_viz_->publishTerminal(
+            options.via_index, start, result.path, check, "straight_rejected");
+        }
+        result.path.poses.clear();
+        return;  // Keep NeedAstar and the original snapped goal including its yaw.
+      }
+    } else {
+      result.snapped_goal.pose.orientation = yawToQuaternion(heading);
+    }
     result.reason = FastPlanReason::StraightOk;
     RCLCPP_DEBUG(
       logger_,
@@ -298,6 +332,15 @@ FastPlanResult FastPathPlanner::compute(
       }
     }
   };
+
+  if (options.strict_terminal_straight) {
+    unsigned int mx, my;
+    if (!costmap_->worldToMap(start.pose.position.x, start.pose.position.y, mx, my)) {
+      return result;
+    }
+    finish_straight("terminal");
+    return result;
+  }
 
   const bool use_fp = options.strict_goal_footprint;
   const bool allow_exempt = options.allow_intrusion_exempt;
@@ -429,6 +472,7 @@ bool FastPathPlanner::isPointInNarrowPassage(const double x, const double y) con
 bool FastPathPlanner::isFootprintFullyOutsideNarrowPassages(
   const geometry_msgs::msg::PoseStamped & pose) const
 {
+  std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> map_lock(*costmap_->getMutex());
   std::lock_guard<std::mutex> lock(narrow_polygons_mutex_);
   if (!narrow_polygons_received_ || narrow_polygons_.empty()) {
     return true;

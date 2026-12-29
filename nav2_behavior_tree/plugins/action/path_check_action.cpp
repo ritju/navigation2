@@ -14,32 +14,15 @@
 
 #include <string>
 #include <memory>
+#include <utility>
 
 #include "nav2_behavior_tree/plugins/action/path_check_action.hpp"
+#include "nav2_behavior_tree/path_check_update.hpp"
 
 namespace nav2_behavior_tree
 {
 
-namespace
-{
-
-std::uint64_t fingerprintMissionQueueTailGoalStampOnly(
-  const std::vector<geometry_msgs::msg::PoseStamped> & mission_goal_queue)
-{
-  if (mission_goal_queue.empty()) {
-    return 0;
-  }
-  std::uint64_t fingerprint_mix = 0;
-  const auto & stamp_terminal_goal_only = mission_goal_queue.back().header.stamp;
-  fingerprint_mix ^= static_cast<std::uint64_t>(static_cast<std::uint32_t>(stamp_terminal_goal_only.sec)) *
-    0x9e3779b97f4a7c15ULL;
-  fingerprint_mix ^= static_cast<std::uint64_t>(stamp_terminal_goal_only.nanosec);
-  return fingerprint_mix;
-}
-
-}  // namespace
-
-  PathCheckAction::PathCheckAction(
+PathCheckAction::PathCheckAction(
   const std::string & xml_tag_name,
   const std::string & action_name,
   const BT::NodeConfiguration & conf)
@@ -52,34 +35,41 @@ std::uint64_t fingerprintMissionQueueTailGoalStampOnly(
 void PathCheckAction::on_tick()
 {
   getInput("check_distance", check_distance_);
-  getInput("input_goals", input_goals_);
-  input_goals_mission_fingerprint_ = fingerprintMissionQueueTailGoalStampOnly(input_goals_);
+  goal_.input_goals.clear();
+  getInput("input_goals", goal_.input_goals);
+  request_mission_id_ = path_check::missionId(config().blackboard);
   goal_.distance = check_distance_;
-  goal_.input_goals = input_goals_;
 }
 
 BT::NodeStatus PathCheckAction::on_success()
 {
-  if (result_.result->output_goals.empty()) {
-    RCLCPP_WARN(node_->get_logger(), "PathCheckAction: output_goals is empty! Do not update output_goals!");
+  const auto & request = goal_.input_goals;
+  const auto & result = result_.result->output_goals;
+  const auto & board = config().blackboard;
+  Goals live;
+  if (request.empty() || !getInput("input_goals", live) || live.empty() ||
+    path_check::missionId(board) != request_mission_id_ ||
+    request.back().header.stamp != live.back().header.stamp)
+  {
+    RCLCPP_WARN(node_->get_logger(), "PathCheckAction: stale mission or garbage insertion, ignored");
     return BT::NodeStatus::SUCCESS;
   }
 
-  Goals current_input_goals;
-  getInput("input_goals", current_input_goals);
-  const std::uint64_t current_mission_fingerprint =
-    fingerprintMissionQueueTailGoalStampOnly(current_input_goals);
-  if (current_mission_fingerprint != input_goals_mission_fingerprint_) {
-    RCLCPP_WARN(
-      node_->get_logger(),
-      "PathCheckAction: goals mission changed since action start (fp %lx -> %lx), "
-      "skip output_goals writeback to avoid preempt overwrite",
-      static_cast<unsigned long>(input_goals_mission_fingerprint_),
-      static_cast<unsigned long>(current_mission_fingerprint));
+  path_check::Batch removed;
+  if (!path_check::diff(request, result, live, goal_.distance, removed)) {
+    RCLCPP_WARN(node_->get_logger(), "PathCheckAction: incompatible queue or result, ignored");
     return BT::NodeStatus::SUCCESS;
   }
-
-  setOutput("output_goals", result_.result->output_goals);
+  if (!removed.empty()) {
+    path_check::Update pending;
+    if (!board->get(path_check::kUpdateKey, pending) || !pending.matches(request_mission_id_, live)) {
+      pending = {request_mission_id_, live.back().header.stamp, {}};
+    }
+    path_check::applyRemovals(live, removed);
+    pending.batches.push_back(std::move(removed));
+    board->set(path_check::kUpdateKey, pending);
+  }
+  setOutput("output_goals", live);
   return BT::NodeStatus::SUCCESS;
 }
 

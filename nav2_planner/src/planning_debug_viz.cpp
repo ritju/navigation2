@@ -342,8 +342,12 @@ visualization_msgs::msg::Marker PlanningDebugViz::footprintStrip(
   const double yaw = tf2::getYaw(pose.pose.orientation);
   const double c = std::cos(yaw);
   const double s = std::sin(yaw);
-  const std::vector<geometry_msgs::msg::Point> fp = costmap_ros_ ?
-    costmap_ros_->getRobotFootprint() : std::vector<geometry_msgs::msg::Point>{};
+  std::vector<geometry_msgs::msg::Point> fp;
+  if (costmap_ros_) {
+    std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(
+      *costmap_ros_->getCostmap()->getMutex());
+    fp = costmap_ros_->getRobotFootprint();
+  }
   for (const auto & pt : fp) {
     geometry_msgs::msg::Point p;
     p.x = pose.pose.position.x + pt.x * c - pt.y * s;
@@ -839,6 +843,45 @@ void PlanningDebugViz::publishIntersections(
     arr.markers.push_back(poseText(
         "intersect", markerId(100, static_cast<int>(i)), ps, "X", rgba(1.0f, 0.4f, 1.0f)));
   }
+  publishMarkers(arr);
+}
+
+void PlanningDebugViz::publishTerminal(
+  size_t index, const TerminalPose & start, const nav_msgs::msg::Path & path,
+  const TerminalCheck & check, const std::string & phase)
+{
+  if (!canPublish() || path.poses.empty()) {return;}
+  MarkerArray arr;
+  const auto & end = path.poses.back();
+  const int id = static_cast<int>(index);
+  const std::string ns = "terminal/" + phase;
+  const auto color = check.clear() ?
+    (phase == "repair" ? rgba(0.0, 0.85, 1.0) : rgba(0.1, 1.0, 0.35)) :
+    (check.cost == 253 ? rgba(1.0, 0.55, 0.05) : rgba(1.0, 0.1, 0.2));
+  auto strip = pathStrip(ns + "/path", id, path, color);
+  auto origin = start.pose.position;
+  origin.z = kZ;
+  strip.points.insert(strip.points.begin(), origin);
+  strip.scale.x = check.clear() ? 0.085 : 0.04;
+  arr.markers.push_back(std::move(strip));
+  arr.markers.push_back(footprintStrip(ns + "/end", id, end, color));
+  auto label = end;
+  std::ostringstream text;
+  text << "#" << index << " " << phase;
+  if (check.clear()) {
+    text << " OK";
+    arr.markers.push_back(poseArrow(ns + "/heading", id, end, color));
+  } else if (check.status == CheckStatus::Invalid) {
+    text << " INVALID";
+  } else {
+    label.pose.position = check.hit;
+    text << " " << check.part << " ";
+    if (check.cost < 0) {text << "OUT";} else {text << check.cost;}
+    auto cell = poseSphere(ns + "/hit", id, check.hit, color, 0.12);
+    cell.type = Marker::CUBE;
+    arr.markers.push_back(cell);
+  }
+  arr.markers.push_back(poseText(ns + "/label", id, label, text.str(), color));
   publishMarkers(arr);
 }
 
