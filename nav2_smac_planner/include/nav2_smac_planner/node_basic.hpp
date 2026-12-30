@@ -74,6 +74,7 @@ public:
   NodeT * graph_node_ptr;
   MotionPrimitive * prim_ptr;  // Used by NodeLattice
   unsigned int index, motion_index;
+  float queued_g{0.0f};
   bool backward;
 };
 

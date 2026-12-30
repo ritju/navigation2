@@ -436,7 +436,7 @@ public:
    * @param path Reference to a vector of indicies of generated path
    * @return whether the path was able to be backtraced
    */
-  bool backtracePath(CoordinateVector & path);
+  bool backtracePath(CoordinateVector & path, AdaptiveStats * stats = nullptr);
 
   NodeHybrid * parent;
   Coordinates pose;
@@ -455,6 +455,7 @@ public:
   static float size_lookup;
 
 private:
+  float traversalCost(float cost, unsigned int id);
   float _cell_cost;
   float _accumulated_cost;
   unsigned int _index;

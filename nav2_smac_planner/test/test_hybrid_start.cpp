@@ -5,6 +5,7 @@
 
 #include <cmath>
 #include <cstdio>
+#include <filesystem>
 #include <limits>
 #include <map>
 #include <memory>
@@ -108,6 +109,9 @@ TEST(HybridStart, PrimitiveAndAnalyticUseTheSameCellAsThePose)
 // The snapshot was taken at sim time 6588 s, after the request at 6521 s.
 TEST(HybridStart, RecordedFirstExpansion)
 {
+  if (!std::filesystem::exists(START_FIXTURE)) {
+    GTEST_SKIP() << "Local replay snapshot missing: " << START_FIXTURE;
+  }
   unsigned int w = 1245, h = 757, bins = 72;
   Grid grid(w, h, 0.05000000074505806, -13.8, -24.6, 0);
   auto file = gzopen(START_FIXTURE, "rb");
@@ -213,6 +217,9 @@ TEST(HybridStart, PluginRetainsXYAndChecksEntryOnOriginalMap)
 
 TEST(HybridStart, RecordedPluginRequest)
 {
+  if (!std::filesystem::exists(START_FIXTURE)) {
+    GTEST_SKIP() << "Local replay snapshot missing: " << START_FIXTURE;
+  }
   rclcpp::init(0, nullptr);
   struct Shutdown {~Shutdown() {rclcpp::shutdown();}} shutdown;
   auto map = std::make_shared<nav2_costmap_2d::Costmap2DROS>("global_costmap");

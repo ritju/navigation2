@@ -4,6 +4,7 @@
 #include <zlib.h>
 
 #include <cmath>
+#include <filesystem>
 #include <map>
 #include <memory>
 #include <string>
@@ -179,6 +180,9 @@ TEST(Endpoint, ReversingAcrossBinZero)
 // Reproduce the recorded 5 cm simulation grid, without ROS topics or sensor updates.
 TEST(Endpoint, PluginFallsBackToVerifiedRawPath)
 {
+  if (!std::filesystem::exists(ENDPOINT_FIXTURE)) {
+    GTEST_SKIP() << "Local replay snapshot missing: " << ENDPOINT_FIXTURE;
+  }
   rclcpp::init(0, nullptr);
   struct Shutdown {~Shutdown() {rclcpp::shutdown();}} shutdown;
   auto map = std::make_shared<nav2_costmap_2d::Costmap2DROS>("global_costmap");

@@ -129,3 +129,13 @@ target_compile_definitions(test_hybrid_start PRIVATE
   START_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/data/hybrid_start.raw.gz")
 ament_target_dependencies(test_hybrid_start ${dependencies})
 target_link_libraries(test_hybrid_start ${library_name} ZLIB::ZLIB)
+
+ament_add_gtest(test_adaptive_replay test_adaptive_replay.cpp TIMEOUT 120)
+target_compile_definitions(test_adaptive_replay PRIVATE
+  ADAPTIVE_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/data/waypoints_24_25.raw.gz")
+ament_target_dependencies(test_adaptive_replay ${dependencies})
+target_link_libraries(test_adaptive_replay ${library_name} ZLIB::ZLIB)
+
+ament_add_gtest(test_adaptive_primitives test_adaptive_primitives.cpp)
+ament_target_dependencies(test_adaptive_primitives ${dependencies})
+target_link_libraries(test_adaptive_primitives ${library_name})

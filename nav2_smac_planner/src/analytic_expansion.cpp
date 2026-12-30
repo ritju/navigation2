@@ -248,11 +248,17 @@ typename AnalyticExpansion<NodeT>::NodePtr AnalyticExpansion<NodeT>::setAnalytic
   NodePtr prev = node;
   for (const auto & node_pose : expanded_nodes) {
     auto n = node_pose.node;
-    cleanNode(n);
+    if constexpr (!std::is_same_v<NodeT, NodeHybrid>) {
+      cleanNode(n);
+    }
     if (n->getIndex() != goal_node->getIndex()) {
       if (n->wasVisited()) {
         _detached_nodes.push_back(std::make_unique<NodeT>(-1));
         n = _detached_nodes.back().get();
+      }
+      // A detached copy must not clear the incoming edge of the search prefix.
+      if constexpr (std::is_same_v<NodeT, NodeHybrid>) {
+        n->setMotionPrimitiveIndex(HybridAction::none);
       }
       n->parent = prev;
       n->pose = node_pose.proposed_coords;
@@ -263,6 +269,9 @@ typename AnalyticExpansion<NodeT>::NodePtr AnalyticExpansion<NodeT>::setAnalytic
   if (goal_node != prev) {
     goal_node->parent = prev;
     cleanNode(goal_node);
+    if constexpr (std::is_same_v<NodeT, NodeHybrid>) {
+      goal_node->setMotionPrimitiveIndex(HybridAction::none);
+    }
     goal_node->visited();
   }
   return goal_node;

@@ -63,6 +63,10 @@ void GridCollisionChecker::setFootprint(
     return;
   }
 
+  body_radius_ = 0;
+  for (const auto & p : footprint) {
+    body_radius_ = std::max(body_radius_, std::hypot(p.x, p.y));
+  }
   oriented_footprints_.clear();
   oriented_footprints_.reserve(angles_.size());
   double sin_th, cos_th;
@@ -94,13 +98,20 @@ bool GridCollisionChecker::inCollision(
   const float & angle_bin,
   const bool & traverse_unknown)
 {
+  return checkPose(x, y, angle_bin, traverse_unknown) != PrimitiveStatus::Valid;
+}
+
+PrimitiveStatus GridCollisionChecker::checkPose(
+  float x, float y, float angle_bin, bool traverse_unknown, bool require_inside)
+{
+  using S = PrimitiveStatus;
   // Use exactly the same sub-cell position as the emitted path. Costmap2D::mapToWorld
   // accepts integer indices and would silently truncate the fractional components.
   unsigned int mx, my;
   if (!gridCell(x, y, costmap_, mx, my) ||
     (!footprint_is_radius_ && !(angle_bin >= 0 && angle_bin < oriented_footprints_.size())))
   {
-    return true;
+    return S::Outside;
   }
   const auto pos = getWorldCoords(x, y, costmap_).position;
   footprint_cost_ = costmap_->getCost(mx, my);
@@ -117,11 +128,11 @@ bool GridCollisionChecker::inCollision(
     }
 
     if (footprint_cost_ == UNKNOWN && !traverse_unknown) {
-      return true;
+      return S::Unknown;
     }
 
     if (footprint_cost_ == INSCRIBED || footprint_cost_ == OCCUPIED) {
-      return true;
+      return S::Center;
     }
 
     // Always check the oriented footprint, even when the center cell cost is low.
@@ -134,27 +145,16 @@ bool GridCollisionChecker::inCollision(
     for (unsigned int i = 0; i < oriented_footprint.size(); ++i) {
       new_pt.x = pos.x + oriented_footprint[i].x;
       new_pt.y = pos.y + oriented_footprint[i].y;
+      if (require_inside && !worldToMap(new_pt.x, new_pt.y, mx, my)) {return S::Outside;}
       current_footprint.push_back(new_pt);
     }
 
-    footprint_cost_ = footprintCost(current_footprint);
-
-    if (footprint_cost_ == UNKNOWN && traverse_unknown) {
-      return false;
-    }
-
-    // if occupied or unknown and not to traverse unknown space
-    return footprint_cost_ >= OCCUPIED;
-  } else {
-    // if radius, then we can check the center of the cost assuming inflation is used
-
-    if (footprint_cost_ == UNKNOWN && traverse_unknown) {
-      return false;
-    }
-
-    // if occupied or unknown and not to traverse unknown space
-    return static_cast<double>(footprint_cost_) >= INSCRIBED;
+    footprint_cost_ = footprintCost(std::move(current_footprint));
+    if (footprint_cost_ == UNKNOWN) {return traverse_unknown ? S::Valid : S::Unknown;}
+    return footprint_cost_ >= OCCUPIED ? S::Footprint : S::Valid;
   }
+  if (footprint_cost_ == UNKNOWN) {return traverse_unknown ? S::Valid : S::Unknown;}
+  return footprint_cost_ >= INSCRIBED ? S::Center : S::Valid;
 }
 
 bool GridCollisionChecker::inCollision(
@@ -188,17 +188,52 @@ void GridCollisionChecker::beginSweep(
   goal_ = to_grid(goal);
 }
 
-bool GridCollisionChecker::sampleBlocked(double x, double y, double yaw, bool unknown)
+PrimitiveStatus GridCollisionChecker::sampleStatus(
+  double x, double y, double yaw, bool unknown, bool extra)
 {
-  const auto p = getWorldCoords(x, y, costmap_).position;
+  using S = PrimitiveStatus;
   unsigned int mx, my;
-  if (!gridCell(x, y, costmap_, mx, my)) {return true;}
+  if (!gridCell(x, y, costmap_, mx, my)) {return S::Outside;}
   const auto cost = costmap_->getCost(mx, my);
-  if (cost == UNKNOWN ? !unknown : cost >= INSCRIBED) {return true;}
-  if (footprint_is_radius_) {return false;}
-  // Do not overwrite the child node's traversal cost or round yaw to a search bin.
+  if (cost == UNKNOWN && !unknown) {return S::Unknown;}
+  if (cost == INSCRIBED || cost == OCCUPIED) {return S::Sweep;}
+  if (footprint_is_radius_) {return S::Valid;}
+  const auto p = getWorldCoords(x, y, costmap_).position;
+  // No allocations in the extra arc's inner loop. Check edges at continuous yaw
+  // without modifying the endpoint cost or treating map boundaries as obstacles.
+  if (extra) {
+    const double c = std::cos(yaw), s = std::sin(yaw);
+    if (unoriented_footprint_.size() < 3) {return S::Invalid;}
+    unsigned int px = 0, py = 0, first_x = 0, first_y = 0;
+    for (size_t i = 0; i <= unoriented_footprint_.size(); ++i) {
+      if (i == unoriented_footprint_.size()) {
+        // Match FootprintCollisionChecker's rasterization order, including
+        // its closing edge from first to last and its (x0, x1, y0, y1) API.
+        const auto edge = lineCost(first_x, px, first_y, py);
+        if (edge == UNKNOWN && !unknown) {return S::Unknown;}
+        if (edge == OCCUPIED) {return S::Sweep;}
+        break;
+      }
+      const auto & v = unoriented_footprint_[i];
+      if (!worldToMap(p.x + c * v.x - s * v.y, p.y + s * v.x + c * v.y, mx, my)) {
+        return S::Outside;
+      }
+      if (!i) {
+        first_x = mx;
+        first_y = my;
+      } else {
+        const auto edge = lineCost(px, mx, py, my);
+        if (edge == UNKNOWN && !unknown) {return S::Unknown;}
+        if (edge == OCCUPIED) {return S::Sweep;}
+      }
+      px = mx;
+      py = my;
+    }
+    return S::Valid;
+  }
   const auto body = footprintCostAtPose(p.x, p.y, yaw, unoriented_footprint_);
-  return body == UNKNOWN ? !unknown : body >= OCCUPIED;
+  if (body == UNKNOWN) {return unknown ? S::Valid : S::Unknown;}
+  return body >= OCCUPIED ? S::Sweep : S::Valid;
 }
 
 float GridCollisionChecker::getCost()

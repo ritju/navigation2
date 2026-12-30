@@ -294,9 +294,17 @@ bool AStarAlgorithm<NodeT>::createPath(
     return false;
   }
 
+  auto finish = [&](NodePtr node) {
+      if constexpr (std::is_same_v<NodeT, NodeHybrid>) {
+        return node->backtracePath(path, &_collision_checker->adaptive.stats);
+      } else {
+        return node->backtracePath(path);
+      }
+    };
+
   // 0) Add starting point to the open set
-  addNode(0.0, getStart());
   getStart()->setAccumulatedCost(0.0);
+  addNode(0.0, getStart());
 
   // Optimization: preallocate all variables
   NodePtr current_node = nullptr;
@@ -337,7 +345,7 @@ bool AStarAlgorithm<NodeT>::createPath(
 
     // We allow for nodes to be queued multiple times in case
     // shorter paths result in it, but we can visit only once
-    if (current_node->wasVisited()) {
+    if (!current_node || current_node->wasVisited()) {
       continue;
     }
 
@@ -356,19 +364,19 @@ bool AStarAlgorithm<NodeT>::createPath(
 
     // 3) Check if we're at the goal, backtrace if required
     if (isGoal(current_node)) {
-      return current_node->backtracePath(path);
+      return finish(current_node);
     } else if (_goal_heading_tolerance >= 0.0) {
       if (_best_heading_ok_node.first < getToleranceHeuristic()) {
         approach_iterations++;
         if (approach_iterations >= getOnApproachMaxIterations()) {
-          return _graph.at(_best_heading_ok_node.second).backtracePath(path);
+          return finish(&_graph.at(_best_heading_ok_node.second));
         }
       }
     } else if (_best_heuristic_node.first < getToleranceHeuristic()) {
       // Optimization: Let us find when in tolerance and refine within reason
       approach_iterations++;
       if (approach_iterations >= getOnApproachMaxIterations()) {
-        return _graph.at(_best_heuristic_node.second).backtracePath(path);
+        return finish(&_graph.at(_best_heuristic_node.second));
       }
     }
 
@@ -386,6 +394,11 @@ bool AStarAlgorithm<NodeT>::createPath(
 
       // 4.2) If this is a lower cost than prior, we set this as the new cost and new approach
       if (g_cost < neighbor->getAccumulatedCost()) {
+        if constexpr (std::is_same_v<NodeT, NodeHybrid>) {
+          if (HybridAction::extra(neighbor->getMotionPrimitiveIndex())) {
+            ++_collision_checker->adaptive.stats.improved;
+          }
+        }
         neighbor->setAccumulatedCost(g_cost);
         neighbor->parent = current_node;
 
@@ -397,14 +410,14 @@ bool AStarAlgorithm<NodeT>::createPath(
 
   if (_goal_heading_tolerance >= 0.0) {
     if (_best_heading_ok_node.first < getToleranceHeuristic()) {
-      return _graph.at(_best_heading_ok_node.second).backtracePath(path);
+      return finish(&_graph.at(_best_heading_ok_node.second));
     }
     return false;
   }
 
   if (_best_heuristic_node.first < getToleranceHeuristic()) {
     // If we run out of serach options, return the path that is closest, if within tolerance.
-    return _graph.at(_best_heuristic_node.second).backtracePath(path);
+    return finish(&_graph.at(_best_heuristic_node.second));
   }
 
   return false;
@@ -433,6 +446,13 @@ typename AStarAlgorithm<NodeT>::NodePtr AStarAlgorithm<NodeT>::getNextNode()
 {
   NodeBasic<NodeT> node = _queue.top().second;
   _queue.pop();
+  if constexpr (std::is_same_v<NodeT, NodeHybrid>) {
+    if (_collision_checker->adaptive.levels &&
+      node.queued_g > node.graph_node_ptr->getAccumulatedCost())
+    {
+      return nullptr;
+    }
+  }
   node.processSearchNode();
   return node.graph_node_ptr;
 }

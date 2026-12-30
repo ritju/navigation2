@@ -230,7 +230,8 @@ private:
 inline Result checkEndpoints(
   const nav2_costmap_2d::Costmap2D & grid, const nav2_costmap_2d::Footprint & footprint,
   bool use_radius, const geometry_msgs::msg::PoseStamped & start,
-  const nav_msgs::msg::Path & path, bool allow_unknown, double start_length, double goal_length)
+  const nav_msgs::msg::Path & path, bool allow_unknown, double start_length, double goal_length,
+  bool whole_path = false)
 {
   Sweep sweep(grid, false, allow_unknown);
   if (path.poses.empty() || (!start.header.frame_id.empty() &&
@@ -257,7 +258,7 @@ inline Result checkEndpoints(
     prev = point;
   }
   for (size_t i = 0; i < path.poses.size(); ++i) {
-    if (distances[i] > start_length && distances.back() - distances[i + 1] > goal_length) {
+    if (!whole_path && distances[i] > start_length && distances.back() - distances[i + 1] > goal_length) {
       continue;
     }
     const State a = state(i ? path.poses[i - 1] : start);

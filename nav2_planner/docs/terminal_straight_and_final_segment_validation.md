@@ -4,7 +4,7 @@
 
 [测试报告与用例表](test_reports/20261229_terminal/report.md) · [数据动画](test_reports/20261229_terminal/terminal.gif) · [RViz 配置](../rviz/terminal_validation.rviz)
 
-**Hybrid 更新**　[起终点车身检查与平滑回退](../../nav2_smac_planner/docs/hybrid_endpoint_sweep.md)及[回放报告](../../nav2_smac_planner/docs/test_reports/20261229_endpoint/report.md)。SmacPlannerHybrid 每次规划只对起步 1.0 m 和驶入 1.5 m 窗口增加连续车身复查，服务端在实际末段裁剪后按同一窗口重验。严格直线仍查全段。Hybrid 失败不回退直线。
+**Hybrid 更新**　[起终点车身检查与平滑回退](../../nav2_smac_planner/docs/hybrid_endpoint_sweep.md)及[回放报告](../../nav2_smac_planner/docs/test_reports/20261229_endpoint/report.md)。SmacPlannerHybrid 对起步 1.0 m 和驶入 1.5 m 窗口增加连续车身复查。2026-12-30 起，若搜索结果采用了[自适应运动基元](../../nav2_smac_planner/docs/hybrid_adaptive_motion_primitives.md)，插件额外复查整段。服务端在实际末段裁剪后仍按起终点窗口重验。严格直线仍查全段。Hybrid 失败不回退直线。
 
 ## 1. 目标与决策
 

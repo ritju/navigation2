@@ -304,7 +304,12 @@ bool NodeHybrid::isNodeValid(
 
 float NodeHybrid::getTraversalCost(const NodePtr & child)
 {
-  const float normalized_cost = child->getCost() / 252.0;
+  return traversalCost(child->getCost(), child->getMotionPrimitiveIndex());
+}
+
+float NodeHybrid::traversalCost(float cost, unsigned int id)
+{
+  const float normalized_cost = cost / 252.0;
   if (std::isnan(normalized_cost)) {
     throw std::runtime_error(
             "节点尝试获取通行 "
@@ -321,11 +326,11 @@ float NodeHybrid::getTraversalCost(const NodePtr & child)
     NodeHybrid::travel_distance_cost *
     (motion_table.travel_distance_reward + motion_table.cost_penalty * normalized_cost);
 
-  if (child->getMotionPrimitiveIndex() == 0 || child->getMotionPrimitiveIndex() == 3) {
+  if (HybridAction::straight(id)) {
     // New motion is a straight motion, no additional costs to be applied
     travel_cost = travel_cost_raw;
   } else {
-    if (getMotionPrimitiveIndex() == child->getMotionPrimitiveIndex()) {
+    if (HybridAction::base(getMotionPrimitiveIndex()) == HybridAction::base(id)) {
       // Turning motion but keeps in same direction: encourages to commit to turning if starting it
       travel_cost = travel_cost_raw * motion_table.non_straight_penalty;
     } else {
@@ -335,7 +340,7 @@ float NodeHybrid::getTraversalCost(const NodePtr & child)
     }
   }
 
-  if (child->getMotionPrimitiveIndex() > 2) {
+  if (HybridAction::reverse(id)) {
     // reverse direction
     travel_cost *= motion_table.reverse_penalty;
   }
@@ -668,77 +673,127 @@ void NodeHybrid::getNeighbors(
   const bool & traverse_unknown,
   NodeVector & neighbors)
 {
-  unsigned int index = 0;
-  NodePtr neighbor = nullptr;
-  Coordinates initial_node_coords;
-  const MotionPoses motion_projections = motion_table.getProjections(this);
+  using S = PrimitiveStatus;
+  auto & adaptive = collision_checker->adaptive;
+  auto * trace = adaptive.record(pose.x, pose.y, pose.theta);
+  const auto & table = motion_table;
   auto * grid = collision_checker->getCostmap();
+  const unsigned int heading = pose.theta;
+  const int bins = table.num_angle_quantization;
+  std::array<S, 6> base{};
 
-  for (unsigned int i = 0; i != motion_projections.size(); i++) {
-    auto * attempt = parent ? nullptr : &collision_checker->startAttempts().at(i);
-    unsigned int mx, my;
-    if (!gridCell(motion_projections[i]._x, motion_projections[i]._y, grid, mx, my)) {
-      if (attempt) {attempt->reason = "outside";}
-      continue;
-    }
-    if (attempt) {
-      attempt->center = grid->getCost(mx, my);
-      attempt->reason = "visited";
-    }
-    index = NodeHybrid::getIndex(
-      mx, my,
-      static_cast<unsigned int>(motion_projections[i]._theta),
-      motion_table.size_x, motion_table.num_angle_quantization);
-
-    if (NeighborGetter(index, neighbor) && !neighbor->wasVisited()) {
-      // Cache the initial pose in case it was visited but valid
-      // don't want to disrupt continuous coordinate expansion
-      initial_node_coords = neighbor->pose;
-      neighbor->setPose(
-        Coordinates(
-          motion_projections[i]._x,
-          motion_projections[i]._y,
-          motion_projections[i]._theta));
-      // The signed radius reverses for backward primitives. Use the actual arc,
-      // not a chord or an interpolation of the wrapped bin numbers.
-      const double delta = motion_table.projections[i]._theta * motion_table.bin_size;
-      const auto valid_motion = [&]() {
-          if (delta == 0.0) {return true;}
-          const double yaw = pose.theta * motion_table.bin_size;
-          const double radius = std::copysign(
-            motion_table.min_turning_radius, delta * motion_table.projections[i]._x);
-          return collision_checker->validTurn(
-            pose.x, pose.y, delta, std::abs(radius * delta), traverse_unknown, false,
-            [&](double t) {
-              MotionSample p;
-              p.yaw = yaw + t * delta;
-              p.x = pose.x + radius * (std::sin(p.yaw) - std::sin(yaw));
-              p.y = pose.y + radius * (std::cos(yaw) - std::cos(p.yaw));
-              return p;
-            });
-        };
-      const bool valid_pose = neighbor->isNodeValid(traverse_unknown, collision_checker);
-      const bool valid = valid_pose && valid_motion();
+  // The same evaluation order applies to both ordinary and additional actions.
+  // Do not write a rejected candidate's pose, cost or action into a shared graph node.
+  auto evaluate = [&](unsigned int id, double dx, double dy, int increment, double radius) {
+      const bool extra = HybridAction::extra(id);
+      auto * attempt = parent || extra ? nullptr : &collision_checker->startAttempts()[id];
+      int angle = static_cast<int>(heading) + increment;
+      if (angle < 0) {angle += bins;}
+      if (angle >= bins) {angle -= bins;}
+      const Coordinates next(pose.x + dx, pose.y + dy, angle);
+      unsigned int mx, my;
+      if (!gridCell(next.x, next.y, grid, mx, my)) {
+        if (attempt) {attempt->reason = "outside";}
+        return S::Outside;
+      }
       if (attempt) {
-        const int cost = attempt->center;
-        if (cost == INSCRIBED || cost == OCCUPIED || (cost == UNKNOWN && !traverse_unknown)) {
+        attempt->center = grid->getCost(mx, my);
+        attempt->reason = "visited";
+      }
+      NodePtr node = nullptr;
+      const auto index = getIndex(mx, my, angle, table.size_x, table.num_angle_quantization);
+      if (!NeighborGetter(index, node) || !node) {
+        if (attempt) {attempt->reason = "unavailable";}
+        return S::Unavailable;
+      }
+      if (node->wasVisited()) {return S::Visited;}
+      auto status = collision_checker->checkPose(
+        next.x, next.y, next.theta, traverse_unknown, extra);
+      const float cell_cost = collision_checker->getCost();
+      if (attempt) {
+        const auto c = attempt->center;
+        if (c == INSCRIBED || c == OCCUPIED || (c == UNKNOWN && !traverse_unknown)) {
           attempt->reason = "center";
         } else {
-          attempt->footprint = static_cast<int>(collision_checker->getCost());
-          attempt->reason = !valid_pose ? "footprint" : (valid ? "ok" : "sweep");
+          attempt->footprint = static_cast<int>(cell_cost);
+          attempt->reason = status == S::Valid ? "ok" : "footprint";
         }
       }
-      if (valid) {
-        neighbor->setMotionPrimitiveIndex(i);
-        neighbors.push_back(neighbor);
-      } else {
-        neighbor->setPose(initial_node_coords);
+      if (status != S::Valid) {return status;}
+      if (increment) {
+        const double delta = increment * table.bin_size;
+        const double yaw = pose.theta * table.bin_size;
+        status = collision_checker->checkTurn(
+          pose.x, pose.y, delta, std::abs(radius * delta), traverse_unknown, false, extra,
+          [&](double t) {
+            const double a = yaw + t * delta;
+            return MotionSample{
+              pose.x + radius * (std::sin(a) - std::sin(yaw)),
+              pose.y + radius * (std::cos(yaw) - std::cos(a)), a};
+          });
+        if (status != S::Valid) {
+          if (attempt) {attempt->reason = "sweep";}
+          return status;
+        }
+      }
+
+      bool duplicate = false;
+      if (adaptive.levels) {
+        // Keep g and parent updates in A*. An already discovered node is only
+        // touched if this candidate will improve its g. Stable ties favor base actions.
+        duplicate = std::find(neighbors.begin(), neighbors.end(), node) != neighbors.end();
+        if (duplicate || node->_accumulated_cost < std::numeric_limits<float>::max()) {
+          const auto cost = traversalCost(cell_cost, id);
+          if ((duplicate && cost >= getTraversalCost(node)) ||
+            _accumulated_cost + cost >= node->_accumulated_cost)
+          {
+            return S::Valid;
+          }
+        }
+      }
+      node->setPose(next);
+      node->_cell_cost = cell_cost;
+      node->setMotionPrimitiveIndex(id);
+      if (!duplicate) {neighbors.push_back(node);}
+      return S::Valid;
+    };
+
+  for (size_t i = 0; i < table.projections.size(); ++i) {
+    const auto & action = table.projections[i];
+    const double radius = std::copysign(table.min_turning_radius, action._theta * action._x);
+    base[i] = evaluate(
+      i, table.delta_xs[i][heading], table.delta_ys[i][heading], action._theta, radius);
+    if (adaptive.levels) {++adaptive.stats.outcomes[static_cast<size_t>(base[i])];}
+  }
+  if (!adaptive.levels) {return;}
+
+  for (size_t gear = 0; gear < table.projections.size() / 3; ++gear) {
+    if (!shouldSupplement(&base[gear * 3])) {continue;}
+    ++adaptive.stats.triggered;
+    const auto & trig = table.trig_values[heading];
+    unsigned int pending = 3;
+    for (unsigned int level = 0; pending && level < adaptive.levels; ++level) {
+      for (unsigned int side = 0; side < 2; ++side) {
+        if (!(pending & (1u << side))) {continue;}
+        const auto slot = level * 4 + gear * 2 + side;
+        const auto & arc = adaptive.arcs[slot];
+        const auto result = evaluate(
+          HybridAction::first_extra + slot,
+          arc.dx * trig.first - arc.dy * trig.second,
+          arc.dx * trig.second + arc.dy * trig.first, arc.bins, arc.radius);
+        ++adaptive.stats.attempts[level];
+        if (trace) {trace->attempts |= 1u << slot;}
+        if (result == S::Valid) {
+          ++adaptive.stats.valid[level];
+          if (trace) {trace->valid |= 1u << slot;}
+        }
+        if (!isPhysicalCollision(result)) {pending &= ~(1u << side);}
       }
     }
   }
 }
 
-bool NodeHybrid::backtracePath(CoordinateVector & path)
+bool NodeHybrid::backtracePath(CoordinateVector & path, AdaptiveStats * stats)
 {
   if (!this->parent) {
     return false;
@@ -747,6 +802,7 @@ bool NodeHybrid::backtracePath(CoordinateVector & path)
   NodePtr current_node = this;
 
   while (current_node->parent) {
+    if (stats && HybridAction::extra(current_node->getMotionPrimitiveIndex())) {++stats->used;}
     path.push_back(current_node->pose);
     // Convert angle to radians
     path.back().theta = NodeHybrid::motion_table.getAngleFromBin(path.back().theta);

@@ -4,23 +4,23 @@
 
 ## 输出规则
 
-SmacPlannerHybrid 优先采用平滑结果。平滑返回失败或平滑候选的起终点窗口受阻时，插件使用同次搜索的原始路径，单独裁尾并重新验证。原始路径也受阻就返回空路径。未启用平滑时直接验证原始路径。所有分支都保留真实起点和第一个离散位姿间的连接检查。**Hybrid 失败后禁止改用直线连接。** FastPath 生成前的严格直线检查仍覆盖整段。
+SmacPlannerHybrid 优先采用平滑结果。平滑返回失败或平滑候选的待检查区域受阻时，插件使用同次搜索的原始路径，单独裁尾并重新验证。原始路径也受阻就返回空路径。未启用平滑时直接验证原始路径。所有分支都保留真实起点和第一个离散位姿间的连接检查。**Hybrid 失败后禁止改用直线连接。** FastPath 生成前的严格直线检查仍覆盖整段。
 
-每次调用 Hybrid 插件都检查该次调用的两端。多点拼接时，PlannerServer 对最终保留的末段按其来源复查，Hybrid 使用该段的实际起点及裁剪后的终点，严格直线仍查整段。之前已经通过的各段不会在提交时全部重扫。普通路径中间部分仍有搜索节点和原平滑器的代价检查，额外的连续车身复查只覆盖两端。允许局部规划器调整中间轨迹意味着中间段可能仍需重规划或停车。
+每次调用 Hybrid 插件都检查该次调用的两端。2026-12-30 起，如果回溯路径采用了[自适应运动基元](hybrid_adaptive_motion_primitives.md)，插件在裁尾后检查整段，包括平滑失败时的原始路径。多点拼接时，PlannerServer 对最终保留的末段按其来源复查，Hybrid 使用该段的实际起点及裁剪后的终点，严格直线仍查整段。之前已经通过的各段不会在提交时全部重扫。未采用补充动作的路径中间部分仍有搜索节点和原平滑器的代价检查，额外的连续车身复查只覆盖两端。允许局部规划器调整中间轨迹意味着中间段可能仍需重规划或停车。
 
 ## Hybrid 起点离散与真实位姿衔接
 
 [插件入口](../src/smac_planner_hybrid.cpp)从本次搜索地图读取两轴原点和分辨率。启用降采样时，搜索坐标对应降采样地图。5 cm、10 cm 或其他分辨率都使用同一公式，无需切换参数。没有修改代价地图分辨率、转弯半径、运动模型选择、目标航向取整或直线检查策略。
 
 - **起点航向**先归一到 [0, 2π)，再按 `std::lround(yaw / (2π / N)) % N` 选最近方向，跨过第 N 档时回到 0。N 来自 `angle_quantization_bins`，必须为正，现有配置为 72。最大离散误差为半档，即 2.5°。搜索首姿态仍使用离散航向。
-- **起点 XY** 用 `worldToMap` 确定节点键，运动计算用 `(world - origin) / resolution - 0.5`。以 float 保存起点时，将舍入结果约束在原格的半开区间。启发式初始化从整数键取格号，同键目标不会覆盖起点位姿。节点数量上限及原语数量保持不变，访问顺序与迭代次数可能改变。
+- **起点 XY** 用 `worldToMap` 确定节点键，运动计算用 `(world - origin) / resolution - 0.5`。以 float 保存起点时，将舍入结果约束在原格的半开区间。启发式初始化从整数键取格号，同键目标不会覆盖起点位姿。节点键空间及基础原语数量保持不变，访问顺序与迭代次数可能改变。
 - **栅格归属** 使用 [gridCell](../include/nav2_smac_planner/continuous_grid.hpp)。两轴分别验证 `[-0.5, size - 0.5)`，再取 `floor(value + 0.5)`。[普通扩展](../src/node_hybrid.cpp)、[解析扩展](../src/analytic_expansion.cpp)按实际保存的浮点位置生成 Hybrid 节点键。[中心与扫掠采样](../src/collision_checker.cpp)使用相同边界，避免靠近原点的半格被误拒或一轴出图后落入下一行。共享碰撞检查器的边界处理也作用于 Lattice，Lattice 自身的节点键规则保持原样。
 - **衔接检查** 在搜索前用原始地图和带 padding 的轮廓，对真实起点到搜索首姿态做一次连续扫掠，包含同位置的小角度旋转。保留原有起点轮廓检查、普通节点碰撞检查、搜索期转弯加密、平滑与裁尾后的输出复查。即便关闭 `enable_endpoint_sweep`，入口与输出检查仍执行。无新增 YAML 参数，重新构建相应插件并重启规划进程后生效。
 
 ### 起步失败日志
 
 - `[HybridSweep] stage=start_link` 表示搜索前的真实位姿衔接受阻。查看 `part`、`yaw_rad`、原始地图的 `cell` 和 `cost`。出图或几何无效时可能没有命中格，值为 −1。日志中的 `resolution` 为搜索地图的米/格。
-- `[HybridStart] iterations=1` 仅在首轮实际扩展后失败时打印。包含模型、搜索分辨率、整数格、连续格、请求与搜索航向（弧度）和起点编号。按 forward、left、right 列出动作，允许倒车时另含三种 reverse 动作。原因包含 `outside`（中心越界）、`visited`（节点不可用或已访问）、`center`、`footprint`、`sweep` 和 `ok`。−1 表示该次未取得相应代价值。轮廓检查失败时没有执行该原语的转弯加密。
+- `[HybridStart] iterations=1` 仅在首轮实际扩展后失败时打印。包含模型、搜索分辨率、整数格、连续格、请求与搜索航向（弧度）和起点编号。按 forward、left、right 列出动作，允许倒车时另含三种 reverse 动作。原因包含 `outside`（中心越界）、`visited`（节点已访问）、`unavailable`（节点不可用）、`center`、`footprint`、`sweep` 和 `ok`。−1 表示该次未取得相应代价值。轮廓检查失败时没有执行该原语的转弯加密。
 
 [起点回归报告](test_reports/20261229_hybrid_start/report.md) · [首步和路径对比图](test_reports/20261229_hybrid_start/start.png) · [路径回放](test_reports/20261229_hybrid_start/replay.gif)
 
@@ -55,3 +55,17 @@ SmacPlannerHybrid 优先采用平滑结果。平滑返回失败或平滑候选�
 ## 起点优化验证结果
 
 独立构建后，模块 13 组 GTest 共 44 项通过。合成地图覆盖 5、7.5、10 cm 及 2.5 cm 二倍降采样，首点 XY 误差均小于 1 μm。对起点 (7.491885, −0.143747) m 的仿真快照离线回放，旧离散首姿态三个前进候选均命中 254，新首姿态直行通过，插件返回 207 点并通过端点检查。此快照比请求晚约 67 秒仿真时间。未验证在线部署、实车或实时性能。详见[实际输出与重试记录](test_reports/20261229_hybrid_start/report.md)。
+
+## 本地回放数据
+
+`nav2_smac_planner/test/data/`、`test/render_adaptive_replay.py` 和 `docs/test_reports/` 仅保存在本地。Git 保留 GTest 源码和构建入口。需要回放时将以下快照放入本包的 `test/data/`，无需因增减快照重新编译。
+
+| 文件 | 使用快照的 GTest 用例 |
+|---|---|
+| `endpoint.raw.gz` | `Endpoint.PluginFallsBackToVerifiedRawPath` |
+| `hybrid_start.raw.gz` | `HybridStart.RecordedFirstExpansion`、`HybridStart.RecordedPluginRequest` |
+| `waypoints_24_25.raw.gz` | `AdaptiveReplay.Waypoints24To25` |
+
+缺少快照时，对应用例通过 `GTEST_SKIP()` 输出 `Local replay snapshot missing` 和文件路径。文件存在时仍检查读取结果和字节数。合成地图测试不依赖这些文件。CTest 的目标通过数包含有跳过项的测试程序，核对回放是否执行请查看 GTest XML 中的 `skipped` 记录。
+
+2026-12-30 在独立源码副本中构建上述三个测试目标，缺少快照时 10 项通过、4 项跳过，提供快照后 14 项全部通过。未验证文件损坏、完整导航或实车场景。详见[本地验证报告](test_reports/20261230_local_fixtures_0926/report.md)。

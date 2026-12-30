@@ -17,6 +17,7 @@
 #include <vector>
 #include "nav2_costmap_2d/footprint_collision_checker.hpp"
 #include "nav2_smac_planner/constants.hpp"
+#include "nav2_smac_planner/adaptive_primitives.hpp"
 #include "rclcpp_lifecycle/lifecycle_node.hpp"
 
 #ifndef NAV2_SMAC_PLANNER__COLLISION_CHECKER_HPP_
@@ -120,6 +121,10 @@ public:
     const unsigned int & i,
     const bool & traverse_unknown);
 
+  AdaptiveSearch adaptive;
+  PrimitiveStatus checkPose(
+    float x, float y, float bin, bool allow_unknown, bool require_inside = false);
+
   // Enabled only by Hybrid, reset for each new search. Coordinates are continuous cells.
   void beginSweep(
     const EndpointSweepOptions & options, const geometry_msgs::msg::Point & start,
@@ -134,27 +139,49 @@ public:
     double x, double y, double delta, double length, bool unknown, bool analytic,
     Interpolate interpolate)
   {
-    if (!sweep_enabled_ || std::abs(delta) <= options_.threshold + 1e-7) {return true;}
-    auto near = [&](const geometry_msgs::msg::Point & point, double range) {
-        const double dx = x - point.x, dy = y - point.y;
-        const double r = range / costmap_->getResolution() + length;
-        return dx * dx + dy * dy <= r * r;
-      };
-    if (!near(start_, options_.start_length) && !near(goal_, options_.goal_length)) {
-      return true;
+    return checkTurn(x, y, delta, length, unknown, analytic, false, interpolate) ==
+           PrimitiveStatus::Valid;
+  }
+
+  template<typename Interpolate>
+  PrimitiveStatus checkTurn(
+    double x, double y, double delta, double length, bool unknown, bool analytic, bool extra,
+    Interpolate interpolate)
+  {
+    using S = PrimitiveStatus;
+    if (!extra) {
+      if (!sweep_enabled_ || std::abs(delta) <= options_.threshold + 1e-7) {return S::Valid;}
+      const auto near = [&](const geometry_msgs::msg::Point & point, double range) {
+          const double dx = x - point.x, dy = y - point.y;
+          const double r = range / costmap_->getResolution() + length;
+          return dx * dx + dy * dy <= r * r;
+        };
+      if (!near(start_, options_.start_length) && !near(goal_, options_.goal_length)) {
+        return S::Valid;
+      }
     }
     ++(analytic ? stats_.analytic : stats_.primitives);
-    const int n = std::max(2, static_cast<int>(std::ceil(std::abs(delta) / options_.step)));
+    double intervals = std::ceil(std::abs(delta) / options_.step);
+    if (extra) {
+      const double cells = body_radius_ / costmap_->getResolution();
+      intervals = std::max(intervals, std::ceil(2 * (length + cells * std::abs(delta))));
+    }
+    if (!std::isfinite(intervals) || intervals >= std::numeric_limits<int>::max()) {
+      return S::Invalid;
+    }
+    const int n = std::max(2, static_cast<int>(intervals));
     for (int i = 1; i < n; ++i) {
       const auto p = interpolate(static_cast<double>(i) / n);
       ++stats_.samples;
-      if (sampleBlocked(p.x, p.y, p.yaw, unknown)) {
+      if (extra) {++adaptive.stats.samples;}
+      const auto status = sampleStatus(p.x, p.y, p.yaw, unknown, extra);
+      if (status != S::Valid) {
         ++stats_.rejected;
         if (analytic) {++stats_.analytic_rejected;}
-        return false;
+        return status;
       }
     }
-    return true;
+    return S::Valid;
   }
 
   /**
@@ -173,7 +200,8 @@ public:
   }
 
 private:
-  bool sampleBlocked(double x, double y, double yaw, bool unknown);
+  PrimitiveStatus sampleStatus(double x, double y, double yaw, bool unknown, bool extra);
+  double body_radius_{0};
   bool sweep_enabled_{false};
   EndpointSweepOptions options_;
   geometry_msgs::msg::Point start_, goal_;

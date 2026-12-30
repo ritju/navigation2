@@ -57,3 +57,7 @@ doc/html/
 
 # Keep generated test reports local to each module.
 **/docs/test_reports/
+
+# Local Smac costmap snapshots and replay renderer.
+/nav2_smac_planner/test/data/
+/nav2_smac_planner/test/render_adaptive_replay.py

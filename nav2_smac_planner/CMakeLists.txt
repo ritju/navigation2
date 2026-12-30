@@ -87,6 +87,7 @@ target_include_directories(${hints_library_name} PUBLIC
 # Hybrid plugin
 add_library(${library_name} SHARED
   src/smac_planner_hybrid.cpp
+  src/hybrid_iterations.cpp
   src/a_star.cpp
   src/collision_checker.cpp
   src/smoother.cpp

@@ -59,6 +59,7 @@ void NodeBasic<NodeHybrid>::populateSearchNode(NodeHybrid * & node)
   this->pose = node->pose;
   this->graph_node_ptr = node;
   this->motion_index = node->getMotionPrimitiveIndex();
+  this->queued_g = node->getAccumulatedCost();
 }
 
 template<>

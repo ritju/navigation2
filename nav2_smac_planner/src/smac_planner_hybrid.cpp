@@ -412,6 +412,15 @@ void SmacPlannerHybrid::configure(
       }
       node->get_parameter(param, value);
     };
+  read_sweep("enable_adaptive_motion_primitives", _adaptive.enabled);
+  read_sweep("adaptive_turn_angles_deg", _adaptive.angles);
+  read_sweep("hybrid_iteration_marker_limit", _iteration_limit);
+  if (!_adaptive.valid() || _iteration_limit < 0 || _iteration_limit == 1 ||
+    _iteration_limit > 8192)
+  {
+    throw std::invalid_argument(
+      "Expected one or two descending adaptive angles in (0,180) and marker limit 0 or [2,8192]");
+  }
   read_sweep("enable_endpoint_sweep", _sweep.enabled);
   read_sweep("start_sweep_length", _sweep.start_length);
   read_sweep("goal_sweep_length", _sweep.goal_length);
@@ -607,6 +616,10 @@ void SmacPlannerHybrid::configure(
       node, _global_frame, topic_name, _costmap, _downsampling_factor);
   }
 
+  if (_iteration_limit) {
+    _iteration_publisher = node->create_publisher<visualization_msgs::msg::MarkerArray>(
+      "planning_debug/hybrid_iterations", rclcpp::QoS(1).reliable().durability_volatile());
+  }
   _raw_plan_publisher = node->create_publisher<nav_msgs::msg::Path>("unsmoothed_plan", 1);
   _roi_connectivity_path_publisher =
     node->create_publisher<nav_msgs::msg::Path>("roi_connectivity_path", 1);
@@ -638,6 +651,7 @@ void SmacPlannerHybrid::activate()
   RCLCPP_INFO(
     _logger, "激活插件 %s ，类型为 SmacPlannerHybrid",
     _name.c_str());
+  if (_iteration_publisher) {_iteration_publisher->on_activate();}
   _raw_plan_publisher->on_activate();
   _roi_connectivity_path_publisher->on_activate();
   if (_costmap_downsampler) {
@@ -654,6 +668,7 @@ void SmacPlannerHybrid::deactivate()
   RCLCPP_INFO(
     _logger, "停用插件 %s ，类型为 SmacPlannerHybrid",
     _name.c_str());
+  if (_iteration_publisher) {_iteration_publisher->on_deactivate();}
   _raw_plan_publisher->on_deactivate();
   _roi_connectivity_path_publisher->on_deactivate();
   if (_costmap_downsampler) {
@@ -673,6 +688,7 @@ void SmacPlannerHybrid::cleanup()
     _costmap_downsampler->on_cleanup();
     _costmap_downsampler.reset();
   }
+  if (_iteration_publisher) {_iteration_publisher.reset();}
   _raw_plan_publisher.reset();
   _roi_connectivity_path_publisher.reset();
   _narrow_passages_sub.reset();
@@ -903,6 +919,20 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
   const geometry_msgs::msg::PoseStamped & start,
   const geometry_msgs::msg::PoseStamped & goal)
 {
+  std::lock_guard<std::mutex> lock_reinit(_mutex);
+  auto & search = _collision_checker.adaptive;
+  const bool trace = _iteration_publisher && _iteration_publisher->get_subscription_count() > 0;
+  search.reset(trace ? _iteration_limit : 0);
+  auto plan = createPlanLocked(start, goal);
+  // Convert and publish only after releasing the costmap lock.
+  if (trace) {publishIterations(start, plan);}
+  return plan;
+}
+
+nav_msgs::msg::Path SmacPlannerHybrid::createPlanLocked(
+  const geometry_msgs::msg::PoseStamped & start,
+  const geometry_msgs::msg::PoseStamped & goal)
+{
   const double pending_heading_tol = getHybridPendingGoalHeadingTolerance();
   RCLCPP_DEBUG(
     _logger,
@@ -910,7 +940,6 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
     start.pose.position.x, start.pose.position.y,
     goal.pose.position.x, goal.pose.position.y,
     pending_heading_tol);
-  std::lock_guard<std::mutex> lock_reinit(_mutex);
   steady_clock::time_point a = steady_clock::now();
 
   std::unique_lock<nav2_costmap_2d::Costmap2D::mutex_t> lock(*(_costmap->getMutex()));
@@ -1088,6 +1117,19 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
   }
 
   _collision_checker.beginSweep(_sweep, start.pose.position, goal.pose.position);
+  const auto & motion = NodeHybrid::motion_table;
+  auto & adaptive = _collision_checker.adaptive;
+  adaptive.configure(
+    _adaptive, motion.num_angle_quantization, motion.projections.at(1)._theta,
+    motion.projections.front()._x, motion.min_turning_radius);
+  if (_adaptive.enabled && !adaptive.levels) {
+    RCLCPP_WARN_ONCE(_logger, "No distinct smaller Hybrid turn bins for the configured angles");
+  }
+  if (adaptive.limit) {
+    _trace_origin_x = costmap->getOriginX();
+    _trace_origin_y = costmap->getOriginY();
+    _trace_resolution = costmap->getResolution();
+  }
   _a_star->setStart(mx_s, my_s, orientation_bin_id);
   // Keep the graph key discrete. Only the pose used for projection carries sub-cell offsets.
   _a_star->getStart()->setPose({start_x, start_y, static_cast<float>(orientation_bin_id)});
@@ -1124,6 +1166,18 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
     error += e.what();
   }
 
+  const auto & a_stats = adaptive.stats;
+  if (_adaptive.enabled) {
+    RCLCPP_DEBUG(
+      _logger, "[HybridAdaptive] expanded=%zu triggered=%zu center=%zu footprint=%zu sweep=%zu "
+      "primary=%zu/%zu secondary=%zu/%zu samples=%zu improved=%zu used=%zu",
+      a_stats.expanded, a_stats.triggered,
+      a_stats.outcomes[static_cast<size_t>(PrimitiveStatus::Center)],
+      a_stats.outcomes[static_cast<size_t>(PrimitiveStatus::Footprint)],
+      a_stats.outcomes[static_cast<size_t>(PrimitiveStatus::Sweep)],
+      a_stats.valid[0], a_stats.attempts[0], a_stats.valid[1], a_stats.attempts[1],
+      a_stats.samples, a_stats.improved, a_stats.used);
+  }
   const auto & stats = _collision_checker.sweepStats();
   RCLCPP_DEBUG(
     _logger, "[HybridSweep] iterations=%d primitives=%zu analytic=%zu samples=%zu "
@@ -1216,9 +1270,15 @@ nav_msgs::msg::Path SmacPlannerHybrid::createPlan(
 
   auto verified = [&](nav_msgs::msg::Path & candidate, const char * stage) {
       trimPathTail(candidate, costmap);
+      const auto verify_start = steady_clock::now();
       const auto r = sweep::checkEndpoints(
         *_costmap, footprint, _costmap_ros->getUseRadius(), start, candidate, _allow_unknown,
-        _sweep.start_length, _sweep.goal_length);
+        _sweep.start_length, _sweep.goal_length, a_stats.used != 0);
+      if (a_stats.used) {
+        RCLCPP_DEBUG(
+          _logger, "[HybridAdaptive] full_check=%s clear=%d duration_ms=%.3f", stage,
+          r.clear(), duration<double, std::milli>(steady_clock::now() - verify_start).count());
+      }
       if (!r.clear()) {
         RCLCPP_WARN(
           _logger, "[HybridSweep] stage=%s part=%s to_index=%zu s_m=[%.3f,%.3f] "
@@ -1358,6 +1418,14 @@ SmacPlannerHybrid::dynamicParametersCallback(std::vector<rclcpp::Parameter> para
   result.successful = true;
 
   for (const auto & p : parameters) {
+    if (p.get_name() == _name + ".enable_adaptive_motion_primitives" ||
+      p.get_name() == _name + ".adaptive_turn_angles_deg" ||
+      p.get_name() == _name + ".hybrid_iteration_marker_limit")
+    {
+      result.successful = false;
+      result.reason = "Reconfigure the Hybrid planner to change adaptive or marker options";
+      return result;
+    }
     if (p.get_name() == _name + ".angle_quantization_bins" &&
       p.get_type() == ParameterType::PARAMETER_INTEGER && p.as_int() <= 0)
     {

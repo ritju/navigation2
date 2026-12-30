@@ -32,6 +32,7 @@
 #include "geometry_msgs/msg/pose_stamped.hpp"
 #include "garage_utils_msgs/msg/polygons.hpp"
 #include "std_msgs/msg/bool.hpp"
+#include "visualization_msgs/msg/marker_array.hpp"
 #include "nav2_util/lifecycle_node.hpp"
 #include "nav2_util/node_utils.hpp"
 #include "tf2/utils.h"
@@ -92,6 +93,14 @@ public:
     const geometry_msgs::msg::PoseStamped & goal) override;
 
 private:
+  nav_msgs::msg::Path createPlanLocked(
+    const geometry_msgs::msg::PoseStamped & start, const geometry_msgs::msg::PoseStamped & goal);
+  void publishIterations(const geometry_msgs::msg::PoseStamped & start, const nav_msgs::msg::Path & path);
+  rclcpp_lifecycle::LifecyclePublisher<visualization_msgs::msg::MarkerArray>::SharedPtr
+    _iteration_publisher;
+  int _iteration_limit{0};
+  double _trace_origin_x{0}, _trace_origin_y{0}, _trace_resolution{0};
+
   /**
    * 路径点中心线是否可停：255 跳过；253 / 254 视为挡住（无半宽加深时中心线认 inscribed）。
    */
@@ -147,6 +156,7 @@ protected:
   std::unique_ptr<AStarAlgorithm<NodeHybrid>> _a_star;
   GridCollisionChecker _collision_checker;
   EndpointSweepOptions _sweep;
+  AdaptiveOptions _adaptive;
   std::unique_ptr<Smoother> _smoother;
   rclcpp::Clock::SharedPtr _clock;
   rclcpp::Logger _logger{rclcpp::get_logger("SmacPlannerHybrid")};
